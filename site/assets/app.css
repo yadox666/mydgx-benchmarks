@@ -321,6 +321,35 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
 }
 .chart-row b { font-variant-numeric: tabular-nums; }
 
+.section-split {
+  margin: 28px 0 12px;
+  max-width: 760px;
+}
+.section-split h2 {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+  letter-spacing: -0.03em;
+}
+.section-split .eyebrow { margin-bottom: 4px; }
+.section-split p:last-child {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.chart-caption {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.inset-head {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.inset-head h3 { margin: 0; font-size: 15px; letter-spacing: -0.02em; }
+.inset-head p { margin: 3px 0 10px; color: var(--text-secondary); font-size: 13px; }
+
 .leaders, .panel {
   background: var(--surface);
   border: 1px solid var(--border);

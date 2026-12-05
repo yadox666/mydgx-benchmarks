@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/app.css?v=recipe-facts" />
+  <link rel="stylesheet" href="assets/app.css?v=sections" />
 </head>
 <body>
   <header class="top">
@@ -25,7 +25,7 @@
     <nav>
       <a href="#catalog" data-i18n="nav_catalog">Catálogo</a>
       <a href="#recipes" data-i18n="nav_recipes">Recetas</a>
-      <a href="#leaders" data-i18n="nav_rank">Ranking</a>
+      <a href="#scoring" data-i18n="nav_rank">Puntuación</a>
       <a href="#compare" data-i18n="nav_compare">Comparar</a>
       <a href="#profiles" data-i18n="nav_profiles">Perfiles</a>
       <a href="docs/index.html" data-i18n="nav_docs">Documentos</a>
@@ -77,42 +77,48 @@
       </label>
     </section>
 
-    <section id="chart" class="panel chart-panel" aria-label="Gráfico">
-      <header>
-        <h2 id="chart-title">Gráfico</h2>
-        <p id="chart-note">Comparación de la vista actual</p>
-      </header>
+    <div class="section-split" id="scoring">
+      <p class="eyebrow" data-i18n="score_kicker">Resultados</p>
+      <h2 data-i18n="score_title">Puntuación</h2>
+      <p data-i18n="score_lede">Ordena los modelos de la vista actual. En texto manda la salida en tok/s; en voz, el tiempo real; en imagen, vídeo y el resto, el score.</p>
+    </div>
+    <section id="chart" class="panel chart-panel" aria-label="Puntuación">
+      <p id="chart-note" class="chart-caption">Comparación de la vista actual</p>
       <div id="chart-body"></div>
-    </section>
-
-    <section id="leaders" class="leaders" aria-label="Mejores scores">
-      <header>
-        <h2 data-i18n="leaders_title">Mejores de esta vista</h2>
+      <header class="inset-head">
+        <h3 data-i18n="leaders_title">Mejores de esta vista</h3>
         <p id="leaders-note" data-i18n="leaders_note">Ordenados por score</p>
       </header>
       <div class="leader-row" id="leader-row"></div>
     </section>
 
+    <div class="section-split" id="models">
+      <p class="eyebrow" data-i18n="models_kicker">Catálogo</p>
+      <h2 data-i18n="models_title">Modelos medidos</h2>
+      <p data-i18n="models_lede">Una ficha por modelo y cuantización, con la última medición de cada protocolo: score, velocidad, memoria y licencia.</p>
+    </div>
     <section class="grid-wrap">
       <div class="card-grid" id="card-grid"></div>
       <p class="empty" id="catalog-empty" hidden>No hay fichas con estos filtros.</p>
     </section>
 
-    <section id="recipes" class="panel">
-      <header>
-        <h2 data-i18n="nav_recipes">Recetas</h2>
-        <p data-i18n="recipes_lede">Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.</p>
-      </header>
+    <div class="section-split" id="recipes">
+      <p class="eyebrow" data-i18n="recipes_kicker">Perfiles</p>
+      <h2 data-i18n="recipes_title">Recetas / perfiles</h2>
+      <p data-i18n="recipes_lede">Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.</p>
+    </div>
+    <section class="panel" aria-labelledby="recipes">
       <div class="filters" id="recipe-filters" role="group" aria-label="Categoría"></div>
       <div class="recipe-list" id="recipe-list"></div>
       <p class="empty" id="recipe-empty" hidden>No hay recetas en esta categoría.</p>
     </section>
 
-    <section id="compare" class="panel">
-      <header>
-        <h2 data-i18n="nav_compare">Comparar</h2>
-        <p data-i18n="compare_lede">Dos modelos del mismo tipo, con sus protocolos medidos.</p>
-      </header>
+    <div class="section-split" id="compare">
+      <p class="eyebrow" data-i18n="compare_kicker">Lado a lado</p>
+      <h2 data-i18n="nav_compare">Comparar</h2>
+      <p data-i18n="compare_lede">Dos modelos del mismo tipo, con sus protocolos medidos.</p>
+    </div>
+    <section class="panel" aria-labelledby="compare">
       <div class="compare-pick">
         <label><span data-i18n="compare_type">Tipo</span><select id="compare-type"></select></label>
         <label>A<select id="compare-a"></select></label>
@@ -121,11 +127,12 @@
       <div class="compare-grid" id="compare-grid"></div>
     </section>
 
-    <section id="profiles" class="panel">
-      <header>
-        <h2 data-i18n="profile_title">Perfil sugerido</h2>
-        <p data-i18n="profile_lede">Punto de partida para MyDGX, a partir del catálogo.</p>
-      </header>
+    <div class="section-split" id="profiles">
+      <p class="eyebrow" data-i18n="profile_kicker">Recomendación</p>
+      <h2 data-i18n="profile_title">Perfil sugerido</h2>
+      <p data-i18n="profile_lede">Punto de partida para MyDGX, a partir de los modelos medidos en el catálogo.</p>
+    </div>
+    <section class="panel" aria-labelledby="profiles">
       <ul class="reco-list" id="reco-list"></ul>
       <p class="empty" id="reco-empty" hidden>Aún no hay recomendaciones.</p>
     </section>
@@ -143,6 +150,6 @@
     <p><span data-i18n="footer">Datos sanitizados · sin media de probes</span> · <span id="generated-at"></span></p>
     <a href="https://github.com/yadox666/mydgx-benchmarks">GitHub</a>
   </footer>
-  <script src="assets/app.js?v=recipe-facts" type="module"></script>
+  <script src="assets/app.js?v=sections" type="module"></script>
 </body>
 </html>

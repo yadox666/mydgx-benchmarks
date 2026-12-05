@@ -3,7 +3,14 @@ document.documentElement.lang = LANG;
 
 const STR = {
   es: {
-    nav_catalog: "Catálogo", nav_recipes: "Recetas", nav_rank: "Ranking", nav_compare: "Comparar", nav_profiles: "Perfiles", nav_docs: "Documentos", nav_download: "Download",
+    nav_catalog: "Catálogo", nav_recipes: "Recetas", nav_rank: "Puntuación", nav_compare: "Comparar", nav_profiles: "Perfiles", nav_docs: "Documentos", nav_download: "Download",
+    score_kicker: "Resultados", score_title: "Puntuación",
+    score_lede: "Ordena los modelos de la vista actual. En texto manda la salida en tok/s; en voz, el tiempo real; en imagen, vídeo y el resto, el score.",
+    models_kicker: "Catálogo", models_title: "Modelos medidos",
+    models_lede: "Una ficha por modelo y cuantización, con la última medición de cada protocolo: score, velocidad, memoria y licencia.",
+    recipes_kicker: "Perfiles", recipes_title: "Recetas / perfiles",
+    compare_kicker: "Lado a lado",
+    profile_kicker: "Recomendación",
     recipes_lede: "Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.",
     recipes_empty: "No hay recetas en esta categoría.",
     recipes_fail: "No se pudieron cargar las recetas.",
@@ -48,7 +55,7 @@ const STR = {
     compare_type: "Tipo", choose_model: "Elegir modelo",
     compare_empty: "Elige dos modelos del mismo tipo para verlos lado a lado.",
     compare_missing: "Sin selección",
-    profile_title: "Perfil sugerido", profile_lede: "Punto de partida para MyDGX, a partir del catálogo.",
+    profile_title: "Perfil sugerido", profile_lede: "Punto de partida para MyDGX, a partir de los modelos medidos en el catálogo.",
     footer: "Datos sanitizados · sin media de probes",
     updated: "actualizado",
     chart_out: "Salida", chart_rtf: "Tiempo real", chart_score: "Score",
@@ -74,7 +81,14 @@ const STR = {
     no_reco: "Aún no hay recomendaciones.",
   },
   en: {
-    nav_catalog: "Catalog", nav_recipes: "Recipes", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
+    nav_catalog: "Catalog", nav_recipes: "Recipes", nav_rank: "Scoring", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
+    score_kicker: "Results", score_title: "Scoring",
+    score_lede: "Ranks the models in the current view. Text uses output tok/s, voice uses real time, and image, video and the rest use the score.",
+    models_kicker: "Catalog", models_title: "Tested models",
+    models_lede: "One card per model and quantization, with the latest run of each protocol: score, speed, memory and license.",
+    recipes_kicker: "Profiles", recipes_title: "Recipes / profiles",
+    compare_kicker: "Side by side",
+    profile_kicker: "Recommendation",
     recipes_lede: "Measured combinations that fit together in a DGX Spark. Each model links to its catalog card.",
     recipes_empty: "No recipes in this category.",
     recipes_fail: "Recipes could not be loaded.",
@@ -119,7 +133,7 @@ const STR = {
     compare_type: "Type", choose_model: "Choose a model",
     compare_empty: "Choose two models of the same type to see them side by side.",
     compare_missing: "No selection",
-    profile_title: "Suggested profile", profile_lede: "A starting point for MyDGX, taken from the catalog.",
+    profile_title: "Suggested profile", profile_lede: "A starting point for MyDGX, taken from the models measured in the catalog.",
     footer: "Sanitized data · no probe media",
     updated: "updated",
     chart_out: "Output", chart_rtf: "Real time", chart_score: "Score",
@@ -458,10 +472,9 @@ function chartPoint(entry) {
 }
 
 function renderChart(rows) {
-  const title = $("#chart-title");
   const note = $("#chart-note");
   const body = $("#chart-body");
-  if (!title || !body) return;
+  if (!note || !body) return;
   const points = bestPerModel(rows)
     .map((entry) => ({ entry, point: chartPoint(entry) }))
     .filter((item) => item.point && item.point.value > 0);
@@ -471,9 +484,9 @@ function renderChart(rows) {
   same.sort((a, b) => (better === "lower" ? a.point.value - b.point.value : b.point.value - a.point.value));
   const top = same.slice(0, 8);
   const max = Math.max(...top.map((item) => item.point.value), 1);
-  title.textContent = unit === "tok/s" ? t("chart_out") : unit === "RTF" ? t("chart_rtf") : t("chart_score");
+  const metric = unit === "tok/s" ? t("chart_out") : unit === "RTF" ? t("chart_rtf") : t("chart_score");
   note.textContent = top.length
-    ? `${top.length} ${t("chart_models")} · ${better === "lower" ? t("chart_lower") : t("chart_higher")}`
+    ? `${metric} · ${top.length} ${t("chart_models")} · ${better === "lower" ? t("chart_lower") : t("chart_higher")}`
     : t("chart_none");
   body.innerHTML = top
     .map((item, index) => {

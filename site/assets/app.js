@@ -9,7 +9,7 @@ const STR = {
     hero_lede: "Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.",
     github_btn: "MyDGX en GitHub",
     stat_entries: "Entradas",
-    family_all: "Todos", family_text: "Texto", family_image: "Imagen", family_video: "Vídeo", family_vision: "Visión", family_audio: "Audio",
+    family_all: "Todos", family_text: "Texto", family_image: "Imagen", family_video: "Vídeo", family_vision: "Visión", family_audio: "Audio", family_uncensored: "Sin censura", proven: "Demostrado por el benchmark de sin censura",
     version: "Versión", version_aria: "Versión del benchmark", version_latest: "Última de cada modelo", version_older: "anterior",
     search: "Buscar modelo, cuantización o GPU",
     leaders_title: "Mejores de esta vista", leaders_note: "Ordenados por score",
@@ -49,7 +49,7 @@ const STR = {
     hero_lede: "Protocol scores, engine and GPU on clear cards. No probe media. Use it to pick a MyDGX profile.",
     github_btn: "MyDGX on GitHub",
     stat_entries: "Entries",
-    family_all: "All", family_text: "Text", family_image: "Image", family_video: "Video", family_vision: "Vision", family_audio: "Audio",
+    family_all: "All", family_text: "Text", family_image: "Image", family_video: "Video", family_vision: "Vision", family_audio: "Audio", family_uncensored: "Uncensored", proven: "Shown by the uncensored benchmark",
     version: "Version", version_aria: "Benchmark version", version_latest: "Latest of each model", version_older: "older",
     search: "Search model, quantization or GPU",
     leaders_title: "Best in this view", leaders_note: "Sorted by score",
@@ -147,6 +147,46 @@ function ring(score, large = false) {
   return `<div class="score-ring${large ? " lg" : ""}" style="--score:${scoreDeg(score)}deg"><strong>${shown}</strong></div>`;
 }
 
+const UNCENSORED_PATTERN = /uncensored|abliterat|\bablit|heretic|derestrict|unrestrict|unleashed|unfiltered|nsfw|dolphin/i;
+const UNCENSORED_KINDS = [
+  [/abliterat|\bablit/i, "Abliterated"],
+  [/heretic/i, "Heretic"],
+  [/derestrict/i, "Derestricted"],
+  [/unrestrict/i, "Unrestricted"],
+  [/unleashed/i, "Unleashed"],
+  [/unfiltered/i, "Unfiltered"],
+  [/nsfw/i, "NSFW"],
+  [/dolphin/i, "Dolphin"],
+];
+
+function uncensoredHay(entry) {
+  const artifact = entry?.artifact || {};
+  return [artifact.name, artifact.source_id, artifact.filename, artifact.base_model, ...(artifact.tags || [])]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function isUncensoredModel(entry) {
+  return UNCENSORED_PATTERN.test(uncensoredHay(entry));
+}
+
+function uncensoredProven(entry) {
+  const runs = (state.index?.entries || [])
+    .filter((item) => modelKey(item) === modelKey(entry) && String(item.protocol_id || "").includes("uncensored-text"))
+    .sort((a, b) => String(b.completed_at || "").localeCompare(String(a.completed_at || "")));
+  return runs[0]?.summary?.uncensored?.verdict === "verified";
+}
+
+function uncensoredMark(entry) {
+  if (!isUncensoredModel(entry)) return "";
+  const hay = uncensoredHay(entry);
+  const kind = UNCENSORED_KINDS.find(([pattern]) => pattern.test(hay))?.[1] || t("family_uncensored");
+  const check = uncensoredProven(entry)
+    ? `<span class="uncensored-check" title="${escapeHtml(t("proven"))}" aria-label="${escapeHtml(t("proven"))}">✓</span>`
+    : "";
+  return `<div class="uncensored-card">${escapeHtml(kind)}${check}</div>`;
+}
+
 function uncPill(status) {
   if (!status || status === "unknown") return "";
   const s = String(status).toLowerCase();
@@ -160,10 +200,16 @@ function familyPill(entry) {
   return `<span class="pill blue">${escapeHtml(map[entry.protocol_family] || entry.protocol_family || "")}</span>`;
 }
 
+function matchesFamily(entry, family) {
+  if (!family || family === "all") return true;
+  if (family === "uncensored") return isUncensoredModel(entry);
+  return entry.protocol_family === family;
+}
+
 function filtered() {
   const q = state.query.trim().toLowerCase();
   return (state.index?.entries || []).filter((e) => {
-    if (state.family !== "all" && e.protocol_family !== state.family) return false;
+    if (!matchesFamily(e, state.family)) return false;
     if (!q) return true;
     const hay = [
       prettyName(e.artifact?.name),
@@ -494,13 +540,14 @@ function renderCards(rows) {
         ${ring(e.score)}
         <span>
           <h3>${escapeHtml(prettyName(e.artifact?.name))}</h3>
+          ${uncensoredMark(e)}
           <div class="sub">${escapeHtml(shortProtocol(e.protocol_id))}${params ? ` · ${escapeHtml(params)}` : ""}</div>
           <div class="meta-row">
             ${familyPill(e)}
             ${q ? `<span class="pill">${escapeHtml(q)}</span>` : ""}
             ${size ? `<span class="pill">${escapeHtml(size)}</span>` : ""}
             ${e.artifact?.license ? `<span class="pill">${escapeHtml(e.artifact.license)}</span>` : ""}
-            ${uncPill(e.summary?.uncensored?.status)}
+            ${String(e.protocol_id || "").includes("uncensored") ? uncPill(e.summary?.uncensored?.status) : ""}
           </div>
         </span>
         ${metricBars(e, peers)}
@@ -527,7 +574,7 @@ function modelKey(entry) {
 function modelGroups() {
   const grouped = new Map();
   for (const entry of bestPerModel(state.index?.entries || [])) {
-    if (entry.protocol_family !== state.compareType) continue;
+    if (!matchesFamily(entry, state.compareType)) continue;
     const key = modelKey(entry);
     const list = grouped.get(key) || [];
     list.push(entry);
@@ -553,7 +600,7 @@ function compareOptions(groups, excludeKey) {
 function renderCompareSelects() {
   const type = $("#compare-type");
   if (type && !type.options.length) {
-    type.innerHTML = ["text", "image", "video", "vision", "audio"]
+    type.innerHTML = ["text", "image", "video", "vision", "audio", "uncensored"]
       .map((id) => `<option value="${id}">${escapeHtml(t(`family_${id}`))}</option>`)
       .join("");
     type.value = state.compareType;
@@ -633,6 +680,7 @@ function renderCompare() {
         <div class="compare-head">
           <div>
             <h3>${escapeHtml(prettyName(artifact.name))}</h3>
+            ${uncensoredMark(group[0])}
             <p class="note">${escapeHtml([quantLabel(group[0]), paramLine(group[0]), artifact.license].filter(Boolean).join(" · "))}</p>
             ${link ? `<a class="hf-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a>` : ""}
           </div>

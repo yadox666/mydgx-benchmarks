@@ -18,7 +18,9 @@
     "source_id": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-GGUF",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 9786062688
+    "size_bytes": 9786062688,
+    "filename": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q8_0.gguf",
+    "parameters_b": 9.0
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +72,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "9ea99efd44ab9df330e6b1e36f3f35d71d00e73f97cfac0a0edf806882284e6c"
+  "checksum": "4608162e8f50c85234371308aa2debd565dcacd37a50fa644673b38f0477d184"
 }

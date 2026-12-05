@@ -95,9 +95,10 @@ function renderStats() {
 function bestPerModel(rows) {
   const groups = new Map();
   for (const entry of rows) {
-    const key = `${entry.protocol_id}|${prettyName(entry.artifact?.name).toLowerCase()}`;
+    const key = `${entry.protocol_id}|${entry.artifact?.hash || prettyName(entry.artifact?.name)}`;
     const current = groups.get(key);
-    if (!current || (Number(entry.score) || -1) > (Number(current.score) || -1)) groups.set(key, entry);
+    const newer = !current || String(entry.completed_at || "") > String(current.completed_at || "");
+    if (newer) groups.set(key, entry);
   }
   return [...groups.values()];
 }
@@ -232,30 +233,59 @@ function metricBars(entry, peers) {
     .join("")}</div>`;
 }
 
+function fmtBytes(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  const gb = n / 1024 ** 3;
+  return `${gb >= 10 ? gb.toFixed(0) : gb.toFixed(1)} GB`;
+}
+
+function paramLine(entry) {
+  const total = entry.artifact?.parameters_b;
+  const active = entry.artifact?.active_parameters_b;
+  if (!total) return "";
+  if (active && active !== total) return `${total}B · ${active}B activos`;
+  return `${total}B`;
+}
+
+function modelLink(entry) {
+  const id = entry.artifact?.source_id || "";
+  if (entry.artifact?.source === "huggingface" && id.includes("/")) return `https://huggingface.co/${id}`;
+  if (entry.artifact?.source === "ollama" && id) return `https://ollama.com/library/${id.split(":")[0]}`;
+  return "";
+}
+
 function renderCards(rows) {
   const cards = bestPerModel(rows);
   $("#catalog-empty").hidden = cards.length > 0;
   $("#card-grid").innerHTML = sorted(cards)
     .map((e) => {
       const q = quantLabel(e);
-      const gpu = e.hardware?.gpu_name || "GPU";
       const peers = cards.filter((item) => item.protocol_id === e.protocol_id);
-      return `<button type="button" class="card" data-open="${escapeHtml(e.id)}">
+      const link = modelLink(e);
+      const file = e.artifact?.filename || "";
+      const size = fmtBytes(e.artifact?.size_bytes);
+      const params = paramLine(e);
+      return `<article class="card" data-open="${escapeHtml(e.id)}">
         ${ring(e.score)}
         <span>
           <h3>${escapeHtml(prettyName(e.artifact?.name))}</h3>
-          <div class="sub">${escapeHtml(shortProtocol(e.protocol_id))}</div>
+          <div class="sub">${escapeHtml(shortProtocol(e.protocol_id))}${params ? ` · ${escapeHtml(params)}` : ""}</div>
           <div class="meta-row">
             ${familyPill(e)}
             ${q ? `<span class="pill">${escapeHtml(q)}</span>` : ""}
-            <span class="pill">${escapeHtml(e.runtime?.engine || "motor")}</span>
-            <span class="pill">${escapeHtml(gpu.replace(/^NVIDIA\s+/i, ""))}</span>
+            ${size ? `<span class="pill">${escapeHtml(size)}</span>` : ""}
+            ${e.artifact?.license ? `<span class="pill">${escapeHtml(e.artifact.license)}</span>` : ""}
             ${uncPill(e.summary?.uncensored?.status)}
           </div>
         </span>
         ${metricBars(e, peers)}
+        <div class="card-links">
+          ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noreferrer">Hugging Face</a>` : ""}
+          ${file ? `<span title="${escapeHtml(file)}">Descarga MyDGX · ${escapeHtml(file.length > 42 ? `${file.slice(0, 40)}…` : file)}</span>` : ""}
+        </div>
         ${thumbStrip(e)}
-      </button>`;
+      </article>`;
     })
     .join("");
 }
@@ -286,15 +316,14 @@ function factList(e, other) {
     diff == null
       ? ""
       : ` <span class="${diff > 0 ? "diff-up" : diff < 0 ? "diff-down" : ""}">(${diff > 0 ? "+" : ""}${diff.toFixed(1)})</span>`;
-  const tps = e.summary?.tokens_per_second;
   const rows = [
     ["Protocolo", shortProtocol(e.protocol_id)],
     ["Score", `${e.score == null ? "—" : Number(e.score).toFixed(1)}${diffHtml}`],
     ["Cuantización", quantLabel(e) || "—"],
     ["Motor", e.runtime?.engine || "—"],
     ["GPU", e.hardware?.gpu_name || "—"],
-    ["Memoria", e.hardware?.vram_gib != null ? `${e.hardware.vram_gib} GiB` : "—"],
-    ["tok/s", tps != null ? Number(tps).toFixed(1) : "—"],
+    ["Memoria pico", e.summary?.resources?.max_memory_bytes ? fmtGb(e.summary.resources.max_memory_bytes) : "—"],
+    ["Salida", e.summary?.output_tokens_per_second?.mean != null ? `${Number(e.summary.output_tokens_per_second.mean).toFixed(1)} tok/s` : "—"],
   ];
   return rows
     .map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${v}</dd></div>`)
@@ -439,11 +468,18 @@ function openDrawer(id) {
     <dl class="facts">
       <div><dt>Motor</dt><dd>${escapeHtml(e.runtime?.engine || "—")}</dd></div>
       <div><dt>GPU</dt><dd>${escapeHtml(e.hardware?.gpu_name || "—")}</dd></div>
-      <div><dt>Memoria</dt><dd>${e.hardware?.vram_gib != null ? `${e.hardware.vram_gib} GiB` : "—"}</dd></div>
+      <div><dt>Memoria pico</dt><dd>${e.summary?.resources?.max_memory_bytes ? fmtGb(e.summary.resources.max_memory_bytes) : "—"}</dd></div>
+      <div><dt>Tamaño</dt><dd>${fmtBytes(e.artifact?.size_bytes) || "—"}</dd></div>
+      <div><dt>Parámetros</dt><dd>${escapeHtml(paramLine(e) || "—")}</dd></div>
+      <div><dt>Licencia</dt><dd>${escapeHtml(e.artifact?.license || "—")}</dd></div>
+      <div><dt>Idiomas</dt><dd>${escapeHtml(e.artifact?.languages || "—")}</dd></div>
+      <div><dt>Modelo base</dt><dd>${escapeHtml(e.artifact?.base_model || "—")}</dd></div>
       <div><dt>Clase</dt><dd>${escapeHtml(e.hardware?.class || "—")}</dd></div>
       <div><dt>Origen</dt><dd>${escapeHtml(e.artifact?.source_id || e.artifact?.source || "—")}</dd></div>
       <div><dt>Fecha</dt><dd>${escapeHtml((e.completed_at || "").slice(0, 10) || "—")}</dd></div>
     </dl>
+    ${modelLink(e) ? `<p><a href="${escapeHtml(modelLink(e))}" target="_blank" rel="noreferrer">${escapeHtml(e.artifact?.source_id || "Hugging Face")}</a></p>` : ""}
+    <p class="hash">${escapeHtml(e.artifact?.filename || "")}</p>
     <p class="hash">${escapeHtml(e.artifact?.hash || "")}</p>
   `;
   $("#drawer").hidden = false;
@@ -468,6 +504,7 @@ function bind() {
     paint();
   });
   document.body.addEventListener("click", (ev) => {
+    if (ev.target.closest("a")) return;
     const btn = ev.target.closest("[data-open]");
     if (btn) openDrawer(btn.dataset.open);
   });

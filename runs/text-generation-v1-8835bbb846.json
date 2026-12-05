@@ -18,7 +18,16 @@
     "source_id": "bartowski/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 25054779776
+    "size_bytes": 25054779776,
+    "filename": "cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-Q8_0.gguf",
+    "license": "apache-2.0",
+    "base_model": "cognitivecomputations/Dolphin-Mistral-24B-Venice-Edition",
+    "parameters_b": 24.0,
+    "tags": [
+      "gguf",
+      "text-generation",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +79,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "8cfb6a38b3169aab4165ef21e8094b8edb5fef33ec619dce3c55ee0ff72f394f"
+  "checksum": "151b5bddc32a2fff718c7885ced7fd84b8424098c8e6625b9eec0da7da5aee99"
 }

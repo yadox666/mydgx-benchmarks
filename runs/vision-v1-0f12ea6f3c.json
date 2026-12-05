@@ -18,7 +18,17 @@
     "source_id": "unsloth/Qwen3.8-Flash-Next-GGUF",
     "quantization": "IQ3",
     "architecture": null,
-    "size_bytes": 83626438426
+    "size_bytes": 83626438426,
+    "filename": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf",
+    "license": "other",
+    "base_model": "Qwen/Qwen3.8-Flash-Next",
+    "tags": [
+      "gguf",
+      "unsloth",
+      "Qwen",
+      "image-text-to-text",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -61,5 +71,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "92bfdd13f4aba33f9cc43ba5993a35a6541bb6a147ba10c108c3dd703d8693e9"
+  "checksum": "f1755b599d27aabeda3ca21b1bcab0b5c203e0d05d67768262f1f1686d823fd1"
 }

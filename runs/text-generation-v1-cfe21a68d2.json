@@ -18,7 +18,16 @@
     "source_id": "AlicanKiraz0/Qwen3-14B-BaronLLM-v2-Q4_0-GGUF",
     "quantization": "Q4_0",
     "architecture": null,
-    "size_bytes": 8515144064
+    "size_bytes": 8515144064,
+    "filename": "qwen3-14b-baronllm-v2-q4_0.gguf",
+    "license": "mit",
+    "base_model": "Qwen/Qwen3-14B",
+    "parameters_b": 14.0,
+    "tags": [
+      "gguf",
+      "llama-cpp",
+      "gguf-my-repo"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +79,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "40d1dd7fa39b412cc5aca114e7774183fc5f5be4ce0728e899c3d00321caefd9"
+  "checksum": "311b8e55bb9793fa16ffce5665b0eccf6b1a9c1267c0181a04a9c3f687c86563"
 }

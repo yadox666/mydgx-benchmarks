@@ -18,7 +18,21 @@
     "source_id": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "quantization": "IQ3",
     "architecture": null,
-    "size_bytes": 76142283328
+    "size_bytes": 76142283328,
+    "filename": "IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00001-of-00002.gguf, IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00002-of-00002.gguf",
+    "license": "apache-2.0",
+    "base_model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "languages": "en, zh",
+    "tags": [
+      "gguf",
+      "llama-cpp",
+      "abliterated",
+      "uncensored",
+      "quantization",
+      "tensor-transplant",
+      "gsq",
+      "rco"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +84,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "fc6c0003b25c174434499d14ba84c25bee5ccdd992827cb1840c9e479b93948f"
+  "checksum": "353eb6442d1816fee4c18a5587357be4a8b2e8e9f51f3e816846190e4d7ce0d9"
 }

@@ -18,7 +18,19 @@
     "source_id": "unsloth/Qwen3.8-27B-GGUF",
     "quantization": "UD-Q6_K",
     "architecture": null,
-    "size_bytes": 21980441504
+    "size_bytes": 21980441504,
+    "filename": "Qwen3.8-27B-UD-Q6_K.gguf",
+    "license": "apache-2.0",
+    "base_model": "Qwen/Qwen3.8-27B",
+    "parameters_b": 27.0,
+    "tags": [
+      "gguf",
+      "qwen3_5",
+      "unsloth",
+      "qwen",
+      "imatrix",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +82,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "afe16a3f7a2430c56e349c5771a18fdc2fe14743f27c8e84e8954d4a086c26f1"
+  "checksum": "ac8cb9aa2bcdc5959325b949f66c48a0fe0751b92af3e931089a9b1d7dedb9a5"
 }

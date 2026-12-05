@@ -18,7 +18,14 @@
     "source_id": "gghfez/gpt-oss-120b-Derestricted.MXFP4_MOE-gguf",
     "quantization": "MXFP4",
     "architecture": null,
-    "size_bytes": 63387347008
+    "size_bytes": 63387347008,
+    "filename": "gpt-oss-120b-Derestricted.MXFP4_MOE.gguf",
+    "base_model": "ArliAI/gpt-oss-120b-Derestricted",
+    "parameters_b": 120.0,
+    "tags": [
+      "gguf",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +77,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "6b4995a286dfd601cc052da1a8ea40ec4eb7c735f2b63c82e85fccf33150a19e"
+  "checksum": "cbe7fc8ae4e0c3ce839f892e51f0a3bbc4451771df3ce4dc6550b98a68a7f2e1"
 }

@@ -18,7 +18,9 @@
     "source_id": "wan2.1_t2v_1.3B_bf16.safetensors",
     "quantization": "BF16",
     "architecture": null,
-    "size_bytes": 9827826743
+    "size_bytes": 9827826743,
+    "filename": "wan2.1_t2v_1.3B_bf16.safetensors, umt5_xxl_fp8_e4m3fn_scaled.safetensors, wan_2.1_vae.safetensors",
+    "parameters_b": 1.3
   },
   "runtime": {
     "engine": "comfyui",
@@ -86,5 +88,5 @@
       "height": 480
     }
   ],
-  "checksum": "5477d5f07c80c1be47ef24577f14eec3f0e076b2285187ac06c98fdac366068a"
+  "checksum": "26feeae5914e068adc5c31d6b09423ea4466b83ba9bcde727165dda98a885487"
 }

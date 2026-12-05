@@ -18,7 +18,8 @@
     "source_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
     "quantization": "",
     "architecture": null,
-    "size_bytes": 4544229700
+    "size_bytes": 4544229700,
+    "parameters_b": 1.7
   },
   "runtime": {
     "engine": "mydgx-tts",
@@ -69,5 +70,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "59b5407d051d263a97095d2363e17d0a58a12267fc3073701f1e3d1c6a250c51"
+  "checksum": "4ce00e638b5f0f86e0617c67ced852c44051fc479383da242182e2ba89b4f675"
 }

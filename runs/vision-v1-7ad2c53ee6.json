@@ -18,7 +18,8 @@
     "source_id": "freakyskittle/Zero-Cool-Mini-GGUF",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 27820099104
+    "size_bytes": 27820099104,
+    "filename": "Zero-Cool-Mini-Q8_0.gguf"
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -61,5 +62,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "45a9947405eb1208d5fef05caedb0be653cccfb355d6e84843c8671926db06a2"
+  "checksum": "e719c110ac5b75340c187987c74a74c4c78280ebcbe053ed04cbb0f406bc133d"
 }

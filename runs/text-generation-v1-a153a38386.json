@@ -18,7 +18,21 @@
     "source_id": "unsloth/Kimi-Dev-72B-GGUF",
     "quantization": "Q6",
     "architecture": null,
-    "size_bytes": 64347629248
+    "size_bytes": 64347629248,
+    "filename": "Q6_K/Kimi-Dev-72B-Q6_K-00001-of-00002.gguf, Q6_K/Kimi-Dev-72B-Q6_K-00002-of-00002.gguf",
+    "license": "mit",
+    "base_model": "moonshotai/Kimi-Dev-72B",
+    "parameters_b": 72.0,
+    "tags": [
+      "gguf",
+      "code",
+      "unsloth",
+      "swebench",
+      "software",
+      "issue-resolving",
+      "imatrix",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +84,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "306ccee05af7db3c3b778185ea6b4fa00c30f57024e56afbf7ae0599e0462d8f"
+  "checksum": "b58146ad0d7c18db37b945c1c2a30859a73c3b4072d61c37f9ff76ecc25638a7"
 }

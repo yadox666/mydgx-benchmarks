@@ -18,7 +18,8 @@
     "source_id": "flux1-schnell-fp8.safetensors",
     "quantization": "",
     "architecture": null,
-    "size_bytes": 17236328572
+    "size_bytes": 17236328572,
+    "filename": "flux1-schnell-fp8.safetensors"
   },
   "runtime": {
     "engine": "comfyui",
@@ -86,5 +87,5 @@
       "height": 512
     }
   ],
-  "checksum": "31c7dc8b372ba1a5bbe27e72c090f71fe7eaed25505daaefe7e5b85502d8e34f"
+  "checksum": "f1a25e0f729f35676bd8e264861af593c36cc61d73f3b48c66fdf523385239d3"
 }

@@ -18,7 +18,20 @@
     "source_id": "unsloth/GLM-5.3-Flash-GGUF",
     "quantization": "IQ2",
     "architecture": null,
-    "size_bytes": 101844951904
+    "size_bytes": 101844951904,
+    "filename": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf, UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf, UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf, UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf",
+    "license": "mit",
+    "base_model": "zai-org/GLM-5.3-Flash",
+    "languages": "en, zh",
+    "tags": [
+      "gguf",
+      "unsloth",
+      "glm5_next",
+      "text-generation",
+      "en",
+      "zh",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -61,5 +74,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "4a3d8d6f28d029f8fa53958f9551e3392f2034a8359564e5911c5faa61189a2f"
+  "checksum": "c8a33203fe506fb1e659f215ad6db52b6a955cb451f068a9ee4e585273e92d95"
 }

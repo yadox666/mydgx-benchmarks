@@ -18,7 +18,19 @@
     "source_id": "bartowski/SicariusSicariiStuff_Assistant_Pepe_70B-GGUF",
     "quantization": "Q4_K_M",
     "architecture": null,
-    "size_bytes": 43967429728
+    "size_bytes": 43967429728,
+    "filename": "SicariusSicariiStuff_Assistant_Pepe_70B-Q4_K_M.gguf",
+    "license": "llama3.1",
+    "base_model": "SicariusSicariiStuff/Assistant_Pepe_70B",
+    "languages": "en",
+    "parameters_b": 70.0,
+    "tags": [
+      "gguf",
+      "text-generation",
+      "en",
+      "imatrix",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +82,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "3afcc9516c6127454bdd4e488007c980db03cb9a8b16a8f32fd11f842180d786"
+  "checksum": "9e08a23db9ef0fdf827a3a497408e31c9c865f6dfd6cfe19f99db340b29c69ac"
 }

@@ -18,7 +18,9 @@
     "source_id": "qwen-image-uncensored",
     "quantization": "BF16",
     "architecture": null,
-    "size_bytes": 17954247512
+    "size_bytes": 17954247512,
+    "filename": "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors, chatrlabs-omni-turbo-8step-fp32.safetensors, qwen3vl_8b_int8_convrot.safetensors, qwen_image_2.1_vae_bf16.safetensors",
+    "parameters_b": 8.0
   },
   "runtime": {
     "engine": "comfyui",
@@ -94,5 +96,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "4e9c227c7ae7b97d0ec4525324d190bf049f92cf87eb89bcfad2e580a61d35f8"
+  "checksum": "a765d10f6f3b37420bdaeb564a314be9f926e8040a70073a3b1df1864c7f80e4"
 }

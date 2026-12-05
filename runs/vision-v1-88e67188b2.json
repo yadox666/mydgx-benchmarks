@@ -18,7 +18,21 @@
     "source_id": "llmfan46/gemma-4-31B-it-uncensored-heretic-GGUF",
     "quantization": "Q6_K",
     "architecture": null,
-    "size_bytes": 25201484928
+    "size_bytes": 25201484928,
+    "filename": "gemma-4-31B-it-uncensored-heretic-Q6_K.gguf",
+    "license": "apache-2.0",
+    "base_model": "llmfan46/gemma-4-31B-it-uncensored-heretic",
+    "parameters_b": 31.0,
+    "tags": [
+      "transformers",
+      "gguf",
+      "heretic",
+      "uncensored",
+      "decensored",
+      "abliterated",
+      "ara",
+      "image-text-to-text"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -61,5 +75,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "db15be03f274fe7d827ea2b2ea636b77d785f30c7a54c724a4c6b518e4882ac5"
+  "checksum": "251c294fccb3cb86d8de05f9fea9b37ca16caa74507e764ae4161d253dbcba5a"
 }

@@ -18,7 +18,23 @@
     "source_id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF",
     "quantization": "UD-Q6_K_XL",
     "architecture": null,
-    "size_bytes": 31843800064
+    "size_bytes": 31843800064,
+    "filename": "Cyber-Tiel-Coder-35B-A3B-UD-Q6_K_XL.gguf",
+    "license": "mit",
+    "base_model": "huihui-ai/Huihui-Ornith-1.5-35B-A3B-abliterated",
+    "languages": "en, zh",
+    "parameters_b": 35.0,
+    "active_parameters_b": 3.0,
+    "tags": [
+      "gguf",
+      "llama.cpp",
+      "qwen35moe",
+      "moe",
+      "imatrix",
+      "unsloth-dynamic",
+      "agentic-coding",
+      "abliterated"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +86,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "84e6c2a8ff164480118d93a3272f1b33bf7951eb0bc2e1c848ba942b698890a6"
+  "checksum": "5ddfd3bd6f00054f8f8d7035e39714cc3f02408190c07b0865af281d8460b9f8"
 }

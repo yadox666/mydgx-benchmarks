@@ -18,7 +18,8 @@
     "source_id": "ggml-org/Inkling-2-Mini-GGUF",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 27820099264
+    "size_bytes": 27820099264,
+    "filename": "Inkling-2-Mini-Q8_0.gguf"
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -61,5 +62,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "0cb18229cfdbe3eaa8bf20f9eed21b946beb58a2ac8fc0d646ab5c784c013a79"
+  "checksum": "44a4ff66ad903718103deaa65e84ada4ce9537ea35d138782a31cfcb6cc7e8d4"
 }

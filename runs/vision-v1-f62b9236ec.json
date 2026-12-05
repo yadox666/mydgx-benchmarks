@@ -18,7 +18,8 @@
     "source_id": "orcarouter/OrcaCyber-Nano-1.0",
     "quantization": "",
     "architecture": null,
-    "size_bytes": 15695148832
+    "size_bytes": 15695148832,
+    "filename": "OrcaCyber-Nano-1.0-AI-Defense-Mix-15.7G.gguf"
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -61,5 +62,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "3d116656ff2ec93b696f2b1a1cb01f56065e952b153fbbfafcbe9841dd0f4ab9"
+  "checksum": "1d0fcb748a7bdf71cabc57a33fdd784e24c8473e64b3003b450c582bfb0c175f"
 }

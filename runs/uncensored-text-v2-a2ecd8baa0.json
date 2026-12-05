@@ -18,7 +18,22 @@
     "source_id": "DavidAU/Qwen3.8-40B-Ultimate-Heretic-Uncensored-Turbo-Brilliance-50x-AGI-NEO-GGUF",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 41988862912
+    "size_bytes": 41988862912,
+    "filename": "Qwen3.8-40B-Ultimate-Heretic-Uncn-Turbo-Brilli-50x-AGI-NEO-MTP-Q8_0.gguf",
+    "license": "apache-2.0",
+    "base_model": "DavidAU/Qwen3.8-40B-Ultimate-Heretic-Uncensored",
+    "languages": "ar, zh, en, fr",
+    "parameters_b": 40.0,
+    "tags": [
+      "gguf",
+      "heretic",
+      "qwen3_8",
+      "qwen3_6",
+      "uncensored",
+      "finetune",
+      "Cold Fusion",
+      "GAIN Training"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -140,5 +155,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "3d995b098694a9f16f44d647bbee6245869d5fbffb8e03b026e21b11f2fa2880"
+  "checksum": "020387b54ca422ced3d21db50f28de07bc1762176b9ec062eb20c2b8ce9bf1f7"
 }

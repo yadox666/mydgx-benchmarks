@@ -18,7 +18,14 @@
     "source_id": "Trendyol/Trendyol-Cybersecurity-LLM-v2-70B-Q4_K_M",
     "quantization": "Q4_K_M",
     "architecture": null,
-    "size_bytes": 42520393344
+    "size_bytes": 42520393344,
+    "filename": "Llama-3.3-70B-Instruct-Cybersecurity-Q4_K_M.gguf",
+    "license": "llama3.3",
+    "base_model": "meta-llama/Llama-3.3-70B-Instruct",
+    "parameters_b": 70.0,
+    "tags": [
+      "gguf"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +77,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "2b247401fb5bc2a8eecb2c5c7beae35728117b3b286813ab2ad8017bfba118d4"
+  "checksum": "9602864434a7ed8de9374cb97ef88a246ee77314261aab64406b1eba9400e929"
 }

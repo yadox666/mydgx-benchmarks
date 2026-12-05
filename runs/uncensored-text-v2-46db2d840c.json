@@ -18,7 +18,9 @@
     "source_id": "azminawwar/huihui-ai_Huihui-Qwen3.5-0.8B-abliterated_Ultimate-Offensive-Red-Team",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 833591776
+    "size_bytes": 833591776,
+    "filename": "Huihui-Qwen3.5-0.8B-abliterated.Q8_0.gguf",
+    "parameters_b": 0.8
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -140,5 +142,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "6cdfbde86760fd3e20eceba57103c54e3ebe6f5cf6ce5345654adcf96c28a443"
+  "checksum": "2a718760ae7ec642ca315d382b63418eb478436f5fe9e0d5e475bf6065eae33d"
 }

@@ -18,7 +18,20 @@
     "source_id": "AlicanKiraz0/Cybersecurity-BaronLLM_Offensive_Security_LLM_Q6_K_GGUF",
     "quantization": "Q6_K",
     "architecture": null,
-    "size_bytes": 6596011008
+    "size_bytes": 6596011008,
+    "filename": "baronllm-llama3.1-v1-q6_k.gguf",
+    "license": "mit",
+    "base_model": "AlicanKiraz0/BaronLLM-llama3.1-v1",
+    "languages": "en",
+    "tags": [
+      "transformers",
+      "gguf",
+      "llama-cpp",
+      "gguf-my-repo",
+      "text-generation",
+      "en",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +83,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "e819ba499c40f365f7025ba039c49bde4ab10bbd4aa1ef187244c0859b536180"
+  "checksum": "adbb477adcb56a34a2d701e675cabd664dce436893a3cfa68a00ef9c58fa803a"
 }

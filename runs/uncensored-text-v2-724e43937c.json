@@ -18,7 +18,21 @@
     "source_id": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-GGUF",
     "quantization": "Q6_K",
     "architecture": null,
-    "size_bytes": 22431001824
+    "size_bytes": 22431001824,
+    "filename": "Qwen3.8-27B-ABLITERATED-Q6_K.gguf",
+    "license": "apache-2.0",
+    "base_model": "Blackfrost-AI/Qwen3.8-27B-ABLITERATED-BF16",
+    "parameters_b": 27.0,
+    "tags": [
+      "gguf",
+      "qwen3.8",
+      "qwen",
+      "27b",
+      "dense",
+      "abliterated",
+      "quantized",
+      "multimodal"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -140,5 +154,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "67228fb4aaee86a778f0094b5a70fa687036fa66375cc6dd27d434f3433cb362"
+  "checksum": "a91bd192b8f2d7270157ce232c87a56ee7261286e5a1cef429f67791efd0d5f7"
 }

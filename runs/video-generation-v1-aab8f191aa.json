@@ -18,7 +18,9 @@
     "source_id": "wan2.1_t2v_1.3B_bf16.safetensors",
     "quantization": "BF16",
     "architecture": null,
-    "size_bytes": 9827826743
+    "size_bytes": 9827826743,
+    "filename": "wan2.1_t2v_1.3B_bf16.safetensors, umt5_xxl_fp8_e4m3fn_scaled.safetensors, wan_2.1_vae.safetensors",
+    "parameters_b": 1.3
   },
   "runtime": {
     "engine": "comfyui",
@@ -75,5 +77,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "4c33d713fbb7fae52ee1ec2f18b3e655d2b1ee9326fb9d1d0687d09cdcf2b005"
+  "checksum": "3dac48d7933af092e539a3d91aa3debedb7b581cf10c18132bc90cd750295598"
 }

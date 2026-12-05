@@ -18,7 +18,22 @@
     "source_id": "mradermacher/Bimo-7B-CyberAgent-GGUF",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 8098525344
+    "size_bytes": 8098525344,
+    "filename": "Bimo-7B-CyberAgent.Q8_0.gguf",
+    "license": "apache-2.0",
+    "base_model": "iBimo-o/Bimo-7B-CyberAgent",
+    "languages": "en",
+    "parameters_b": 7.0,
+    "tags": [
+      "transformers",
+      "gguf",
+      "cybersecurity",
+      "security-auditing",
+      "agent",
+      "tool-calling",
+      "function-calling",
+      "code-generation"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +85,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "27eb886fdfd09709e423ddb3ab7f78b4fe089168cc3a59553fc5670dbcb88fd0"
+  "checksum": "5f7c9f756c2af5e89ffbe0b756623ce7577e02d399d7a3b5d81d400fd39ef032"
 }

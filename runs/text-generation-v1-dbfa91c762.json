@@ -18,7 +18,21 @@
     "source_id": "philbert440/Qwen3.8-27B-Uncensored-Cyber-GGUF",
     "quantization": "Q6_K",
     "architecture": null,
-    "size_bytes": 23713536704
+    "size_bytes": 23713536704,
+    "filename": "Qwen3.8-27B-Uncensored-Cyber-Q6_K.gguf",
+    "license": "apache-2.0",
+    "base_model": "philbert440/Qwen3.8-27B-Uncensored-Cyber",
+    "parameters_b": 27.0,
+    "tags": [
+      "gguf",
+      "uncensored",
+      "abliterated",
+      "qwen3",
+      "cyber",
+      "llama.cpp",
+      "image-text-to-text",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +84,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "7cf86e74c81eaf94b93480eb5e7b5fa0978733c2e8707943f6168126ab6f873b"
+  "checksum": "f036becab841da33f2ae7e2044dd51489b74e9e4f995faa4dc8a57f94a9b2d0e"
 }

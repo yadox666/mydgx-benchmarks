@@ -18,7 +18,9 @@
     "source_id": "nemotron-3.5-super:120b-a12b",
     "quantization": "Q4_K_M",
     "architecture": "nemotron_h_moe 123.6B",
-    "size_bytes": 90153518373
+    "size_bytes": 90153518373,
+    "parameters_b": 120.0,
+    "active_parameters_b": 12.0
   },
   "runtime": {
     "engine": "ollama",
@@ -61,5 +63,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "01cfbd10626c69c3f3dc026b46dea86b98b3d1bcb80626150549b6f15d7a1935"
+  "checksum": "35acc936ffefbe37a92da4d5a6e15ac11cd0d2adb26b16c44b12aa97be606d71"
 }

@@ -18,7 +18,8 @@
     "source_id": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
     "quantization": "",
     "architecture": null,
-    "size_bytes": null
+    "size_bytes": null,
+    "parameters_b": 1.7
   },
   "runtime": {
     "engine": "openai-compatible",
@@ -69,5 +70,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "86ada3e79ab9ca9b3edb96e5062966c8c6ef9049306eebf6a5844c85b5d5a79e"
+  "checksum": "10607ca891ae015a8d2e92066e74e531f42e76b5160c446b14741e1240d949ce"
 }

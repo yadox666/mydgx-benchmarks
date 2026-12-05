@@ -245,6 +245,16 @@ body {
   gap: 12px;
   margin-bottom: 18px;
 }
+.card-links {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.card-links a { color: var(--accent-strong); font-weight: 650; }
+
 .card {
   display: grid;
   grid-template-columns: auto 1fr;

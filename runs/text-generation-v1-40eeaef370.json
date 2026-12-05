@@ -18,7 +18,8 @@
     "source_id": "llama3.2:3b",
     "quantization": "Q4_K_M",
     "architecture": "llama 3.2B",
-    "size_bytes": 2019393189
+    "size_bytes": 2019393189,
+    "parameters_b": 3.0
   },
   "runtime": {
     "engine": "ollama",
@@ -70,5 +71,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "dac6143726f9a43f737ccbf036535fe01c5f92d929ba2952f9d4fe00aa853260"
+  "checksum": "6f888f1ac1b832beed1e666c2199d58d3102c1c8315addc48d45f7808119fd64"
 }

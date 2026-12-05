@@ -60,7 +60,18 @@
         "source_id": { "type": ["string", "null"], "maxLength": 256 },
         "quantization": { "type": ["string", "null"], "maxLength": 64 },
         "architecture": { "type": ["string", "null"], "maxLength": 128 },
-        "size_bytes": { "type": ["integer", "null"], "minimum": 0 }
+        "size_bytes": { "type": ["integer", "null"], "minimum": 0 },
+        "filename": { "type": ["string", "null"], "maxLength": 256 },
+        "license": { "type": ["string", "null"], "maxLength": 80 },
+        "base_model": { "type": ["string", "null"], "maxLength": 180 },
+        "languages": { "type": ["string", "null"], "maxLength": 40 },
+        "parameters_b": { "type": ["number", "null"] },
+        "active_parameters_b": { "type": ["number", "null"] },
+        "tags": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "maxLength": 40 }
+        }
       }
     },
     "runtime": {

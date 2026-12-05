@@ -18,7 +18,9 @@
     "source_id": "ltx-2.5",
     "quantization": "BF16",
     "architecture": null,
-    "size_bytes": 39709872236
+    "size_bytes": 39709872236,
+    "filename": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors, gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors, ltx-2.5-video-vae-bf16.safetensors, ltx-2.5-audio-vae-bf16.safetensors, ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+    "parameters_b": 22.0
   },
   "runtime": {
     "engine": "comfyui",
@@ -86,5 +88,5 @@
       "height": 704
     }
   ],
-  "checksum": "c6ec0d562d47a9fd2d6030ab8c1cfba5c3932bb864d6a4d23054ec68dce7cee2"
+  "checksum": "251052a7dff75c3209d6b140ad4f2fa08440da1aff692769e0f53bfb5ef1c925"
 }

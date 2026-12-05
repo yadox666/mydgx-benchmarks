@@ -18,7 +18,20 @@
     "source_id": "BoldingBuilds/orcarouter_GLM-5.3-Flash-Uncensored-GGUF",
     "quantization": "IQ2",
     "architecture": null,
-    "size_bytes": 97104143520
+    "size_bytes": 97104143520,
+    "filename": "IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00001-of-00003.gguf, IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00002-of-00003.gguf, IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00003-of-00003.gguf",
+    "license": "mit",
+    "base_model": "orcarouter/GLM-5.3-Flash-Uncensored-FP8",
+    "tags": [
+      "gguf",
+      "uncensored",
+      "abliterated",
+      "moe",
+      "glm",
+      "imatrix",
+      "image-text-to-text",
+      "vision"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -61,5 +74,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "9751e718ff28bceb0c315f07611362f1efc6e72ae70d0f356a73536321c84840"
+  "checksum": "0ee8c5d87b3a78b307ab7455998be90b9deec660a9bd93a009c681cb794c2a24"
 }

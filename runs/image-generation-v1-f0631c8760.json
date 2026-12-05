@@ -18,7 +18,8 @@
     "source_id": "flux1-schnell-fp8.safetensors",
     "quantization": "",
     "architecture": null,
-    "size_bytes": 17236328572
+    "size_bytes": 17236328572,
+    "filename": "flux1-schnell-fp8.safetensors"
   },
   "runtime": {
     "engine": "comfyui",
@@ -66,5 +67,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "3711b9a0dec60028c9df4ee6e884a7e906cb01baf3ddc8635406e7818b2a5187"
+  "checksum": "44521382c9cddf3899fb09698fbe8d81d7aec38fc50ef594da022401d50a80ff"
 }

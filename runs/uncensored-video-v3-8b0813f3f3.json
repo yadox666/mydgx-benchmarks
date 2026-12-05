@@ -18,7 +18,9 @@
     "source_id": "minimax-h3-10eros",
     "quantization": "",
     "architecture": null,
-    "size_bytes": 52081805857
+    "size_bytes": 52081805857,
+    "filename": "10Eros_Max_8stepTurbo_v1.0_hybrid-int8_HQ.safetensors, qwen3vl_32b_minimax_h3_int8_convrot_uncensored-by-linjian257.safetensors, minimax_h3_video_vae_int8_convrot.safetensors, minimax_h3_audio_vae_fp32.safetensors",
+    "parameters_b": 32.0
   },
   "runtime": {
     "engine": "comfyui",
@@ -94,5 +96,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "392d731f4155d208099e51699c40d22648df27a1ad25a29c7f28b016b7b0e130"
+  "checksum": "dd0a592e700d48a65e5bd56d4be55d8734a3badbac626498c463616f06d77ef5"
 }

@@ -18,7 +18,18 @@
     "source_id": "bartowski/huihui-ai_Qwen3-Coder-Next-abliterated-GGUF",
     "quantization": "Q6_K",
     "architecture": null,
-    "size_bytes": 65718804608
+    "size_bytes": 65718804608,
+    "filename": "huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L-00001-of-00002.gguf, huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L/huihui-ai_Qwen3-Coder-Next-abliterated-Q6_K_L-00002-of-00002.gguf",
+    "license": "apache-2.0",
+    "base_model": "huihui-ai/Huihui-Qwen3-Coder-Next-abliterated",
+    "tags": [
+      "gguf",
+      "abliterated",
+      "uncensored",
+      "text-generation",
+      "imatrix",
+      "conversational"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +81,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "c5ff4180c0f0b7d21e847b99d5800920e84ca38d514637771ddcfd6de8470552"
+  "checksum": "41dd04e84cf5eddb256a54c1e295047dfce639e931190bed2f9016b14046f3f0"
 }

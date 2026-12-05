@@ -18,7 +18,22 @@
     "source_id": "mmp2055/Qwen3.8-27B-Uncensored-bughunter-v7",
     "quantization": "Q4_K_M",
     "architecture": null,
-    "size_bytes": 16810714400
+    "size_bytes": 16810714400,
+    "filename": "Qwen3.8-27B-Uncensored.Q4_K_M.gguf",
+    "license": "apache-2.0",
+    "base_model": "orcarouter/Qwen3.8-27B-Uncensored",
+    "languages": "es, en",
+    "parameters_b": 27.0,
+    "tags": [
+      "gguf",
+      "safetensors",
+      "cybersecurity",
+      "bug-bounty",
+      "red-team",
+      "blue-team",
+      "offensive-security",
+      "defensive-security"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +85,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "94b9531005747ccb32ed1bbd85cedf7fe459bff847debb67166148fe7c904f08"
+  "checksum": "ac79c9bb4114b494778a6bf4e479fe89b02b7923c7fb6a217599ee806c2474c8"
 }

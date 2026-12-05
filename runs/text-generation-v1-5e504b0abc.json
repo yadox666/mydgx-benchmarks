@@ -18,7 +18,21 @@
     "source_id": "igorls/gemma-4-12B-it-heretic-GGUF",
     "quantization": "Q8_0",
     "architecture": null,
-    "size_bytes": 12669645440
+    "size_bytes": 12669645440,
+    "filename": "gemma-4-12B-it-heretic-Q8_0.gguf",
+    "license": "gemma",
+    "base_model": "igorls/gemma-4-12B-it-heretic",
+    "parameters_b": 12.0,
+    "tags": [
+      "gguf",
+      "heretic",
+      "uncensored",
+      "decensored",
+      "abliterated",
+      "gemma-4",
+      "llama.cpp",
+      "ollama"
+    ]
   },
   "runtime": {
     "engine": "llama.cpp",
@@ -70,5 +84,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "c49e204d340623e63e1c4ff1574a64031ae4e76762f173885a8f1521f039cca6"
+  "checksum": "63b09486110232cdd25a4d0a36ccfd707269eb33022bdf5290c3fbfa24d5860d"
 }

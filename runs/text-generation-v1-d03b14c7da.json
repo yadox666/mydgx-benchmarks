@@ -18,7 +18,8 @@
     "source_id": "deepseek-coder:6.7b",
     "quantization": "Q4_0",
     "architecture": "llama 7B",
-    "size_bytes": 3827834503
+    "size_bytes": 3827834503,
+    "parameters_b": 6.7
   },
   "runtime": {
     "engine": "ollama",
@@ -70,5 +71,5 @@
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "5939d500c11a2eccc7dd57a49cb94b018b38a8c6f48e99dd1b2a64dbdb7daf39"
+  "checksum": "19f8180cc77aa0b37bf5fe937ddd10ec3cab4936df28b7620008560d326b7ba0"
 }

@@ -52,7 +52,7 @@ const STR = {
     search: "Buscar modelo, cuantización o GPU",
     leaders_title: "Mejores de esta vista", leaders_note: "Ordenados por score",
     compare_lede: "Dos modelos del mismo tipo, con sus protocolos medidos.",
-    compare_type: "Tipo", choose_model: "Elegir modelo",
+    compare_type: "Tipo", compare_category: "Categoría", choose_model: "Elegir modelo",
     compare_empty: "Elige dos modelos del mismo tipo para verlos lado a lado.",
     compare_missing: "Sin selección",
     profile_title: "Perfil sugerido", profile_lede: "Punto de partida para MyDGX, a partir de los modelos medidos en el catálogo.",
@@ -130,7 +130,7 @@ const STR = {
     search: "Search model, quantization or GPU",
     leaders_title: "Best in this view", leaders_note: "Sorted by score",
     compare_lede: "Two models of the same type, with the protocols that were measured.",
-    compare_type: "Type", choose_model: "Choose a model",
+    compare_type: "Type", compare_category: "Category", choose_model: "Choose a model",
     compare_empty: "Choose two models of the same type to see them side by side.",
     compare_missing: "No selection",
     profile_title: "Suggested profile", profile_lede: "A starting point for MyDGX, taken from the models measured in the catalog.",
@@ -176,7 +176,7 @@ function applyI18n() {
   });
 }
 
-const state = { index: null, family: "text", specialty: "", query: "", version: "latest", compareType: "text", recipes: [], recipeCategory: "all" };
+const state = { index: null, family: "text", specialty: "", query: "", version: "latest", compareType: "text", compareCategory: "", recipes: [], recipeCategory: "all" };
 
 const RECIPE_CATEGORIES = [
   { id: "text", color: "#68b929" },
@@ -758,7 +758,7 @@ function modelKey(entry) {
   return `${(artifact.source_id || prettyName(artifact.name)).toLowerCase()}|${(artifact.quantization || "").toLowerCase()}`;
 }
 
-function modelGroups() {
+function compareGroups() {
   const grouped = new Map();
   for (const entry of bestPerModel(state.index?.entries || [])) {
     if (!matchesFamily(entry, state.compareType)) continue;
@@ -768,6 +768,12 @@ function modelGroups() {
     grouped.set(key, list);
   }
   return [...grouped.values()].sort((a, b) => prettyName(a[0].artifact?.name).localeCompare(prettyName(b[0].artifact?.name), "es"));
+}
+
+function modelGroups() {
+  const groups = compareGroups();
+  if (!state.compareCategory) return groups;
+  return groups.filter((group) => entrySpecialties(group[0]).includes(state.compareCategory));
 }
 
 function compareOptions(groups, excludeKey) {
@@ -785,6 +791,32 @@ function compareOptions(groups, excludeKey) {
   );
 }
 
+function renderCompareCategory() {
+  const wrap = $("#compare-category-wrap");
+  const select = $("#compare-category");
+  const pick = wrap?.closest(".compare-pick");
+  const chat = state.compareType === "text" || state.compareType === "vision" || state.compareType === "uncensored";
+  const counts = Object.fromEntries(SPECIALTIES.map((item) => [item.id, 0]));
+  if (chat) {
+    for (const group of compareGroups()) {
+      for (const id of entrySpecialties(group[0])) if (id in counts) counts[id] += 1;
+    }
+  }
+  const available = SPECIALTIES.filter((item) => item.id !== "general" && counts[item.id]);
+  if (!wrap || !select || !available.length) {
+    state.compareCategory = "";
+    if (wrap) wrap.hidden = true;
+    pick?.classList.remove("has-category");
+    return;
+  }
+  if (state.compareCategory && !counts[state.compareCategory]) state.compareCategory = "";
+  wrap.hidden = false;
+  pick?.classList.add("has-category");
+  select.innerHTML = `<option value="">${escapeHtml(t("family_all"))}</option>`
+    + available.map((item) => `<option value="${item.id}">${escapeHtml(t(`spec_${item.id}`))} · ${counts[item.id]}</option>`).join("");
+  select.value = state.compareCategory;
+}
+
 function renderCompareSelects() {
   const type = $("#compare-type");
   if (type && !type.options.length) {
@@ -793,6 +825,7 @@ function renderCompareSelects() {
       .join("");
     type.value = state.compareType;
   }
+  renderCompareCategory();
   const groups = modelGroups();
   const currentA = $("#compare-a").value;
   const currentB = $("#compare-b").value;
@@ -1304,6 +1337,14 @@ function bind() {
   });
   $("#compare-type").addEventListener("change", (ev) => {
     state.compareType = ev.target.value;
+    state.compareCategory = "";
+    $("#compare-a").value = "";
+    $("#compare-b").value = "";
+    renderCompareSelects();
+    renderCompare();
+  });
+  $("#compare-category")?.addEventListener("change", (ev) => {
+    state.compareCategory = ev.target.value;
     $("#compare-a").value = "";
     $("#compare-b").value = "";
     renderCompareSelects();

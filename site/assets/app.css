@@ -531,10 +531,11 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
 
 .compare-pick {
   display: grid;
-  grid-template-columns: 140px 1fr 1fr;
+  grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
   margin-bottom: 12px;
 }
+.compare-pick.has-category { grid-template-columns: 120px 160px minmax(0, 1fr) minmax(0, 1fr); }
 .compare-pick label {
   display: grid;
   gap: 6px;

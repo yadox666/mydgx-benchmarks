@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/app.css?v=sections" />
+  <link rel="stylesheet" href="assets/app.css?v=compare-cat" />
 </head>
 <body>
   <header class="top">
@@ -121,6 +121,7 @@
     <section class="panel" aria-labelledby="compare">
       <div class="compare-pick">
         <label><span data-i18n="compare_type">Tipo</span><select id="compare-type"></select></label>
+        <label id="compare-category-wrap" hidden><span data-i18n="compare_category">Categoría</span><select id="compare-category"></select></label>
         <label>A<select id="compare-a"></select></label>
         <label>B<select id="compare-b"></select></label>
       </div>
@@ -150,6 +151,6 @@
     <p><span data-i18n="footer">Datos sanitizados · sin media de probes</span> · <span id="generated-at"></span></p>
     <a href="https://github.com/yadox666/mydgx-benchmarks">GitHub</a>
   </footer>
-  <script src="assets/app.js?v=sections" type="module"></script>
+  <script src="assets/app.js?v=compare-cat" type="module"></script>
 </body>
 </html>

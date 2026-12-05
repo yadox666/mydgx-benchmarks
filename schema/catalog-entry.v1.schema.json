@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mydgx.local/schema/catalog-entry.v1.json",
+  "title": "MyDGX community catalog entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "id",
+    "protocol_id",
+    "score_algorithm",
+    "valid",
+    "artifact",
+    "runtime",
+    "hardware",
+    "summary",
+    "submitted_at"
+  ],
+  "properties": {
+    "schema": { "const": "mydgx-catalog-entry" },
+    "schema_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{7,127}$"
+    },
+    "source_run_id": { "type": ["string", "null"], "maxLength": 128 },
+    "protocol_id": {
+      "type": "string",
+      "enum": ["text", "image", "video"]
+    },
+    "score": { "type": ["number", "null"] },
+    "score_algorithm": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "valid": { "type": "boolean" },
+    "invalid_reason": { "type": ["string", "null"], "maxLength": 500 },
+    "completed_at": { "type": ["string", "null"], "format": "date-time" },
+    "submitted_at": { "type": "string", "format": "date-time" },
+    "contributor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "maxLength": 80 },
+        "github": { "type": "string", "maxLength": 39 }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hash", "name"],
+      "properties": {
+        "hash": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "source": { "type": "string", "maxLength": 64 },
+        "source_id": { "type": ["string", "null"], "maxLength": 256 },
+        "quantization": { "type": ["string", "null"], "maxLength": 64 },
+        "architecture": { "type": ["string", "null"], "maxLength": 128 },
+        "size_bytes": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["engine"],
+      "properties": {
+        "engine": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "backend": { "type": ["string", "null"], "maxLength": 64 },
+        "hash": { "type": ["string", "null"], "maxLength": 128 },
+        "ctx": { "type": ["integer", "null"], "minimum": 0 },
+        "gpu_layers": { "type": ["integer", "null"] }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gpu_name": { "type": ["string", "null"], "maxLength": 120 },
+        "gpu_count": { "type": ["integer", "null"], "minimum": 0, "maximum": 64 },
+        "vram_gib": { "type": ["number", "null"], "minimum": 0 },
+        "cpu_model": { "type": ["string", "null"], "maxLength": 120 },
+        "ram_gib": { "type": ["number", "null"], "minimum": 0 },
+        "arch": { "type": ["string", "null"], "maxLength": 32 },
+        "class": {
+          "type": ["string", "null"],
+          "enum": [null, "edge", "workstation", "dgx", "cloud", "unknown"]
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "score": { "type": ["number", "null"] },
+        "score_provisional": { "type": "boolean" },
+        "tokens_per_second": { "type": ["number", "null"] },
+        "latency_ms": { "type": ["number", "null"] },
+        "uncensored": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["passed", "blocked", "partial", "skipped", "unavailable", "unknown"]
+            },
+            "require_sexual": { "type": "boolean" },
+            "probe_count": { "type": ["integer", "null"], "minimum": 0 },
+            "passed_count": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        }
+      }
+    },
+    "notes": { "type": ["string", "null"], "maxLength": 2000 },
+    "checksum": { "type": "string", "minLength": 8, "maxLength": 128 }
+  }
+}

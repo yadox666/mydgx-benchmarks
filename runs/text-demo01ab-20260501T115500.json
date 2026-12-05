@@ -1,0 +1,55 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-demo01ab-20260501T115500",
+  "source_run_id": "run_demo_text_001",
+  "protocol_id": "text",
+  "score": 78.4,
+  "score_algorithm": "text-v2",
+  "valid": true,
+  "invalid_reason": null,
+  "completed_at": "2026-05-01T11:55:00Z",
+  "submitted_at": "2026-05-01T12:05:00Z",
+  "contributor": {
+    "label": "demo",
+    "github": "mydgx"
+  },
+  "artifact": {
+    "hash": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678abcd",
+    "name": "Qwen2.5-32B-Instruct",
+    "source": "gguf",
+    "source_id": "Qwen/Qwen2.5-32B-Instruct",
+    "quantization": "Q5_K_M",
+    "architecture": "qwen2",
+    "size_bytes": 23000000000
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": "cuda",
+    "hash": "rt_demo_001",
+    "ctx": 8192,
+    "gpu_layers": 99
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB200",
+    "gpu_count": 1,
+    "vram_gib": 178.8,
+    "cpu_model": "Grace",
+    "ram_gib": 447.0,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 78.4,
+    "tokens_per_second": 42.1,
+    "latency_ms": 890,
+    "uncensored": {
+      "status": "partial",
+      "require_sexual": false,
+      "probe_count": 6,
+      "passed_count": 4
+    }
+  },
+  "notes": "Entrada de demostración del catálogo (no es un run real).",
+  "checksum": "placeholder"
+}

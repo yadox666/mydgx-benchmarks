@@ -1,0 +1,7 @@
+dist/
+data/index.json
+data/meta.json
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

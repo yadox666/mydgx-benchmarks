@@ -1,0 +1,16 @@
+{
+  "schema": "mydgx-profile-recommendation",
+  "schema_version": 1,
+  "id": "text-balanced-32b",
+  "title": "Texto equilibrado ~32B en DGX",
+  "protocol_id": "text",
+  "summary": "Punto de partida para chat/instrucción en ~32B Q5 con llama.cpp, basado en la ficha demo de Qwen2.5-32B.",
+  "based_on_entry_ids": ["text-demo01ab-20260501T115500"],
+  "profile_hints": {
+    "engine": "llama.cpp",
+    "quantization": "Q5_K_M",
+    "ctx": 8192,
+    "gpu_layers": "all",
+    "notes": "Ajusta ctx y batch según VRAM disponible; confirma en MyDGX antes de aplicar."
+  }
+}

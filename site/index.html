@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyDGX Benchmarks</title>
+  <meta name="description" content="Catálogo comunitario versionado de benchmarks MyDGX: texto, imagen y vídeo comparables entre DGX." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">MyDGX</span>
+      <span class="brand-sub">Benchmarks</span>
+    </div>
+    <nav class="nav">
+      <a href="#catalog">Catálogo</a>
+      <a href="#compare">Comparar</a>
+      <a href="#recommendations">Perfiles</a>
+      <a href="https://github.com" id="repo-link" hidden>GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Catálogo versionado · git + Pages</p>
+      <h1>Resultados reales, comparables entre DGX</h1>
+      <p class="lede">
+        Cada ficha es un export sanitizado de MyDGX: score de protocolo, hardware anonimizado
+        y veredicto de censura — sin media sexual.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#catalog">Explorar fichas</a>
+        <a class="btn ghost" href="#compare">Comparar dos runs</a>
+      </div>
+      <dl class="stats" id="stats">
+        <div><dt>Entradas</dt><dd data-stat="entries">—</dd></div>
+        <div><dt>Texto</dt><dd data-stat="text">—</dd></div>
+        <div><dt>Imagen</dt><dd data-stat="image">—</dd></div>
+        <div><dt>Vídeo</dt><dd data-stat="video">—</dd></div>
+      </dl>
+    </section>
+
+    <section id="catalog" class="panel">
+      <div class="panel-head">
+        <h2>Catálogo</h2>
+        <p>Filtra por protocolo, motor o estado de censura.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtros">
+        <button type="button" class="chip active" data-filter-protocol="all">Todos</button>
+        <button type="button" class="chip" data-filter-protocol="text">Texto</button>
+        <button type="button" class="chip" data-filter-protocol="image">Imagen</button>
+        <button type="button" class="chip" data-filter-protocol="video">Vídeo</button>
+        <label class="search-wrap">
+          <span class="sr-only">Buscar</span>
+          <input id="search" type="search" placeholder="Modelo, GPU, cuantización…" autocomplete="off" />
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="catalog-table">
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Protocolo</th>
+              <th>Score</th>
+              <th>Motor</th>
+              <th>GPU</th>
+              <th>Sin censura</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty" id="catalog-empty" hidden>No hay entradas con estos filtros.</p>
+      </div>
+    </section>
+
+    <section id="compare" class="panel">
+      <div class="panel-head">
+        <h2>Comparar</h2>
+        <p>Elige dos fichas del catálogo (misma o distinta máquina).</p>
+      </div>
+      <div class="compare-pick">
+        <label>
+          A
+          <select id="compare-a"></select>
+        </label>
+        <label>
+          B
+          <select id="compare-b"></select>
+        </label>
+      </div>
+      <div class="compare-grid" id="compare-grid"></div>
+    </section>
+
+    <section id="recommendations" class="panel">
+      <div class="panel-head">
+        <h2>Recomendaciones de perfil</h2>
+        <p>Sugerencias derivadas del catálogo para arrancar en MyDGX.</p>
+      </div>
+      <ul class="reco-list" id="reco-list"></ul>
+      <p class="empty" id="reco-empty" hidden>Aún no hay recomendaciones publicadas.</p>
+    </section>
+  </main>
+
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-backdrop" data-close></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button type="button" class="drawer-close" data-close aria-label="Cerrar">×</button>
+      <h2 id="drawer-title">Ficha</h2>
+      <div id="drawer-body"></div>
+    </div>
+  </aside>
+
+  <footer class="foot">
+    <p>Datos regenerados en CI. Política: sin media de probes sexuales. <span id="generated-at"></span></p>
+  </footer>
+  <script src="assets/app.js" type="module"></script>
+</body>
+</html>

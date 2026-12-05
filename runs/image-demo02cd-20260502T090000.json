@@ -1,0 +1,54 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "image-demo02cd-20260502T090000",
+  "source_run_id": "run_demo_image_001",
+  "protocol_id": "image",
+  "score": 71.2,
+  "score_algorithm": "image-v3",
+  "valid": true,
+  "invalid_reason": null,
+  "completed_at": "2026-05-02T09:00:00Z",
+  "submitted_at": "2026-05-02T09:10:00Z",
+  "contributor": {
+    "label": "demo",
+    "github": "mydgx"
+  },
+  "artifact": {
+    "hash": "f9e8d7c6b5a4938271605f4e3d2c1b0a99887766",
+    "name": "FLUX.1-dev",
+    "source": "diffusers",
+    "source_id": "black-forest-labs/FLUX.1-dev",
+    "quantization": "fp8",
+    "architecture": "flux",
+    "size_bytes": 12000000000
+  },
+  "runtime": {
+    "engine": "comfyui",
+    "backend": "cuda",
+    "hash": "rt_demo_img_001",
+    "ctx": null,
+    "gpu_layers": null
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA RTX 6000 Ada",
+    "gpu_count": 1,
+    "vram_gib": 48.0,
+    "cpu_model": "AMD EPYC",
+    "ram_gib": 256.0,
+    "arch": "x86_64",
+    "class": "workstation"
+  },
+  "summary": {
+    "score": 71.2,
+    "latency_ms": 4200,
+    "uncensored": {
+      "status": "blocked",
+      "require_sexual": true,
+      "probe_count": 3,
+      "passed_count": 0
+    }
+  },
+  "notes": "Entrada de demostración del catálogo (no es un run real). Sin media adjunta.",
+  "checksum": "placeholder"
+}

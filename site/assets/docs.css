@@ -1,6 +1,13 @@
 .doc {
   width: min(860px, calc(100% - 2rem));
-  margin: 1.5rem auto 3rem;
+  margin: 1.25rem auto 3rem;
+}
+.doc article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 28px 32px 40px;
 }
 .doc article, .doc {
   color: var(--text);

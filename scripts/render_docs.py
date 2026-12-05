@@ -142,6 +142,9 @@ def page(title: str, body: str, lang: str, depth: int) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{html.escape(title)} · MyDGX Benchmarks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
   <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="{prefix}assets/app.css?v=docs" />
   <link rel="stylesheet" href="{prefix}assets/docs.css?v=docs" />
@@ -183,7 +186,7 @@ def main() -> int:
         markdown = source.read_text(encoding="utf-8")
         target = DOCS / target_rel
         target.parent.mkdir(parents=True, exist_ok=True)
-        depth = len(Path(target_rel).parts) - 1
+        depth = len(Path(target_rel).parts)
         target.write_text(
             page(title_of(markdown, target.stem), render(markdown), lang, depth),
             encoding="utf-8",

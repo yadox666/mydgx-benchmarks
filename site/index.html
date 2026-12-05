@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/app.css" />
 </head>
 <body>
@@ -59,6 +60,14 @@
         <span class="sr-only">Buscar</span>
         <input id="search" type="search" placeholder="Buscar modelo, cuantización o GPU" autocomplete="off" />
       </label>
+    </section>
+
+    <section id="chart" class="panel chart-panel" aria-label="Gráfico">
+      <header>
+        <h2 id="chart-title">Gráfico</h2>
+        <p id="chart-note">Comparación de la vista actual</p>
+      </header>
+      <div id="chart-body"></div>
     </section>
 
     <section id="leaders" class="leaders" aria-label="Mejores scores">

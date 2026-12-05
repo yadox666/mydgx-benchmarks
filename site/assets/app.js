@@ -103,6 +103,49 @@ function bestPerModel(rows) {
   return [...groups.values()];
 }
 
+function chartPoint(entry) {
+  const summary = entry.summary || {};
+  if ((state.family === "text" || state.family === "vision") && summary.output_tokens_per_second?.mean != null) {
+    return { value: Number(summary.output_tokens_per_second.mean), unit: "tok/s", better: "higher" };
+  }
+  if (state.family === "audio" && summary.real_time_factor?.mean != null) {
+    return { value: Number(summary.real_time_factor.mean), unit: "RTF", better: "lower" };
+  }
+  if (entry.score == null || Number.isNaN(Number(entry.score))) return null;
+  return { value: Number(entry.score), unit: "score", better: "higher" };
+}
+
+function renderChart(rows) {
+  const title = $("#chart-title");
+  const note = $("#chart-note");
+  const body = $("#chart-body");
+  if (!title || !body) return;
+  const points = bestPerModel(rows)
+    .map((entry) => ({ entry, point: chartPoint(entry) }))
+    .filter((item) => item.point && item.point.value > 0);
+  const unit = points[0]?.point.unit || "score";
+  const same = points.filter((item) => item.point.unit === unit);
+  const better = same[0]?.point.better || "higher";
+  same.sort((a, b) => (better === "lower" ? a.point.value - b.point.value : b.point.value - a.point.value));
+  const top = same.slice(0, 8);
+  const max = Math.max(...top.map((item) => item.point.value), 1);
+  title.textContent = unit === "tok/s" ? "Salida" : unit === "RTF" ? "Tiempo real" : "Score";
+  note.textContent = top.length
+    ? `${top.length} modelos de esta vista · ${better === "lower" ? "menor es mejor" : "mayor es mejor"}`
+    : "Sin datos para graficar";
+  body.innerHTML = top
+    .map((item) => {
+      const width = Math.max(6, Math.round((item.point.value / max) * 100));
+      const label = unit === "tok/s" ? `${item.point.value.toFixed(1)} tok/s` : unit === "RTF" ? item.point.value.toFixed(3) : item.point.value.toFixed(1);
+      return `<div class="chart-row">
+        <button type="button" data-open="${escapeHtml(item.entry.id)}">${escapeHtml(prettyName(item.entry.artifact?.name))}</button>
+        <div class="chart-track"><span style="width:${width}%"></span></div>
+        <b>${escapeHtml(label)}</b>
+      </div>`;
+    })
+    .join("");
+}
+
 function renderLeaders(rows) {
   let top;
   if (state.family === "all" && !state.query.trim()) {
@@ -539,6 +582,7 @@ function openDrawer(id) {
 
 function paint() {
   const rows = filtered();
+  renderChart(rows);
   renderLeaders(rows);
   renderCards(rows);
 }

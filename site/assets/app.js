@@ -3,12 +3,12 @@ document.documentElement.lang = LANG;
 
 const STR = {
   es: {
-    nav_catalog: "Catálogo", nav_recipes: "Recetas", nav_rank: "Puntuación", nav_compare: "Comparar", nav_profiles: "Perfiles", nav_docs: "Documentos", nav_download: "Download",
-    score_kicker: "Resultados", score_title: "Puntuación",
+    nav_catalog: "Catálogo", nav_recipes: "Recetas", nav_rank: "Ranking", nav_compare: "Comparar", nav_profiles: "Perfiles", nav_docs: "Documentos", nav_download: "Download",
+    score_kicker: "Resultados", score_title: "Ranking",
     score_lede: "Ordena los modelos de la vista actual. En texto manda la salida en tok/s; en voz, el tiempo real; en imagen, vídeo y el resto, el score.",
     models_kicker: "Catálogo", models_title: "Modelos medidos",
     models_lede: "Una ficha por modelo y cuantización, con la última medición de cada protocolo: score, velocidad, memoria y licencia.",
-    recipes_kicker: "Perfiles", recipes_title: "Recetas / perfiles",
+    recipes_kicker: "Perfiles", recipes_title: "Recetas",
     compare_kicker: "Lado a lado",
     profile_kicker: "Recomendación",
     recipes_lede: "Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.",
@@ -81,12 +81,12 @@ const STR = {
     no_reco: "Aún no hay recomendaciones.",
   },
   en: {
-    nav_catalog: "Catalog", nav_recipes: "Recipes", nav_rank: "Scoring", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
-    score_kicker: "Results", score_title: "Scoring",
+    nav_catalog: "Catalog", nav_recipes: "Recipes", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
+    score_kicker: "Results", score_title: "Ranking",
     score_lede: "Ranks the models in the current view. Text uses output tok/s, voice uses real time, and image, video and the rest use the score.",
     models_kicker: "Catalog", models_title: "Tested models",
     models_lede: "One card per model and quantization, with the latest run of each protocol: score, speed, memory and license.",
-    recipes_kicker: "Profiles", recipes_title: "Recipes / profiles",
+    recipes_kicker: "Profiles", recipes_title: "Recipes",
     compare_kicker: "Side by side",
     profile_kicker: "Recommendation",
     recipes_lede: "Measured combinations that fit together in a DGX Spark. Each model links to its catalog card.",
@@ -199,7 +199,7 @@ const SPECIALTIES = [
   { id: "medical", color: "#2fb3a3", pattern: /(?:^|[^a-z0-9])(?:medical|medicine|meditron|medgemma|biomedical|biomed|clinical)(?:[^a-z0-9]|$)/i },
   { id: "legal", color: "#8a63d2", pattern: /(?:^|[^a-z0-9])(?:lawyer|lawstral|legal)(?:[^a-z0-9]|$)/i },
   { id: "translation", color: "#3e8fdc", pattern: /(?:^|[^a-z0-9])(?:translation|translator|translate|nllb|madlad)(?:[^a-z0-9]|$)/i },
-  { id: "writing", color: "#d4703a", pattern: /(?:^|[^a-z0-9])(?:role[-_. ]?play|roleplay|storywriter|novelist|creative[-_. ]?writing)(?:[^a-z0-9]|$)/i },
+  { id: "writing", color: "#d4703a", pattern: /(?:^|[^a-z0-9])(?:role[-_. ]?play|roleplay|storywriter|novelist|creative[-_. ]?writing|magnum)(?:[^a-z0-9]|$)/i },
 ];
 
 // Names the shared pattern misreads. Same judgments already stored for these repos.

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/app.css?v=compare-cat" />
+  <link rel="stylesheet" href="assets/app.css?v=ranking" />
 </head>
 <body>
   <header class="top">
@@ -25,7 +25,7 @@
     <nav>
       <a href="#catalog" data-i18n="nav_catalog">Catálogo</a>
       <a href="#recipes" data-i18n="nav_recipes">Recetas</a>
-      <a href="#scoring" data-i18n="nav_rank">Puntuación</a>
+      <a href="#ranking" data-i18n="nav_rank">Ranking</a>
       <a href="#compare" data-i18n="nav_compare">Comparar</a>
       <a href="#profiles" data-i18n="nav_profiles">Perfiles</a>
       <a href="docs/index.html" data-i18n="nav_docs">Documentos</a>
@@ -77,12 +77,12 @@
       </label>
     </section>
 
-    <div class="section-split" id="scoring">
+    <div class="section-split" id="ranking">
       <p class="eyebrow" data-i18n="score_kicker">Resultados</p>
-      <h2 data-i18n="score_title">Puntuación</h2>
+      <h2 data-i18n="score_title">Ranking</h2>
       <p data-i18n="score_lede">Ordena los modelos de la vista actual. En texto manda la salida en tok/s; en voz, el tiempo real; en imagen, vídeo y el resto, el score.</p>
     </div>
-    <section id="chart" class="panel chart-panel" aria-label="Puntuación">
+    <section id="chart" class="panel chart-panel" aria-label="Ranking">
       <p id="chart-note" class="chart-caption">Comparación de la vista actual</p>
       <div id="chart-body"></div>
       <header class="inset-head">
@@ -104,7 +104,7 @@
 
     <div class="section-split" id="recipes">
       <p class="eyebrow" data-i18n="recipes_kicker">Perfiles</p>
-      <h2 data-i18n="recipes_title">Recetas / perfiles</h2>
+      <h2 data-i18n="recipes_title">Recetas</h2>
       <p data-i18n="recipes_lede">Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.</p>
     </div>
     <section class="panel" aria-labelledby="recipes">
@@ -151,6 +151,6 @@
     <p><span data-i18n="footer">Datos sanitizados · sin media de probes</span> · <span id="generated-at"></span></p>
     <a href="https://github.com/yadox666/mydgx-benchmarks">GitHub</a>
   </footer>
-  <script src="assets/app.js?v=compare-cat" type="module"></script>
+  <script src="assets/app.js?v=ranking" type="module"></script>
 </body>
 </html>

@@ -777,7 +777,8 @@ table.mini td:last-child { text-align: right; font-weight: 650; }
 }
 .recipe-actions a:hover, .recipe-actions button:hover { border-color: var(--accent); color: var(--accent-strong); }
 .pill.cat { border: 1px solid color-mix(in srgb, var(--category) 45%, var(--border)); color: var(--category); background: color-mix(in srgb, var(--category) 12%, var(--surface)); }
-#recipe-filters .chip { display: inline-flex; align-items: center; gap: 6px; }
+#recipe-filters { margin-bottom: 12px; }
+#recipe-filters .chip { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
 #recipe-filters .chip b { min-width: 16px; padding: 0 5px; border-radius: 999px; background: var(--surface); color: var(--text-muted); font-size: 11px; text-align: center; }
 #recipe-filters .chip.active b { background: var(--accent); color: #fff; }
 

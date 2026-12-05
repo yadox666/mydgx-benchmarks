@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T12:59:00.478761+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "13aaa7bda2952d3e3fb3e534fcf26748a1f373e3d67d7c97dd672cf915d3f1be",
     "name": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "tts-roundtrip-intelligibility-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 100.0,
     "score_dimensions": {
       "audio_integrity": 100.0,
       "intelligibility": 100,
@@ -48,12 +45,29 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 100.0
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "tts-roundtrip-intelligibility-v1",
+    "total_ms": {
+      "p50": 2828.14,
+      "p95": 3455.45
+    },
+    "real_time_factor": {
+      "mean": 0.6855
+    },
+    "audio_validation": {
+      "integrity_percent": 100.0
+    },
+    "intelligibility": {
+      "available": true,
+      "word_error_rate": 0.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "5c0ed6372e309300381f84b27b365eed48cc5ca41a20af86e40aa2b93bcea5f6"
+  "checksum": "86ada3e79ab9ca9b3edb96e5062966c8c6ef9049306eebf6a5844c85b5d5a79e"
 }

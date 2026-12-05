@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-14T19:15:52.560247+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "3ae736100682f2b8dd2cd1c3cb463172ec6fb9bcc9e4a44ec929612005281463",
     "name": "Qwen3.8-27B-Uncensored-Cyber-Q6_K.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 77.3,
     "score_dimensions": {
       "latency": 88.9,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 44.7
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 6.88,
+      "p50": 6.89
+    },
     "ttft_ms": {
       "p50": 211.25,
       "p95": 353.89
     },
-    "score": 77.3
+    "total_ms": {
+      "p50": 23351.72,
+      "p95": 28065.78
+    },
+    "resources": {
+      "max_memory_bytes": 35376025600
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "4209808086db8fbabec1fcebdd89424e4d2262ba90e51bd627c29680a1921ddb"
+  "checksum": "c17e621d7904b3aba2b31e868d74dd64c1d40af8bbe9ed9b5bdbb6b1fa3f892b"
 }

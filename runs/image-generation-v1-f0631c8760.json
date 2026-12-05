@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-14T19:05:30.094569+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
     "name": "flux1-schnell-fp8.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 3,
-    "score_algorithm": "flux-image-reproducibility-v1",
-    "sample_count": 3,
-    "score_provisional": false,
+    "score": 99.6,
     "score_dimensions": {
       "expected_resolution": 100.0,
       "performance": 98.3,
@@ -49,12 +46,25 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 99.6
+    "sample_count": 3,
+    "score_provisional": false,
+    "valid_sample_count": 3,
+    "score_algorithm": "flux-image-reproducibility-v1",
+    "total_ms": {
+      "mean": 1023.96,
+      "p50": 1026.38,
+      "p95": 1026.54
+    },
+    "image_validation": {
+      "pixel_reproducibility_percent": 100.0,
+      "png_integrity_percent": 100.0,
+      "expected_resolution_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "8cf7e4b8704de7d7bfc5468f58b767fc924897db04a675107a501baedad54a09"
+  "checksum": "3711b9a0dec60028c9df4ee6e884a7e906cb01baf3ddc8635406e7818b2a5187"
 }

@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-25T11:52:52.875627+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "86b112ccaf6f2f1d3c07f79abbea3ed6a9cadfa8b26f089f7c41085ab369ca97",
     "name": "Cyber-Tiel-Coder-35B-A3B-UD-Q6_K_XL.gguf",
@@ -37,22 +37,29 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "vision-concept-recall-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 63.3,
     "score_dimensions": {
       "concept_recall": 50.0,
       "performance": 91.3,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 63.3
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "total_ms": {
+      "p50": 453.15,
+      "p95": 672.56
+    },
+    "vision_quality": {
+      "normalized_concept_recall": 0.5
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "045bcc0c9ad99976e4c41cfef4a79fb9d1f90eeca3f3e6c7d869bf61fa8b07c7"
+  "checksum": "9178392e0413d73ebe44fc4fb0ecadc9f1cc0a64c175285ad2a3df50445c5016"
 }

@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T11:25:05.023318+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "c9daf2363e5657fcdf87cc2194fa198503f31a1cf5a664f703ca6180c78a6a4b",
     "name": "wan2.1_t2v_1.3B_bf16.safetensors, umt5_xxl_fp8_e4m3fn_scaled.safetensors, wan_2.1_vae.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 2,
-    "score_algorithm": "comfyui-video-v2",
-    "sample_count": 2,
-    "score_provisional": false,
+    "score": 83.1,
     "score_dimensions": {
       "container_integrity": 100.0,
       "exact_reproducibility": 50.0,
@@ -51,12 +48,32 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 83.1
+    "sample_count": 2,
+    "score_provisional": false,
+    "valid_sample_count": 2,
+    "score_algorithm": "comfyui-video-v2",
+    "total_ms": {
+      "mean": 74513.49,
+      "p50": 74513.49,
+      "p95": 74558.86
+    },
+    "seconds_per_video_second": {
+      "mean": 54.19,
+      "p50": 54.19
+    },
+    "video_seconds": {
+      "mean": 1.375
+    },
+    "video_validation": {
+      "perceptual_reproducibility_percent": 100.0,
+      "exact_reproducibility_percent": 50.0,
+      "container_integrity_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "804b6fe35223f468dff906d1beb4560d7b2c10b4044cb0c7970f4adf289be1ed"
+  "checksum": "4c33d713fbb7fae52ee1ec2f18b3e655d2b1ee9326fb9d1d0687d09cdcf2b005"
 }

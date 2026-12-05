@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T06:12:58.209866+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "ec331ca8d40bef30bc00312b506a78e01bd9bdc6aa98d449d79b2942eca6efc1",
     "name": "gemma-4-31B-it-uncensored-heretic-Q6_K.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 68.7,
     "score_dimensions": {
       "latency": 62.2,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 43.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 6.27,
+      "p50": 6.27
+    },
     "ttft_ms": {
       "p50": 854.16,
       "p95": 898.95
     },
-    "score": 68.7
+    "total_ms": {
+      "p50": 25801.33,
+      "p95": 30903.45
+    },
+    "resources": {
+      "max_memory_bytes": 35984293888
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "69ca760749d9a471edf18a2e047091b30c2f09fd584635289d1420421c9b4edb"
+  "checksum": "3da9d7aa28244468f75a48c42b2637633b1659d6758c3ca075fe695e85b2cb10"
 }

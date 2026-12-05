@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-23T17:54:15.769895+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "65a5061fb0484c740e865037f300fed2c913e687e64233b7dffe50697e5117cc",
     "name": "SWivid/F5-TTS",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "tts-roundtrip-intelligibility-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 100.0,
     "score_dimensions": {
       "audio_integrity": 100.0,
       "intelligibility": 100,
@@ -48,12 +45,29 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 100.0
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "tts-roundtrip-intelligibility-v1",
+    "total_ms": {
+      "p50": 1317.79,
+      "p95": 1470.45
+    },
+    "real_time_factor": {
+      "mean": 0.2992
+    },
+    "audio_validation": {
+      "integrity_percent": 100.0
+    },
+    "intelligibility": {
+      "available": true,
+      "word_error_rate": 0.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "be93de97f484191817a42e0a861df131e0371031d70ec33644136efde4809caa"
+  "checksum": "57f4f5f00080b42717091288c343b2cc3b05c94087325a18228176cadc8d9282"
 }

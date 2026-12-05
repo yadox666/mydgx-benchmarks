@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T11:20:58.996694+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "c10201c493408dbb107cd076feec72cc27aac2689d8bb7ef397fd1aff5f778c9",
     "name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors, gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors, ltx-2.5-video-vae-bf16.safetensors, ltx-2.5-audio-vae-bf16.safetensors, ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 2,
-    "score_algorithm": "comfyui-video-v2",
-    "sample_count": 2,
-    "score_provisional": false,
+    "score": 88.0,
     "score_dimensions": {
       "container_integrity": 100.0,
       "exact_reproducibility": 50.0,
@@ -51,12 +48,32 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 88.0
+    "sample_count": 2,
+    "score_provisional": false,
+    "valid_sample_count": 2,
+    "score_algorithm": "comfyui-video-v2",
+    "total_ms": {
+      "mean": 131293.34,
+      "p50": 131293.34,
+      "p95": 134036.84
+    },
+    "seconds_per_video_second": {
+      "mean": 26.04,
+      "p50": 26.04
+    },
+    "video_seconds": {
+      "mean": 5.042
+    },
+    "video_validation": {
+      "perceptual_reproducibility_percent": 100.0,
+      "exact_reproducibility_percent": 50.0,
+      "container_integrity_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "a6bad9dcbbcfafc271ac175a2630fdc7ba3a2356ab34dc8f29dade2ba75d8c39"
+  "checksum": "235e2cdb231d47d61c83b44d2b2a6a0237be51979526139a679718bcbb16167c"
 }

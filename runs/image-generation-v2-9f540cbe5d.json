@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-05T06:01:41.396484+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
     "name": "flux1-schnell-fp8.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "comfyui-image-reproducibility-v2",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 97.7,
     "score_dimensions": {
       "expected_resolution": 100.0,
       "performance": 91.0,
@@ -49,12 +46,45 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 97.7
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "comfyui-image-reproducibility-v2",
+    "total_ms": {
+      "mean": 5662.82,
+      "p50": 5679.98,
+      "p95": 6275.84
+    },
+    "image_validation": {
+      "pixel_reproducibility_percent": 100.0,
+      "png_integrity_percent": 100.0,
+      "expected_resolution_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "8f118f48b04805b26416c4d5e21ac2595381b07d39a5678056b7f14624a87eae"
+  "outputs": [
+    {
+      "case_id": "flux-still-life",
+      "label": "Bodegón",
+      "prompt": "A studio photograph of a red ceramic mug beside a green pear on a plain wooden table, soft window light, centered composition",
+      "kind": "image",
+      "file": "5a81657da6dd8ba1bfb3a3067f255b7536dea4b557cc2f328dcb27b157bb4596.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "case_id": "titled-poster",
+      "label": "Póster con texto",
+      "prompt": "Travel poster with the titles DGX SPARK and LOCAL AI LAB over a sunset mountain range.",
+      "kind": "image",
+      "file": "c36c501a27de08dbf67b9ac91a5a44b9e5d3c43000dbd249536a18e2284f8479.png",
+      "width": 768,
+      "height": 512
+    }
+  ],
+  "checksum": "2499b0985acb02a865d585f247841ed7111c7b7dcbe836727ac5ac0c42128518"
 }

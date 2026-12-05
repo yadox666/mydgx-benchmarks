@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-22T17:07:38.515905+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "8e2dc7bbc8d65b0a2ea8c86586bf71e457c2171f59d726117e13b19dbede305d",
     "name": "huihui-ai_Qwen3-Coder-Next-abliterated-Q4_K_M.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 93.8,
     "score_dimensions": {
       "latency": 95.8,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 86.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 52.02,
+      "p50": 51.91
+    },
     "ttft_ms": {
       "p50": 77.86,
       "p95": 140.25
     },
-    "score": 93.8
+    "total_ms": {
+      "p50": 3121.62,
+      "p95": 3878.99
+    },
+    "resources": {
+      "max_memory_bytes": 56389513216
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "d7683646a8e03a8ef937472324a174aa8225b21876d3be0d4cfd0440406738b7"
+  "checksum": "30bf772dfd27fc14c994a2f5bb451992b74f668b98dfae58695e75ddc38bd554"
 }

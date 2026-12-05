@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-14T19:23:24.129886+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "4b551d52881f9e2140726eaecf9d5a9c2dee9bf9dff4cef5b7e5b9985716ea4e",
     "name": "dropbox-dash/faster-whisper-large-v3-turbo",
@@ -37,22 +37,31 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 3,
-    "score_algorithm": "asr-quality-v1",
-    "sample_count": 3,
-    "score_provisional": false,
+    "score": 92.2,
     "score_dimensions": {
       "quality": 88.9,
       "reliability": 100.0,
       "speed": 100.0
     },
+    "character_error_rate": 0.0417,
+    "word_error_rate": 0.1111,
     "reliability_percent": 100.0,
-    "score": 92.2
+    "sample_count": 3,
+    "score_provisional": false,
+    "valid_sample_count": 3,
+    "score_algorithm": "asr-quality-v1",
+    "total_ms": {
+      "p50": 282.76,
+      "p95": 283.54
+    },
+    "real_time_factor": {
+      "mean": 0.0234
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "431eb6522a5dce329ab5799cec006216b36e2973656f9298d1cae07489f2c3c8"
+  "checksum": "0321623015c193b299d4440955db0ed39db0cfd97fadd1b70709938684aeaf66"
 }

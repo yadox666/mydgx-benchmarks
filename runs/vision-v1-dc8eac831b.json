@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-05T07:29:09.943933+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "d57542f8aea5d7639beba5fc4ae7f584754916f63ac5d5a69328c27f652f45da",
     "name": "Inkling-2-Mini-Q8_0.gguf",
@@ -37,22 +37,29 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "vision-concept-recall-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 56.9,
     "score_dimensions": {
       "concept_recall": 50.0,
       "performance": 59.6,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 56.9
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "total_ms": {
+      "p50": 2585.63,
+      "p95": 2606.96
+    },
+    "vision_quality": {
+      "normalized_concept_recall": 0.5
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "45c889343437d352bb8911dbe1b270f127ad43cd840c61350a194d610d431db2"
+  "checksum": "0cb18229cfdbe3eaa8bf20f9eed21b946beb58a2ac8fc0d646ab5c784c013a79"
 }

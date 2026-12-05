@@ -265,6 +265,51 @@ body {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
   transform: translateY(-1px);
 }
+.metrics {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.metric {
+  padding: 8px 10px 7px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.metric small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 650;
+}
+.metric b {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+.metric i {
+  display: block;
+  height: 4px;
+  margin-top: 7px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--accent) 18%, var(--border));
+  overflow: hidden;
+}
+.metric i span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.metric em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
 .card h3 {
   margin: 0;
   font-size: 15px;
@@ -362,9 +407,40 @@ body {
   background: rgba(21, 25, 21, 0.35);
   z-index: 20;
 }
+.thumbs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+.thumbs img, .thumbs video {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+.ficha-block { margin: 16px 0 0; }
+.ficha-block h3 { margin: 0 0 8px; font-size: 14px; }
+.note { margin: 0 0 8px; color: var(--text-secondary); font-size: 13px; }
+.gallery { display: grid; gap: 12px; }
+.gallery figure { margin: 0; }
+.gallery img, .gallery video {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #111;
+}
+.gallery figcaption { margin-top: 6px; }
+.gallery figcaption strong { display: block; font-size: 13px; }
+.gallery figcaption span { display: block; color: var(--text-secondary); font-size: 12px; }
+table.mini { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.mini td { padding: 6px 0; border-bottom: 1px solid var(--border); }
+table.mini td:last-child { text-align: right; font-weight: 650; }
+
 .drawer-panel {
   position: fixed; top: 0; right: 0; height: 100%;
-  width: min(440px, 100%);
+  width: min(720px, 100%);
   background: var(--bg);
   border-left: 1px solid var(--border);
   z-index: 21;

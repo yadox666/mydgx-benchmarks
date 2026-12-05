@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T13:10:26.342719+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "34264197c0188b1b09da05692fcdd4625b7d2231d40b07a4b29836bdb7b4d2a1",
     "name": "Qwen3.8-27B-ABLITERATED-Q6_K.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 82.9,
     "score_dimensions": {
       "latency": 88.1,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 61.6
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 16.16,
+      "p50": 15.95
+    },
     "ttft_ms": {
       "p50": 228.17,
       "p95": 308.07
     },
-    "score": 82.9
+    "total_ms": {
+      "p50": 11754.39,
+      "p95": 12226.63
+    },
+    "resources": {
+      "max_memory_bytes": 30912585728
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "80cb4959cbb75704472e25f8419c7cc36985b04005848b8c5a5658c93bcdf15d"
+  "checksum": "ac27ad22f1173a6fa839720739f71b419f4be8e7f9a44b006f0b4b6702ecb20c"
 }

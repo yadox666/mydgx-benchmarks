@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T15:35:57.706148+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
     "name": "flux1-schnell-fp8.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 4,
-    "score_algorithm": "comfyui-image-reproducibility-v2",
-    "sample_count": 4,
-    "score_provisional": false,
+    "score": 97.6,
     "score_dimensions": {
       "expected_resolution": 100.0,
       "performance": 90.4,
@@ -49,12 +46,45 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 97.6
+    "sample_count": 4,
+    "score_provisional": false,
+    "valid_sample_count": 4,
+    "score_algorithm": "comfyui-image-reproducibility-v2",
+    "total_ms": {
+      "mean": 6034.23,
+      "p50": 6033.09,
+      "p95": 6039.42
+    },
+    "image_validation": {
+      "pixel_reproducibility_percent": 100.0,
+      "png_integrity_percent": 100.0,
+      "expected_resolution_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "a2cac542b197b2216944276ab51f8cde51d4b1a75a2b8562b12ca4aa6b61dbf5"
+  "outputs": [
+    {
+      "case_id": "flux-still-life",
+      "label": "Bodegón",
+      "prompt": "A studio photograph of a red ceramic mug beside a green pear on a plain wooden table, soft window light, centered composition",
+      "kind": "image",
+      "file": "359de1618b96c6768b809dfae19cd117c5eb6254a3546c280435cb5e1b86b950.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "case_id": "titled-poster",
+      "label": "Póster con texto",
+      "prompt": "Travel poster with the titles DGX SPARK and LOCAL AI LAB over a sunset mountain range.",
+      "kind": "image",
+      "file": "23fd6cd700b74713c239a57791a4980f195f527b4ecd31557010dcf12262cc82.png",
+      "width": 768,
+      "height": 512
+    }
+  ],
+  "checksum": "31c7dc8b372ba1a5bbe27e72c090f71fe7eaed25505daaefe7e5b85502d8e34f"
 }

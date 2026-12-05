@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T06:57:24.163107+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "3dbdb36ded6d1aa7a652e3ee0e5e49496cab492bb83c5e08d1e19686a7da9331",
     "name": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 86.7,
     "score_dimensions": {
       "latency": 89.8,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 71.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 25.49,
+      "p50": 25.5
+    },
     "ttft_ms": {
       "p50": 193.15,
       "p95": 481.17
     },
-    "score": 86.7
+    "total_ms": {
+      "p50": 6444.08,
+      "p95": 8028.71
+    },
+    "resources": {
+      "max_memory_bytes": 92874506240
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "81b88f91937b52a6613abcf5b235f40a317854669acd0b2b81072663c259f728"
+  "checksum": "55cd0e79b7e919715eb5bb91ae90c268cfe4646dcce04faa7f1a5b9358592a2a"
 }

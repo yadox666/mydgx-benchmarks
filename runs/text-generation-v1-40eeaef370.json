@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-13T22:30:29.454603+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
     "name": "llama3.2:3b",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 98.3,
     "score_dimensions": {
       "latency": 97.9,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 99.5
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 97.68,
+      "p50": 97.44
+    },
     "ttft_ms": {
       "p50": 37.34,
       "p95": 50.04
     },
-    "score": 98.3
+    "total_ms": {
+      "p50": 1678.39,
+      "p95": 2080.12
+    },
+    "resources": {
+      "max_memory_bytes": 47541350400
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "9630eb60d0a90e4249fb29bdaf0d2f0e9ca049f44db62b6fcbf58d8ecec9eed3"
+  "checksum": "dac6143726f9a43f737ccbf036535fe01c5f92d929ba2952f9d4fe00aa853260"
 }

@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-14T19:23:38.762830+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "4825b10fd694814d9e38844763fafcc8ed3f1bb2ba0f8f83c24ee7847541bd41",
     "name": "openai/whisper-large-v3-turbo",
@@ -37,22 +37,31 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 3,
-    "score_algorithm": "asr-quality-v1",
-    "sample_count": 3,
-    "score_provisional": false,
+    "score": 92.2,
     "score_dimensions": {
       "quality": 88.9,
       "reliability": 100.0,
       "speed": 100.0
     },
+    "character_error_rate": 0.0417,
+    "word_error_rate": 0.1111,
     "reliability_percent": 100.0,
-    "score": 92.2
+    "sample_count": 3,
+    "score_provisional": false,
+    "valid_sample_count": 3,
+    "score_algorithm": "asr-quality-v1",
+    "total_ms": {
+      "p50": 164.43,
+      "p95": 171.08
+    },
+    "real_time_factor": {
+      "mean": 0.0138
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "2ba6c4ec62d81fae6b05fa0bafa59b2c20f55be90670b761759c05d5e1dfeb1c"
+  "checksum": "ab41e141ac9e3a78b6e678447bf9437f42e6e83fa08127d7b8247c2a2cee5f58"
 }

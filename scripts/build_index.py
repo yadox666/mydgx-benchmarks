@@ -112,6 +112,7 @@ def main() -> int:
                 "runtime": e.get("runtime"),
                 "hardware": e.get("hardware"),
                 "summary": e.get("summary"),
+                "outputs": e.get("outputs") or [],
                 "completed_at": e.get("completed_at"),
                 "submitted_at": e.get("submitted_at"),
                 "contributor": e.get("contributor"),

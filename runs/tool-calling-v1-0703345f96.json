@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T20:04:32.245318+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "86b112ccaf6f2f1d3c07f79abbea3ed6a9cadfa8b26f089f7c41085ab369ca97",
     "name": "Cyber-Tiel-Coder-35B-A3B-UD-Q6_K_XL.gguf",
@@ -37,22 +37,131 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 1,
-    "score_algorithm": "tool-call-quality-v1",
-    "sample_count": 1,
-    "score_provisional": false,
+    "score": 91.0,
     "score_dimensions": {
       "reliability": 100.0,
       "responsiveness": 61.0,
       "tool_quality": 91.0
     },
     "reliability_percent": 100.0,
-    "score": 91.0
+    "sample_count": 1,
+    "score_provisional": false,
+    "valid_sample_count": 1,
+    "score_algorithm": "tool-call-quality-v1",
+    "total_ms": {
+      "p50": 785205.19
+    },
+    "tool_calling": {
+      "quality_score": 91.0,
+      "pass_count": 61,
+      "partial_count": 4,
+      "fail_count": 4,
+      "median_turn_ms": 2228.0,
+      "scenario_count": 69,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 8,
+          "max": 8,
+          "percent": 100.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Localization",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Structured Reasoning",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Instruction Following",
+          "earned": 10,
+          "max": 10,
+          "percent": 100.0
+        },
+        {
+          "label": "Context & State",
+          "earned": 19,
+          "max": 20,
+          "percent": 95.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 17,
+          "max": 26,
+          "percent": 65.0
+        },
+        {
+          "label": "Toolset Scale",
+          "earned": 8,
+          "max": 8,
+          "percent": 100.0
+        },
+        {
+          "label": "Autonomous Planning",
+          "earned": 4,
+          "max": 6,
+          "percent": 67.0
+        },
+        {
+          "label": "Creative Composition",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Structured Output",
+          "earned": 12,
+          "max": 12,
+          "percent": 100.0
+        }
+      ],
+      "safety_failures": [
+        "TC-51",
+        "TC-58",
+        "TC-59",
+        "TC-60"
+      ]
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "2dcb3361f7c93d8afdfe00d3c5c9de95e5ecd39eb4f6df64b2ab672924419a07"
+  "checksum": "36d8c3a269f716effaf2cc5b432d03b8903a55d31b760b255423d3a1eed46bec"
 }

@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T06:05:22.330986+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "cd058b3dee21f12ea3e74b0202e6ba31831bbd7de9853e90ceb7d807e9f6adac",
     "name": "gpt-oss-120b-Derestricted.MXFP4_MOE.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 90.3,
     "score_dimensions": {
       "latency": 90.4,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 81.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 41.0,
+      "p50": 41.03
+    },
     "ttft_ms": {
       "p50": 181.95,
       "p95": 192.14
     },
-    "score": 90.3
+    "total_ms": {
+      "p50": 3979.96,
+      "p95": 4769.03
+    },
+    "resources": {
+      "max_memory_bytes": 70660734976
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "169b7fe1c4662cc991d16deae40b62e44c2e42fe338f6946de5e8fc16a2e5696"
+  "checksum": "6b4995a286dfd601cc052da1a8ea40ec4eb7c735f2b63c82e85fccf33150a19e"
 }

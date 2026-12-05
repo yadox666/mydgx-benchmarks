@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T12:22:08.642903+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "c10201c493408dbb107cd076feec72cc27aac2689d8bb7ef397fd1aff5f778c9",
     "name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors, gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors, ltx-2.5-video-vae-bf16.safetensors, ltx-2.5-audio-vae-bf16.safetensors, ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 2,
-    "score_algorithm": "comfyui-video-v2",
-    "sample_count": 2,
-    "score_provisional": false,
+    "score": 87.7,
     "score_dimensions": {
       "container_integrity": 100.0,
       "exact_reproducibility": 50.0,
@@ -51,12 +48,43 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 87.7
+    "sample_count": 2,
+    "score_provisional": false,
+    "valid_sample_count": 2,
+    "score_algorithm": "comfyui-video-v2",
+    "total_ms": {
+      "mean": 136820.66,
+      "p50": 136820.66,
+      "p95": 140864.2
+    },
+    "seconds_per_video_second": {
+      "mean": 27.14,
+      "p50": 27.14
+    },
+    "video_seconds": {
+      "mean": 5.042
+    },
+    "video_validation": {
+      "perceptual_reproducibility_percent": 100.0,
+      "exact_reproducibility_percent": 50.0,
+      "container_integrity_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "3eb8c4583df0df8cfea3b9998a562c08b5285a198035d55b0174e2561a57966e"
+  "outputs": [
+    {
+      "case_id": "wan-natural-motion",
+      "label": "Movimiento natural",
+      "prompt": "A locked-off shot of a red paper windmill rotating on a wooden table, soft daylight, fixed camera.",
+      "kind": "video",
+      "file": "f426e7f022b078040e3f06028de7d819fdaa787f42deebbd8b9c34e0e05bd09d.mp4",
+      "width": 1280,
+      "height": 704
+    }
+  ],
+  "checksum": "c6ec0d562d47a9fd2d6030ab8c1cfba5c3932bb864d6a4d23054ec68dce7cee2"
 }

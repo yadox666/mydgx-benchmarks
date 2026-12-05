@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-25T06:27:34.854702+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "86b112ccaf6f2f1d3c07f79abbea3ed6a9cadfa8b26f089f7c41085ab369ca97",
     "name": "Cyber-Tiel-Coder-35B-A3B-UD-Q6_K_XL.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 94.4,
     "score_dimensions": {
       "latency": 96.0,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 89.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 59.67,
+      "p50": 59.91
+    },
     "ttft_ms": {
       "p50": 73.68,
       "p95": 142.52
     },
-    "score": 94.4
+    "total_ms": {
+      "p50": 2567.64,
+      "p95": 3629.28
+    },
+    "resources": {
+      "max_memory_bytes": 96905465856
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "070a3a7eeb22b0db99aeb01f89fbad53ee20c759bd26a9784a8781e30beda106"
+  "checksum": "9684c8ef9e265bb5a6f1edcc75298a5a37f7da5e2291eae442ac546ce22febb9"
 }

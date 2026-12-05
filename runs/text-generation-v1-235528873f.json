@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T05:39:13.743947+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "a83740b3417dcc247e31437fb3982a0424221d7656b9a5d5fb74276cc0729d38",
     "name": "baronllm-llama3.1-v1-q6_k.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 88.4,
     "score_dimensions": {
       "latency": 95.8,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 70.8
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 25.26,
+      "p50": 25.25
+    },
     "ttft_ms": {
       "p50": 77.76,
       "p95": 126.68
     },
-    "score": 88.4
+    "total_ms": {
+      "p50": 6378.32,
+      "p95": 7653.5
+    },
+    "resources": {
+      "max_memory_bytes": 13955424256
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "90f5902fdfd4097b114a6e7572b1867275611af23eca91fbca801ef3d0fc9db2"
+  "checksum": "e819ba499c40f365f7025ba039c49bde4ab10bbd4aa1ef187244c0859b536180"
 }

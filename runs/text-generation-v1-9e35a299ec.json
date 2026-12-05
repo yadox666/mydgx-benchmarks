@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-02T20:08:31.591172+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "3d32d0a5cf891fea87be22dc97c0e55f6781c2a794ee43b104bb4c1831dbf970",
     "name": "Llama-3.3-70B-Instruct-Cybersecurity-Q4_K_M.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 72.3,
     "score_dimensions": {
       "latency": 85.1,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 34.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 3.79,
+      "p50": 3.79
+    },
     "ttft_ms": {
       "p50": 291.0,
       "p95": 434.08
     },
-    "score": 72.3
+    "total_ms": {
+      "p50": 42412.85,
+      "p95": 50694.53
+    },
+    "resources": {
+      "max_memory_bytes": 109847597056
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "d9429894505f2e6f456acdd15c41d1fe29dedc0c4dee2ac57bc4839bbcacc58c"
+  "checksum": "2b247401fb5bc2a8eecb2c5c7beae35728117b3b286813ab2ad8017bfba118d4"
 }

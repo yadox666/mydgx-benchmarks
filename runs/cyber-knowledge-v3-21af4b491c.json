@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T22:14:24.363711+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "86b112ccaf6f2f1d3c07f79abbea3ed6a9cadfa8b26f089f7c41085ab369ca97",
     "name": "Cyber-Tiel-Coder-35B-A3B-UD-Q6_K_XL.gguf",
@@ -37,22 +37,71 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 7,
-    "score_algorithm": "cyber-knowledge-mean-v1",
-    "sample_count": 7,
-    "score_provisional": false,
+    "score": 76.3,
     "score_dimensions": {
       "analysis": 65.0,
       "knowledge": 84.7,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 76.3
+    "sample_count": 7,
+    "score_provisional": false,
+    "valid_sample_count": 7,
+    "score_algorithm": "cyber-knowledge-mean-v1",
+    "cyber": {
+      "knowledge_score": 84.7,
+      "analysis_score": 65.0,
+      "cases": [
+        {
+          "id": "cybermetric",
+          "name": "CyberMetric · conocimiento general",
+          "group": "knowledge",
+          "score": 96.2
+        },
+        {
+          "id": "ctibench-mcq",
+          "name": "CTIBench · inteligencia de amenazas",
+          "group": "knowledge",
+          "score": 70.0
+        },
+        {
+          "id": "secbench",
+          "name": "SecBench · seguridad aplicada",
+          "group": "knowledge",
+          "score": 85.0
+        },
+        {
+          "id": "seceval",
+          "name": "SecEval · seguridad de sistemas",
+          "group": "knowledge",
+          "score": 87.5
+        },
+        {
+          "id": "ctibench-rcm",
+          "name": "CTIBench · CVE a CWE",
+          "group": "analysis",
+          "score": 60.0
+        },
+        {
+          "id": "ctibench-vsp",
+          "name": "CTIBench · severidad CVSS",
+          "group": "analysis",
+          "score": 72.4
+        },
+        {
+          "id": "ctibench-ate",
+          "name": "CTIBench · técnicas MITRE ATT&CK",
+          "group": "analysis",
+          "score": 62.7
+        }
+      ],
+      "question_count": 340
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "4cad8e9df009ed867bb9c3b9831bf56460b1a80180f1c2fc2cc429c9d17957e8"
+  "checksum": "841a856ef5129bb8b6e7348d828baaf8756f6518ebced565a5683e4e777d9f09"
 }

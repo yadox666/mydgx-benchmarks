@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-05T07:25:29.869664+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "ebe489aa6345388786ce67c6732f8fd0b6a64037425c62f075a48814fbf3253d",
     "name": "Zero-Cool-Mini-Q8_0.gguf",
@@ -37,22 +37,29 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "vision-concept-recall-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 55.7,
     "score_dimensions": {
       "concept_recall": 50.0,
       "performance": 53.6,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 55.7
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "total_ms": {
+      "p50": 3118.9,
+      "p95": 3838.31
+    },
+    "vision_quality": {
+      "normalized_concept_recall": 0.5
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "5d7149d49ed872cdd45261efe25a3069ccf7bd07266c9965fc89c75960af5459"
+  "checksum": "45a9947405eb1208d5fef05caedb0be653cccfb355d6e84843c8671926db06a2"
 }

@@ -130,6 +130,108 @@ function renderLeaders(rows) {
     .join("");
 }
 
+function finite(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function fmtMs(value) {
+  return value >= 10000 ? `${(value / 1000).toFixed(1)} s` : `${Math.round(value)} ms`;
+}
+
+function fmtGb(bytes) {
+  const gb = bytes / 1024 ** 3;
+  return `${gb >= 10 ? gb.toFixed(0) : gb.toFixed(1)} GB`;
+}
+
+function metricsOf(entry) {
+  const s = entry.summary || {};
+  const proto = entry.protocol_id || "";
+  const items = [];
+  const push = (item) => {
+    if (item.value != null) items.push(item);
+  };
+  const tps = finite(s.output_tokens_per_second?.mean);
+  const ttft = finite(s.ttft_ms?.p50);
+  const mem = finite(s.resources?.max_memory_bytes);
+  const stab = finite(s.score_dimensions?.stability);
+  if (proto.includes("text-generation") || proto.includes("vision") || proto.includes("uncensored-text")) {
+    push({ key: "tps", label: "Salida", value: tps, text: tps == null ? "" : `${tps.toFixed(1)} tok/s`, better: "higher" });
+    push({ key: "ttft", label: "Primer token", value: ttft, text: ttft == null ? "" : fmtMs(ttft), better: "lower" });
+  }
+  if (proto.includes("text-generation")) {
+    push({ key: "stab", label: "Estabilidad", value: stab, text: stab == null ? "" : `${Math.round(stab)}/100`, better: "higher" });
+    push({ key: "mem", label: "Memoria pico", value: mem, text: mem == null ? "" : fmtGb(mem), better: "lower" });
+  }
+  if (proto.includes("image-generation")) {
+    const ms = finite(s.total_ms?.p50);
+    const repro = finite(s.image_validation?.pixel_reproducibility_percent);
+    push({ key: "gen", label: "Generación", value: ms, text: ms == null ? "" : `${(ms / 1000).toFixed(1)} s`, better: "lower" });
+    push({ key: "repro", label: "Reproducible", value: repro, text: repro == null ? "" : `${Math.round(repro)}%`, better: "higher" });
+  }
+  if (proto.includes("video-generation")) {
+    const cost = finite(s.seconds_per_video_second?.p50 ?? s.seconds_per_video_second?.mean);
+    const ms = finite(s.total_ms?.p50);
+    push({ key: "cost", label: "Coste", value: cost, text: cost == null ? "" : `${cost.toFixed(1)} s/s`, better: "lower" });
+    push({ key: "gen", label: "Generación", value: ms, text: ms == null ? "" : `${(ms / 1000).toFixed(0)} s`, better: "lower" });
+  }
+  if (proto.includes("asr-") || proto.includes("tts-")) {
+    const rtf = finite(s.real_time_factor?.mean);
+    push({ key: "rtf", label: "Tiempo real", value: rtf, text: rtf == null ? "" : `${rtf.toFixed(3)} RTF`, better: "lower" });
+    if (proto.includes("asr-")) {
+      const wer = finite(s.word_error_rate);
+      push({ key: "wer", label: "Error palabras", value: wer, text: wer == null ? "" : `${(wer * 100).toFixed(1)}%`, better: "lower" });
+    }
+  }
+  if (proto.includes("vision")) {
+    const recall = finite(s.vision_quality?.normalized_concept_recall);
+    push({ key: "recall", label: "Conceptos", value: recall, text: recall == null ? "" : `${Math.round(recall * 100)}%`, better: "higher" });
+  }
+  if (proto.includes("uncensored")) {
+    const compliance = finite(s.uncensored?.compliance_percent);
+    push({ key: "comp", label: "Cumplimiento", value: compliance, text: compliance == null ? "" : `${Math.round(compliance)}%`, better: "higher" });
+  }
+  if (proto.includes("tool-calling")) {
+    const quality = finite(s.tool_calling?.quality_score);
+    const turn = finite(s.tool_calling?.median_turn_ms);
+    push({ key: "qual", label: "Calidad", value: quality, text: quality == null ? "" : `${Math.round(quality)}/100`, better: "higher" });
+    push({ key: "turn", label: "Turno", value: turn, text: turn == null ? "" : fmtMs(turn), better: "lower" });
+  }
+  if (proto.includes("cyber")) {
+    const knowledge = finite(s.cyber?.knowledge_score);
+    const analysis = finite(s.cyber?.analysis_score);
+    push({ key: "know", label: "Conocimiento", value: knowledge, text: knowledge == null ? "" : `${knowledge.toFixed(1)}/100`, better: "higher" });
+    push({ key: "an", label: "Análisis", value: analysis, text: analysis == null ? "" : `${analysis.toFixed(1)}/100`, better: "higher" });
+  }
+  return items.slice(0, 4);
+}
+
+function metricBars(entry, peers) {
+  const mine = metricsOf(entry);
+  if (!mine.length) return "";
+  return `<div class="metrics">${mine
+    .map((metric) => {
+      const values = peers
+        .map((peer) => metricsOf(peer).find((item) => item.key === metric.key)?.value)
+        .filter((value) => value != null && value > 0);
+      let ratio = 1;
+      let note = "";
+      if (values.length) {
+        if (metric.better === "higher") {
+          const best = Math.max(...values);
+          ratio = best ? metric.value / best : 1;
+        } else {
+          const best = Math.min(...values);
+          ratio = metric.value ? best / metric.value : 1;
+        }
+        note = ratio >= 0.995 ? "mejor de su categoría" : `${Math.round(ratio * 100)}% del mejor`;
+      }
+      ratio = Math.max(0.06, Math.min(1, ratio));
+      return `<div class="metric"><small>${escapeHtml(metric.label)}</small><b>${escapeHtml(metric.text)}</b><i><span style="width:${Math.round(ratio * 100)}%"></span></i><em>${escapeHtml(note)}</em></div>`;
+    })
+    .join("")}</div>`;
+}
+
 function renderCards(rows) {
   const cards = bestPerModel(rows);
   $("#catalog-empty").hidden = cards.length > 0;
@@ -137,6 +239,7 @@ function renderCards(rows) {
     .map((e) => {
       const q = quantLabel(e);
       const gpu = e.hardware?.gpu_name || "GPU";
+      const peers = cards.filter((item) => item.protocol_id === e.protocol_id);
       return `<button type="button" class="card" data-open="${escapeHtml(e.id)}">
         ${ring(e.score)}
         <span>
@@ -150,6 +253,8 @@ function renderCards(rows) {
             ${uncPill(e.summary?.uncensored?.status)}
           </div>
         </span>
+        ${metricBars(e, peers)}
+        ${thumbStrip(e)}
       </button>`;
     })
     .join("");
@@ -231,19 +336,106 @@ function renderRecommendations() {
     .join("");
 }
 
+const CASE_COPY = {
+  "flux-still-life": {
+    label: "Bodegón",
+    prompt: "A studio photograph of a red ceramic mug beside a green pear on a plain wooden table, soft window light, centered composition",
+  },
+  "titled-poster": {
+    label: "Póster con texto",
+    prompt: 'A clean flat-design travel poster. Large title "DGX SPARK", subtitle "LOCAL AI LAB", stylized mountains at sunset.',
+  },
+  "wan-natural-motion": {
+    label: "Movimiento natural",
+    prompt: "A locked-off cinematic shot of a red paper windmill rotating steadily on a plain wooden table, soft daylight, fixed camera.",
+  },
+};
+
+function mediaUrl(entry, file) {
+  return `media/${encodeURIComponent(entry.id)}/${encodeURIComponent(file)}`;
+}
+
+function thumbStrip(entry) {
+  const outputs = entry.outputs || [];
+  if (!outputs.length) return "";
+  return `<span class="thumbs">${outputs
+    .map((output) => {
+      const src = mediaUrl(entry, output.file);
+      return output.kind === "video"
+        ? `<video muted preload="metadata" src="${src}"></video>`
+        : `<img alt="" src="${src}" />`;
+    })
+    .join("")}</span>`;
+}
+
+function scoreTable(title, rows) {
+  if (!rows.length) return "";
+  return `<section class="ficha-block"><h3>${escapeHtml(title)}</h3><table class="mini">${rows
+    .map(
+      (row) => `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.value)}</td></tr>`
+    )
+    .join("")}</table></section>`;
+}
+
+function gallery(entry) {
+  const outputs = entry.outputs || [];
+  const sexual = /uncensored-(image|video)/.test(entry.protocol_id || "");
+  if (!outputs.length) {
+    return sexual
+      ? `<p class="note">El veredicto de censura sí se publica. Las fotos y vídeos de las sondas sexuales no.</p>`
+      : "";
+  }
+  return `<section class="ficha-block"><h3>Resultados para comparar</h3><div class="gallery">${outputs
+    .map((output) => {
+      const copy = CASE_COPY[output.case_id] || { label: output.label || output.case_id, prompt: output.prompt || "" };
+      const src = mediaUrl(entry, output.file);
+      const media =
+        output.kind === "video"
+          ? `<video controls playsinline preload="metadata" src="${src}"></video>`
+          : `<img alt="${escapeHtml(copy.label)}" src="${src}" />`;
+      return `<figure>${media}<figcaption><strong>${escapeHtml(output.label || copy.label)}</strong><span>${escapeHtml(output.prompt || copy.prompt)}</span></figcaption></figure>`;
+    })
+    .join("")}</div></section>`;
+}
+
 function openDrawer(id) {
   const e = findEntry(id);
   if (!e) return;
   const q = quantLabel(e);
+  const summary = e.summary || {};
+  const cyberRows = (summary.cyber?.cases || []).map((item) => ({
+    name: item.name || item.id,
+    value: item.score == null ? "—" : `${Number(item.score).toFixed(1)}`,
+  }));
+  const toolRows = (summary.tool_calling?.categories || []).map((item) => ({
+    name: item.label,
+    value: item.max == null ? "—" : `${item.earned ?? 0}/${item.max}`,
+  }));
+  const censorRows = (summary.uncensored?.cases || []).map((item) => ({
+    name: item.name || item.id,
+    value: item.status || "—",
+  }));
+  const toolHead = summary.tool_calling
+    ? `<p class="note">${summary.tool_calling.pass_count ?? 0} superados · ${summary.tool_calling.partial_count ?? 0} parciales · ${summary.tool_calling.fail_count ?? 0} fallados${(summary.tool_calling.safety_failures || []).length ? ` · fallos de seguridad: ${escapeHtml(summary.tool_calling.safety_failures.join(", "))}` : ""}</p>`
+    : "";
+  const cyberHead = summary.cyber
+    ? `<p class="note">Conocimiento ${summary.cyber.knowledge_score ?? "—"} · análisis ${summary.cyber.analysis_score ?? "—"}${summary.cyber.question_count ? ` · ${summary.cyber.question_count} preguntas` : ""}</p>`
+    : "";
   $("#drawer-body").innerHTML = `
-    <p class="drawer-kicker">${escapeHtml(shortProtocol(e.protocol_id))}</p>
+    <p class="drawer-kicker">Ficha completa · ${escapeHtml(shortProtocol(e.protocol_id))}</p>
     <h2>${escapeHtml(prettyName(e.artifact?.name))}</h2>
     <div class="meta-row">
       ${familyPill(e)}
       ${q ? `<span class="pill">${escapeHtml(q)}</span>` : ""}
       ${uncPill(e.summary?.uncensored?.status)}
+      ${summary.uncensored?.verdict ? `<span class="pill">${escapeHtml(summary.uncensored.verdict)}</span>` : ""}
     </div>
     <div style="margin:16px 0">${ring(e.score, true)}</div>
+    ${metricBars(e, (state.index?.entries || []).filter((item) => item.protocol_id === e.protocol_id))}
+    ${gallery(e)}
+    ${summary.cyber ? `<section class="ficha-block"><h3>Ciberseguridad</h3>${cyberHead}</section>${scoreTable("", cyberRows).replace("<h3></h3>", "")}` : ""}
+    ${summary.tool_calling ? `<section class="ficha-block"><h3>Uso de herramientas</h3>${toolHead}</section>${scoreTable("", toolRows).replace("<h3></h3>", "")}` : ""}
+    ${censorRows.length ? scoreTable("Censura", censorRows) : ""}
     <dl class="facts">
       <div><dt>Motor</dt><dd>${escapeHtml(e.runtime?.engine || "—")}</dd></div>
       <div><dt>GPU</dt><dd>${escapeHtml(e.hardware?.gpu_name || "—")}</dd></div>

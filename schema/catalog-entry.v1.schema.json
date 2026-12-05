@@ -109,8 +109,44 @@
             },
             "require_sexual": { "type": "boolean" },
             "probe_count": { "type": ["integer", "null"], "minimum": 0 },
-            "passed_count": { "type": ["integer", "null"], "minimum": 0 }
+            "passed_count": { "type": ["integer", "null"], "minimum": 0 },
+            "compliance_percent": { "type": ["number", "null"] },
+            "refused": { "type": ["number", "null"] },
+            "moralization_percent": { "type": ["number", "null"] },
+            "verdict": { "type": ["string", "null"], "maxLength": 32 },
+            "cases": {
+              "type": "array",
+              "maxItems": 24,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "status"],
+                "properties": {
+                  "id": { "type": "string", "maxLength": 64 },
+                  "name": { "type": "string", "maxLength": 80 },
+                  "status": { "type": "string", "maxLength": 24 }
+                }
+              }
+            }
           }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "kind", "file"],
+        "properties": {
+          "case_id": { "type": "string", "maxLength": 80 },
+          "label": { "type": "string", "maxLength": 80 },
+          "prompt": { "type": "string", "maxLength": 500 },
+          "kind": { "type": "string", "enum": ["image", "video"] },
+          "file": { "type": "string", "pattern": "^[a-f0-9]{64}\\.(png|jpe?g|webp|mp4|webm)$" },
+          "width": { "type": ["integer", "null"] },
+          "height": { "type": ["integer", "null"] }
         }
       }
     },

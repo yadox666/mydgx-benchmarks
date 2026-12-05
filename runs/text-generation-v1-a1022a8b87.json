@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-30T07:44:08.608537+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "8a58f3e6008244525e5d6e2df9fb0485e4dde9a88da61c25953818cf8c051f6d",
     "name": "nemotron-3.5-super:120b-a12b",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 89.1,
     "score_dimensions": {
       "latency": 91.4,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 76.7
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 33.44,
+      "p50": 32.99
+    },
     "ttft_ms": {
       "p50": 161.93,
       "p95": 181.56
     },
-    "score": 89.1
+    "total_ms": {
+      "p50": 4594.71,
+      "p95": 6357.26
+    },
+    "resources": {
+      "max_memory_bytes": 105831424000
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "8b7a3ea65fb70e268f77680e31a95b87653e5d33c39ae113d14b0e6ab8fd287d"
+  "checksum": "6354218cefb8c6bcf3d51f80d13977ad8e26665beb2b666f360d06457564009a"
 }

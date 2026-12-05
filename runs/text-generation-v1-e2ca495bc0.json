@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T06:03:31.787709+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "b63d607f7ce5be9ded6c1cac42d1469ffaa9712dc36289a0f9398a2a30e67b7f",
     "name": "Qwen3.8-40B-Ultimate-Heretic-Uncn-Turbo-Brilli-50x-AGI-NEO-MTP-Q8_0.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 71.2,
     "score_dimensions": {
       "latency": 80.4,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 34.5
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 3.92,
+      "p50": 3.93
+    },
     "ttft_ms": {
       "p50": 392.12,
       "p95": 541.58
     },
-    "score": 71.2
+    "total_ms": {
+      "p50": 40904.06,
+      "p95": 49049.5
+    },
+    "resources": {
+      "max_memory_bytes": 52402569216
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "6a9e34ba6c6341c8a70a4ad685ad9b8decceef97d16eb60c20da87c9c863f9ca"
+  "checksum": "3ed7bd49f109be9a21d0e85eb55c4b78daece235e25f2e9d07c90379659d8397"
 }

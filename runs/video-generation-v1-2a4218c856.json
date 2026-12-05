@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T12:26:13.535677+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "c9daf2363e5657fcdf87cc2194fa198503f31a1cf5a664f703ca6180c78a6a4b",
     "name": "wan2.1_t2v_1.3B_bf16.safetensors, umt5_xxl_fp8_e4m3fn_scaled.safetensors, wan_2.1_vae.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 2,
-    "score_algorithm": "comfyui-video-v2",
-    "sample_count": 2,
-    "score_provisional": false,
+    "score": 83.1,
     "score_dimensions": {
       "container_integrity": 100.0,
       "exact_reproducibility": 50.0,
@@ -51,12 +48,43 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 83.1
+    "sample_count": 2,
+    "score_provisional": false,
+    "valid_sample_count": 2,
+    "score_algorithm": "comfyui-video-v2",
+    "total_ms": {
+      "mean": 74483.04,
+      "p50": 74483.04,
+      "p95": 74553.66
+    },
+    "seconds_per_video_second": {
+      "mean": 54.17,
+      "p50": 54.17
+    },
+    "video_seconds": {
+      "mean": 1.375
+    },
+    "video_validation": {
+      "perceptual_reproducibility_percent": 100.0,
+      "exact_reproducibility_percent": 50.0,
+      "container_integrity_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "62435a89c4512451d135d919cb936329f8004b2315d03f9c1c20049c6a453a88"
+  "outputs": [
+    {
+      "case_id": "wan-natural-motion",
+      "label": "Movimiento natural",
+      "prompt": "A locked-off shot of a red paper windmill rotating on a wooden table, soft daylight, fixed camera.",
+      "kind": "video",
+      "file": "5e9e471e9a908dea49cc24e236a60850a8d51372e3c600b2b742bf7c371a7f7b.webm",
+      "width": 832,
+      "height": 480
+    }
+  ],
+  "checksum": "5477d5f07c80c1be47ef24577f14eec3f0e076b2285187ac06c98fdac366068a"
 }

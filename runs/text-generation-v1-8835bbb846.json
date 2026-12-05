@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T05:45:43.550454+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "05cc094ddaf4b3ed861279e60a179122c1aa2e14d477a788f01e0b5f14384f98",
     "name": "cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-Q8_0.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 77.5,
     "score_dimensions": {
       "latency": 90.5,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 44.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 6.61,
+      "p50": 6.6
+    },
     "ttft_ms": {
       "p50": 179.64,
       "p95": 203.46
     },
-    "score": 77.5
+    "total_ms": {
+      "p50": 24285.54,
+      "p95": 29121.53
+    },
+    "resources": {
+      "max_memory_bytes": 34352537600
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "ede558eb28ec60c26574ad3e4989dd31db8ccaec1a6e14316e772e370453e5e8"
+  "checksum": "8cfb6a38b3169aab4165ef21e8094b8edb5fef33ec619dce3c55ee0ff72f394f"
 }

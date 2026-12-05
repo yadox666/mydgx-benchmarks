@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-20T08:03:44.503905+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "75109e50a24e435e0670b5d8154f5507207d1566bff85ba58c6f02dcc2fdb840",
     "name": "DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic.Q8_0.gguf",
@@ -37,22 +37,29 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "vision-concept-recall-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 45.5,
     "score_dimensions": {
       "concept_recall": 50.0,
       "performance": 2.4,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 45.5
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "total_ms": {
+      "p50": 18547.27,
+      "p95": 24523.92
+    },
+    "vision_quality": {
+      "normalized_concept_recall": 0.5
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "03e98d97b0b6ce22d55b96ecdf898d4db30c110c3f70b0f3e4f3df0b742d6144"
+  "checksum": "bac2326197f8963c2d63ad22958486f7ed7e020667409b495a76286726f85c20"
 }

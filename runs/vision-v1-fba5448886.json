@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-03T13:12:41.608975+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "65a7e61b9f834b65f1b758addca457d27f3f0d93bb2a1f7b530c641044be29af",
     "name": "IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00001-of-00003.gguf, IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00002-of-00003.gguf, IQ2_XXS/GLM-5.3-Flash-Uncensored-IQ2_XXS-00003-of-00003.gguf",
@@ -37,22 +37,29 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "vision-concept-recall-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 54.8,
     "score_dimensions": {
       "concept_recall": 50.0,
       "performance": 49.2,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 54.8
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "total_ms": {
+      "p50": 3547.19,
+      "p95": 4617.67
+    },
+    "vision_quality": {
+      "normalized_concept_recall": 0.5
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "3f8498803f5965e4d6c896a2cc2de354e95f8f9f2cfb23c8f167187aea62562e"
+  "checksum": "9751e718ff28bceb0c315f07611362f1efc6e72ae70d0f356a73536321c84840"
 }

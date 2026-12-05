@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-20T08:22:38.524695+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "ae3c5b5106a061e7fc3501dabc316777f6c7d3646dd837c8e078cee96d08fc0a",
     "name": "Q6_K/Kimi-Dev-72B-Q6_K-00001-of-00002.gguf, Q6_K/Kimi-Dev-72B-Q6_K-00002-of-00002.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 68.4,
     "score_dimensions": {
       "latency": 79.2,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 27.5
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 2.56,
+      "p50": 2.56
+    },
     "ttft_ms": {
       "p50": 418.7,
       "p95": 424.95
     },
-    "score": 68.4
+    "total_ms": {
+      "p50": 62566.61,
+      "p95": 75004.53
+    },
+    "resources": {
+      "max_memory_bytes": 73457131520
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "ffb9de419fa0d81aa694801ae1ddc7a07d20e474265ae4ffa009c53d4079acba"
+  "checksum": "306ccee05af7db3c3b778185ea6b4fa00c30f57024e56afbf7ae0599e0462d8f"
 }

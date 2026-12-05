@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-30T08:08:36.850388+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "2fbb58882518a655758971794735fc9ac361ee590b18d1f21f54b7942e6d1a0b",
     "name": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 85.3,
     "score_dimensions": {
       "latency": 82.2,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 82.9
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 44.8,
+      "p50": 46.06
+    },
     "ttft_ms": {
       "p50": 352.33,
       "p95": 436.53
     },
-    "score": 85.3
+    "total_ms": {
+      "p50": 3675.37,
+      "p95": 5130.95
+    },
+    "resources": {
+      "max_memory_bytes": 115458162688
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "371bd6ced3b48d3d375e283266aaebb9ce2672666f9926fb1bf20cff830f4c3d"
+  "checksum": "86748282d8116a748463b75c473934200ec46d64235e94dc2b4c1ae6882a9d02"
 }

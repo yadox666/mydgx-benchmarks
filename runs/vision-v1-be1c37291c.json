@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-20T08:08:18.100224+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "0c48b5456b0283f62d388e9e85323abb035323ba629ec360f1a948079caeef54",
     "name": "IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00001-of-00002.gguf, IQ3_XXS/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_XXS-00002-of-00002.gguf",
@@ -37,22 +37,29 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "vision-concept-recall-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 56.2,
     "score_dimensions": {
       "concept_recall": 50.0,
       "performance": 56.1,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 56.2
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "total_ms": {
+      "p50": 2889.94,
+      "p95": 3005.09
+    },
+    "vision_quality": {
+      "normalized_concept_recall": 0.5
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "b0af2e8b2fd94163656022f93cb2c3c290a5c3760e23a8da721b88b543171157"
+  "checksum": "d2f09b50b2ad4de66253a4509e0cfb2140e55a246e1dbbeeea233ae7a708d2ae"
 }

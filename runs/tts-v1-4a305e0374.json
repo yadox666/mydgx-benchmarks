@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-25T05:04:02.506296+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "7a928a59396c4e073290a1e903f5c8661711292f91efc3fba4c46498793ab0bf",
     "name": "ResembleAI/chatterbox",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "tts-roundtrip-intelligibility-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 80.8,
     "score_dimensions": {
       "audio_integrity": 100.0,
       "intelligibility": 61.5,
@@ -48,12 +45,29 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 80.8
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "tts-roundtrip-intelligibility-v1",
+    "total_ms": {
+      "p50": 1170.47,
+      "p95": 1488.14
+    },
+    "real_time_factor": {
+      "mean": 0.5886
+    },
+    "audio_validation": {
+      "integrity_percent": 100.0
+    },
+    "intelligibility": {
+      "available": true,
+      "word_error_rate": 0.3846
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "e990839c9255aa8c82ffda684e8a5490340a2c0c66554fb6b4f980bdb21e3a87"
+  "checksum": "2f6d46a51b6f0ba4b48e7f008d0ff888ae39d7ae26ffe05f15c573a9d873cdeb"
 }

@@ -26,6 +26,9 @@ def main() -> int:
     (DIST / "data").mkdir(parents=True, exist_ok=True)
     shutil.copy2(index_path, DIST / "data" / "index.json")
     # Publish raw entries for deep links (examples excluded)
+    media = ROOT / "media"
+    if media.is_dir():
+        shutil.copytree(media, DIST / "media")
     runs_out = DIST / "runs"
     runs_out.mkdir(parents=True, exist_ok=True)
     for path in RUNS.rglob("*.json"):

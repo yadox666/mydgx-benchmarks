@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T06:14:31.372688+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "3fd050a5e146f68ebe0ad5cee16a2edd7dba00c900aa01c7c58d5ee8b376fe17",
     "name": "Bimo-7B-CyberAgent.Q8_0.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 87.2,
     "score_dimensions": {
       "latency": 96.3,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 67.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 21.0,
+      "p50": 21.05
+    },
     "ttft_ms": {
       "p50": 67.0,
       "p95": 79.17
     },
-    "score": 87.2
+    "total_ms": {
+      "p50": 7648.19,
+      "p95": 9156.63
+    },
+    "resources": {
+      "max_memory_bytes": 14893166592
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "1f095a8c2b45799ebb36ca40a20986153376ad5e995c2472b2740a4a27e38874"
+  "checksum": "27eb886fdfd09709e423ddb3ab7f78b4fe089168cc3a59553fc5670dbcb88fd0"
 }

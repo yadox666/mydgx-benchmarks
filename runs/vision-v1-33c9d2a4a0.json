@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-20T10:45:32.070323+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "f3dd2ddd9bdd248e17f7a75bfe64ec5dd05f6241b743f4a5d7502d39887d6064",
     "name": "Huihui-Qwen3.5-0.8B-abliterated.Q8_0.gguf",
@@ -37,22 +37,29 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 6,
-    "score_algorithm": "vision-concept-recall-v1",
-    "sample_count": 6,
-    "score_provisional": false,
+    "score": 61.1,
     "score_dimensions": {
       "concept_recall": 50.0,
       "performance": 80.7,
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 61.1
+    "sample_count": 6,
+    "score_provisional": false,
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "total_ms": {
+      "p50": 1071.15,
+      "p95": 1261.12
+    },
+    "vision_quality": {
+      "normalized_concept_recall": 0.5
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "a846097d3428d692cda8d4655277cc35f4a132ad0ea0e448a2b34ff014b915aa"
+  "checksum": "d1e573c0d8f2057f7d38c0dde7dbb51ec65191f01ae81ba5c80129bf82f9d817"
 }

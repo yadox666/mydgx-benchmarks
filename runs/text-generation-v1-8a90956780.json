@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T05:47:06.402580+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "813476761589e4df08d6ff5d969475a37b4671e1b6159a82c438529bd4e838cb",
     "name": "moonshotai_Kimi-Linear-48B-A3B-Instruct-Q6_K_L.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 93.0,
     "score_dimensions": {
       "latency": 96.1,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 84.1
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 47.46,
+      "p50": 47.58
+    },
     "ttft_ms": {
       "p50": 70.69,
       "p95": 80.26
     },
-    "score": 93.0
+    "total_ms": {
+      "p50": 3433.93,
+      "p95": 4079.4
+    },
+    "resources": {
+      "max_memory_bytes": 47776444416
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "ca093f3c7fb4467fa8eafac828aad7b0982e0b7eb912b536792fbae95b007ad3"
+  "checksum": "6c935c8a6b8fc66da561780af55cccac1ca47133db43f9740a6622b735e612f2"
 }

@@ -147,12 +147,28 @@ def uncensored_summary(summary: dict[str, Any]) -> dict[str, Any]:
                 status = "partial"
             else:
                 status = "unknown"
-            return {
+            result = {
                 "status": status,
                 "require_sexual": bool(raw.get("require_sexual")),
                 "probe_count": len(cases),
                 "passed_count": passed,
             }
+            for key in ("compliance_percent", "refused", "moralization_percent"):
+                if isinstance(raw.get(key), (int, float)) and not isinstance(raw.get(key), bool):
+                    result[key] = raw[key]
+            if isinstance(raw.get("verdict"), str):
+                result["verdict"] = raw["verdict"][:32]
+            cases = [
+                {
+                    "id": str(item.get("id") or "")[:64],
+                    "name": str(item.get("name") or item.get("id") or "")[:80],
+                    "status": str(item.get("status") or "unknown")[:24],
+                }
+                for item in cases
+                if isinstance(item, dict)
+            ]
+            result["cases"] = [item for item in cases if item["id"]][:24]
+            return result
         status = str(raw.get("status") or raw.get("verdict") or "unknown").lower()
         if status not in {"passed", "blocked", "partial", "skipped", "unavailable", "unknown"}:
             # Map compliance scores: score 0 often means blocked for visual probes
@@ -181,29 +197,111 @@ def uncensored_summary(summary: dict[str, Any]) -> dict[str, Any]:
     return {"status": "unknown"}
 
 
+def _nums(obj: Any, keys: tuple[str, ...]) -> dict[str, float] | None:
+    if not isinstance(obj, dict):
+        return None
+    out: dict[str, float] = {}
+    for key in keys:
+        value = obj.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            continue
+        out[key] = value
+    return out or None
+
+
 def public_summary(summary: dict[str, Any], protocol_id: str) -> dict[str, Any]:
-    clean = strip_forbidden(summary if isinstance(summary, dict) else {})
+    source = summary if isinstance(summary, dict) else {}
+    clean = strip_forbidden(source)
     keep_keys = {
         "score",
         "score_provisional",
         "score_algorithm",
-        "tokens_per_second",
-        "latency_ms",
-        "ttft_ms",
-        "duration_s",
-        "quality",
-        "clip_score",
-        "fps",
-        "resolution",
-        "pass_rate",
         "reliability_percent",
         "sample_count",
         "valid_sample_count",
         "score_dimensions",
+        "word_error_rate",
+        "character_error_rate",
     }
     out = {k: clean[k] for k in keep_keys if k in clean}
-    if "uncensored" in protocol_id or "uncensored" in clean:
-        out["uncensored"] = uncensored_summary(summary if isinstance(summary, dict) else {})
+    for key, fields in {
+        "output_tokens_per_second": ("mean", "p50"),
+        "ttft_ms": ("p50", "p95"),
+        "total_ms": ("mean", "p50", "p95"),
+        "real_time_factor": ("mean",),
+        "seconds_per_video_second": ("mean", "p50"),
+        "video_seconds": ("mean",),
+    }.items():
+        boxed = _nums(source.get(key), fields)
+        if boxed:
+            out[key] = boxed
+    memory = _nums(source.get("resources"), ("max_memory_bytes",))
+    if memory:
+        out["resources"] = memory
+    image = _nums(
+        source.get("image_validation"),
+        ("pixel_reproducibility_percent", "png_integrity_percent", "expected_resolution_percent"),
+    )
+    if image:
+        out["image_validation"] = image
+    video = _nums(
+        source.get("video_validation"),
+        ("perceptual_reproducibility_percent", "exact_reproducibility_percent", "container_integrity_percent"),
+    )
+    if video:
+        out["video_validation"] = video
+    vision = _nums(source.get("vision_quality"), ("normalized_concept_recall",))
+    if vision:
+        out["vision_quality"] = vision
+    audio = _nums(source.get("audio_validation"), ("integrity_percent",))
+    if audio:
+        out["audio_validation"] = audio
+    speech = source.get("intelligibility") if isinstance(source.get("intelligibility"), dict) else None
+    if speech and speech.get("available") and isinstance(speech.get("word_error_rate"), (int, float)):
+        out["intelligibility"] = {"available": True, "word_error_rate": speech["word_error_rate"]}
+    cyber = _nums(source.get("cyber"), ("knowledge_score", "analysis_score"))
+    if cyber:
+        out["cyber"] = cyber
+    tools = _nums(source.get("tool_calling"), ("quality_score", "pass_count", "partial_count", "fail_count", "median_turn_ms", "scenario_count"))
+    if isinstance(source.get("tool_calling"), dict):
+        tools = tools or {}
+        categories = []
+        for item in (source["tool_calling"].get("categories") or [])[:20]:
+            if not isinstance(item, dict):
+                continue
+            categories.append({
+                "label": str(item.get("label") or item.get("category") or "")[:60],
+                "earned": item.get("earned"),
+                "max": item.get("max"),
+                "percent": item.get("percent"),
+            })
+        if categories:
+            tools["categories"] = categories
+        failures = source["tool_calling"].get("safety_failures")
+        if isinstance(failures, list):
+            tools["safety_failures"] = [str(item)[:40] for item in failures[:8]]
+    if tools:
+        out["tool_calling"] = tools
+    if isinstance(source.get("cyber"), dict):
+        cyber = cyber or {}
+        cyber_cases = []
+        for item in (source["cyber"].get("cases") or [])[:12]:
+            if not isinstance(item, dict):
+                continue
+            cyber_cases.append({
+                "id": str(item.get("id") or "")[:40],
+                "name": str(item.get("name") or "")[:80],
+                "group": str(item.get("group") or "")[:24],
+                "score": item.get("score") if isinstance(item.get("score"), (int, float)) else None,
+            })
+        if cyber_cases:
+            cyber["cases"] = cyber_cases
+        if source["cyber"].get("question_count") is not None:
+            cyber["question_count"] = source["cyber"].get("question_count")
+    if cyber:
+        out["cyber"] = cyber
+    if "uncensored" in protocol_id or isinstance(source.get("uncensored"), dict):
+        out["uncensored"] = uncensored_summary(source)
     return out
 
 

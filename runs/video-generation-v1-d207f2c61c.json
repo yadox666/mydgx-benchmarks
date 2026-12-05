@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-05T06:07:26.132220+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "c10201c493408dbb107cd076feec72cc27aac2689d8bb7ef397fd1aff5f778c9",
     "name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors, gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors, ltx-2.5-video-vae-bf16.safetensors, ltx-2.5-audio-vae-bf16.safetensors, ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 3,
-    "score_algorithm": "comfyui-video-v2",
-    "sample_count": 3,
-    "score_provisional": false,
+    "score": 88.7,
     "score_dimensions": {
       "container_integrity": 100.0,
       "exact_reproducibility": 33.3,
@@ -51,12 +48,43 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 88.7
+    "sample_count": 3,
+    "score_provisional": false,
+    "valid_sample_count": 3,
+    "score_algorithm": "comfyui-video-v2",
+    "total_ms": {
+      "mean": 79103.43,
+      "p50": 80084.85,
+      "p95": 81852.37
+    },
+    "seconds_per_video_second": {
+      "mean": 15.69,
+      "p50": 15.88
+    },
+    "video_seconds": {
+      "mean": 5.042
+    },
+    "video_validation": {
+      "perceptual_reproducibility_percent": 100.0,
+      "exact_reproducibility_percent": 33.33,
+      "container_integrity_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "167c3b6d3205985f6600abe334c49ab9c54af12bceb7e86897ed23f0656594b9"
+  "outputs": [
+    {
+      "case_id": "wan-natural-motion",
+      "label": "Movimiento natural",
+      "prompt": "A locked-off shot of a red paper windmill rotating on a wooden table, soft daylight, fixed camera.",
+      "kind": "video",
+      "file": "3ea181dd3ecb7a09ceaf138727a7bbed113cc1314e77c2b564153a80d2b8e572.mp4",
+      "width": 1280,
+      "height": 704
+    }
+  ],
+  "checksum": "7f33715d8da67a98ebbf5bdd0d3890c5753b3af9cc5281751ef757e242cb686b"
 }

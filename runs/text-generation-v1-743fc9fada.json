@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-22T05:43:36.478726+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "4214beb4c3ee2323d97d19a5c6a3327f25d969c7db26956e2fc917cf297dc289",
     "name": "OrcaCyber-Nano-1.0-AI-Defense-Mix-15.7G.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 85.4,
     "score_dimensions": {
       "latency": 90.4,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 67.0
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 20.98,
+      "p50": 20.11
+    },
     "ttft_ms": {
       "p50": 182.54,
       "p95": 237.54
     },
-    "score": 85.4
+    "total_ms": {
+      "p50": 8215.41,
+      "p95": 9689.23
+    },
+    "resources": {
+      "max_memory_bytes": 117169459200
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "936f40ddf7c5001246f64992b5f56086880556039e58053244ba63dbee5ea16e"
+  "checksum": "9bc28a42d06202b2f8801b4459113c398d9bf0e6cbf3ed1f727a67fb9f373e84"
 }

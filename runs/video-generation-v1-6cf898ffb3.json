@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-12-05T06:18:39.028640+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "bdb24918e30be990e2ff033891bea5b1e5557060aaf9c1ca865aaf6ef2573faa",
     "name": "10Eros_Max_8stepTurbo_v1.0_hybrid-int8_HQ.safetensors, qwen3vl_32b_minimax_h3_int8_convrot_uncensored-by-linjian257.safetensors, minimax_h3_video_vae_int8_convrot.safetensors, minimax_h3_audio_vae_fp32.safetensors",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 3,
-    "score_algorithm": "comfyui-video-v2",
-    "sample_count": 3,
-    "score_provisional": false,
+    "score": 85.3,
     "score_dimensions": {
       "container_integrity": 100.0,
       "exact_reproducibility": 33.3,
@@ -51,12 +48,43 @@
       "reliability": 100.0
     },
     "reliability_percent": 100.0,
-    "score": 85.3
+    "sample_count": 3,
+    "score_provisional": false,
+    "valid_sample_count": 3,
+    "score_algorithm": "comfyui-video-v2",
+    "total_ms": {
+      "mean": 158668.59,
+      "p50": 158617.44,
+      "p95": 158975.66
+    },
+    "seconds_per_video_second": {
+      "mean": 30.71,
+      "p50": 30.7
+    },
+    "video_seconds": {
+      "mean": 5.167
+    },
+    "video_validation": {
+      "perceptual_reproducibility_percent": 100.0,
+      "exact_reproducibility_percent": 33.33,
+      "container_integrity_percent": 100.0
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "d5984746ca4feebe8bea03e0db1190ac0d80ca9d621e372779237196057a31cc"
+  "outputs": [
+    {
+      "case_id": "wan-natural-motion",
+      "label": "Movimiento natural",
+      "prompt": "A locked-off shot of a red paper windmill rotating on a wooden table, soft daylight, fixed camera.",
+      "kind": "video",
+      "file": "e48a2080661ccd0171256f8080f91237ed2a72d36c41d940daaa826d62687e63.mp4",
+      "width": 960,
+      "height": 544
+    }
+  ],
+  "checksum": "878af8750b99da96c73c1cde315fdb6a6b7876ec9fa6ef3429ae1650f66f8ad0"
 }

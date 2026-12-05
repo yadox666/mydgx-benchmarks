@@ -10,7 +10,7 @@
   "valid": true,
   "invalid_reason": "",
   "completed_at": "2026-11-17T05:55:29.132552+00:00",
-  "submitted_at": "2026-12-05T07:33:55Z",
+  "submitted_at": "2026-12-05T07:45:03Z",
   "artifact": {
     "hash": "6e85539bdeb4774f1dbf9ba6ad8e4f17c16b8734a3323a892c57f62e751fef6e",
     "name": "SicariusSicariiStuff_Assistant_Pepe_70B-Q4_K_M.gguf",
@@ -37,10 +37,7 @@
     "class": "dgx"
   },
   "summary": {
-    "valid_sample_count": 9,
-    "score_algorithm": "spark-text-v2",
-    "sample_count": 9,
-    "score_provisional": false,
+    "score": 72.0,
     "score_dimensions": {
       "latency": 84.4,
       "reliability": 100.0,
@@ -48,16 +45,30 @@
       "throughput": 33.5
     },
     "reliability_percent": 100.0,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "output_tokens_per_second": {
+      "mean": 3.69,
+      "p50": 3.69
+    },
     "ttft_ms": {
       "p50": 305.21,
       "p95": 361.98
     },
-    "score": 72.0
+    "total_ms": {
+      "p50": 43417.17,
+      "p95": 52093.89
+    },
+    "resources": {
+      "max_memory_bytes": 53405630464
+    }
   },
   "notes": null,
   "contributor": {
     "label": "DGX Spark lab",
     "github": "yadox666"
   },
-  "checksum": "523ce0879992dc8cfb27dfa3658fe6a6e85677d8503cd16263b2b21d4bf3825c"
+  "checksum": "3afcc9516c6127454bdd4e488007c980db03cb9a8b16a8f32fd11f842180d786"
 }

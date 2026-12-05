@@ -1,0 +1,59 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tts-v1-4a305e0374",
+  "source_run_id": "6ad6efca-01cd-46ec-81ec-9b2dae323fd0",
+  "protocol_id": "mydgx-tts-v1",
+  "protocol_family": "audio",
+  "score": 80.8,
+  "score_algorithm": "tts-roundtrip-intelligibility-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-11-25T05:04:02.506296+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "7a928a59396c4e073290a1e903f5c8661711292f91efc3fba4c46498793ab0bf",
+    "name": "ResembleAI/chatterbox",
+    "source": "huggingface",
+    "source_id": "ResembleAI/chatterbox",
+    "quantization": "",
+    "architecture": null,
+    "size_bytes": null
+  },
+  "runtime": {
+    "engine": "openai-compatible",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": null
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 6,
+    "score_algorithm": "tts-roundtrip-intelligibility-v1",
+    "sample_count": 6,
+    "score_provisional": false,
+    "score_dimensions": {
+      "audio_integrity": 100.0,
+      "intelligibility": 61.5,
+      "performance": 100.0,
+      "reliability": 100.0
+    },
+    "reliability_percent": 100.0,
+    "score": 80.8
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "e990839c9255aa8c82ffda684e8a5490340a2c0c66554fb6b4f980bdb21e3a87"
+}

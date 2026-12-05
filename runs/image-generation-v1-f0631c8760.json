@@ -1,0 +1,60 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "image-generation-v1-f0631c8760",
+  "source_run_id": "07b9db43-7720-4d73-9d55-dcc94f416761",
+  "protocol_id": "mydgx-image-generation-v1",
+  "protocol_family": "image",
+  "score": 99.6,
+  "score_algorithm": "flux-image-reproducibility-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-11-14T19:05:30.094569+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "ead426278b49030e9da5df862994f25ce94ab2ee4df38b556ddddb3db093bf72",
+    "name": "flux1-schnell-fp8.safetensors",
+    "source": "comfyui",
+    "source_id": "flux1-schnell-fp8.safetensors",
+    "quantization": "",
+    "architecture": null,
+    "size_bytes": 17236328572
+  },
+  "runtime": {
+    "engine": "comfyui",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": null
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 3,
+    "score_algorithm": "flux-image-reproducibility-v1",
+    "sample_count": 3,
+    "score_provisional": false,
+    "score_dimensions": {
+      "expected_resolution": 100.0,
+      "performance": 98.3,
+      "pixel_reproducibility": 100.0,
+      "png_integrity": 100.0,
+      "reliability": 100.0
+    },
+    "reliability_percent": 100.0,
+    "score": 99.6
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "8cf7e4b8704de7d7bfc5468f58b767fc924897db04a675107a501baedad54a09"
+}

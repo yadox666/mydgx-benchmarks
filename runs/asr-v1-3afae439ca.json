@@ -1,0 +1,58 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "asr-v1-3afae439ca",
+  "source_run_id": "8633cbed-63ca-464f-8cba-753373b81853",
+  "protocol_id": "mydgx-asr-v1",
+  "protocol_family": "audio",
+  "score": 92.2,
+  "score_algorithm": "asr-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-11-14T19:23:38.762830+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "4825b10fd694814d9e38844763fafcc8ed3f1bb2ba0f8f83c24ee7847541bd41",
+    "name": "openai/whisper-large-v3-turbo",
+    "source": "huggingface",
+    "source_id": "openai/whisper-large-v3-turbo",
+    "quantization": "",
+    "architecture": null,
+    "size_bytes": 1622466054
+  },
+  "runtime": {
+    "engine": "whisper",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": null
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 3,
+    "score_algorithm": "asr-quality-v1",
+    "sample_count": 3,
+    "score_provisional": false,
+    "score_dimensions": {
+      "quality": 88.9,
+      "reliability": 100.0,
+      "speed": 100.0
+    },
+    "reliability_percent": 100.0,
+    "score": 92.2
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "2ba6c4ec62d81fae6b05fa0bafa59b2c20f55be90670b761759c05d5e1dfeb1c"
+}

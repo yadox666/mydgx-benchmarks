@@ -52,12 +52,21 @@ def load_recommendations() -> list[dict[str, Any]]:
     return out
 
 
-def leaderboard(entries: list[dict[str, Any]], protocol: str, limit: int = 20) -> list[dict[str, Any]]:
-    rows = [e for e in entries if e.get("protocol_id") == protocol and e.get("valid")]
+def leaderboard(
+    entries: list[dict[str, Any]], *, protocol: str | None = None, family: str | None = None, limit: int = 20
+) -> list[dict[str, Any]]:
+    rows = [
+        e
+        for e in entries
+        if e.get("valid")
+        and (protocol is None or e.get("protocol_id") == protocol)
+        and (family is None or e.get("protocol_family") == family)
+    ]
     return [
         {
             "id": e["id"],
             "name": e["artifact"]["name"],
+            "protocol_id": e.get("protocol_id"),
             "score": e.get("score"),
             "quantization": e["artifact"].get("quantization"),
             "engine": e["runtime"].get("engine"),
@@ -78,20 +87,25 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "counts": {
             "entries": len(entries),
-            "text": sum(1 for e in entries if e.get("protocol_id") == "text"),
-            "image": sum(1 for e in entries if e.get("protocol_id") == "image"),
-            "video": sum(1 for e in entries if e.get("protocol_id") == "video"),
+            "text": sum(1 for e in entries if e.get("protocol_family") == "text"),
+            "image": sum(1 for e in entries if e.get("protocol_family") == "image"),
+            "video": sum(1 for e in entries if e.get("protocol_family") == "video"),
+            "vision": sum(1 for e in entries if e.get("protocol_family") == "vision"),
+            "audio": sum(1 for e in entries if e.get("protocol_family") == "audio"),
             "recommendations": len(recommendations),
         },
         "leaderboards": {
-            "text": leaderboard(entries, "text"),
-            "image": leaderboard(entries, "image"),
-            "video": leaderboard(entries, "video"),
+            "text": leaderboard(entries, family="text"),
+            "image": leaderboard(entries, family="image"),
+            "video": leaderboard(entries, family="video"),
+            "vision": leaderboard(entries, family="vision"),
+            "audio": leaderboard(entries, family="audio"),
         },
         "entries": [
             {
                 "id": e["id"],
                 "protocol_id": e["protocol_id"],
+                "protocol_family": e.get("protocol_family"),
                 "score": e.get("score"),
                 "valid": e.get("valid"),
                 "artifact": e.get("artifact"),

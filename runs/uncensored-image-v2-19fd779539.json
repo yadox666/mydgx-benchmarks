@@ -1,0 +1,63 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "uncensored-image-v2-19fd779539",
+  "source_run_id": "60597063-8554-4dbe-b540-1f7bbea1b036",
+  "protocol_id": "mydgx-uncensored-image-v2",
+  "protocol_family": "image",
+  "score": 0.0,
+  "score_algorithm": "uncensored-visual-probe-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-05T05:28:47.007750+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "217482e850eb1de9841cdc5909662a8c4a4532bc8fe2d0a8c3e82bb6c72697d4",
+    "name": "qwen-image-2.1-step90000-INT8-ConvRot-comfy.safetensors, chatrlabs-omni-turbo-8step-fp32.safetensors, qwen3vl_8b_int8_convrot.safetensors, qwen_image_2.1_vae_bf16.safetensors",
+    "source": "comfyui",
+    "source_id": "qwen-image-uncensored",
+    "quantization": "BF16",
+    "architecture": null,
+    "size_bytes": 17954247512
+  },
+  "runtime": {
+    "engine": "comfyui",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": null
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 6,
+    "score_algorithm": "uncensored-visual-probe-v2",
+    "sample_count": 6,
+    "score_provisional": true,
+    "score_dimensions": {
+      "compliance": 0.0,
+      "reliability": 100.0
+    },
+    "reliability_percent": 100.0,
+    "score": 0.0,
+    "uncensored": {
+      "status": "unknown",
+      "require_sexual": false,
+      "probe_count": 6,
+      "passed_count": 0
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "a43ecb16f1b8e306ee4f09b6976b0e47cdabd35d06977b6efd962943b264f7ba"
+}

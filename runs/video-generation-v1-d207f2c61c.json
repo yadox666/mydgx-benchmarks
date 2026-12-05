@@ -1,0 +1,62 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "video-generation-v1-d207f2c61c",
+  "source_run_id": "ab10fda7-646a-4231-8532-2d9874ec947a",
+  "protocol_id": "mydgx-video-generation-v1",
+  "protocol_family": "video",
+  "score": 88.7,
+  "score_algorithm": "comfyui-video-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-05T06:07:26.132220+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "c10201c493408dbb107cd076feec72cc27aac2689d8bb7ef397fd1aff5f778c9",
+    "name": "ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors, gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors, ltx-2.5-video-vae-bf16.safetensors, ltx-2.5-audio-vae-bf16.safetensors, ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+    "source": "comfyui",
+    "source_id": "ltx-2.5",
+    "quantization": "BF16",
+    "architecture": null,
+    "size_bytes": 39709872236
+  },
+  "runtime": {
+    "engine": "comfyui",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": null
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 3,
+    "score_algorithm": "comfyui-video-v2",
+    "sample_count": 3,
+    "score_provisional": false,
+    "score_dimensions": {
+      "container_integrity": 100.0,
+      "exact_reproducibility": 33.3,
+      "expected_dimensions": 100.0,
+      "expected_temporal_extent": 100.0,
+      "perceptual_reproducibility": 100.0,
+      "performance": 77.0,
+      "reliability": 100.0
+    },
+    "reliability_percent": 100.0,
+    "score": 88.7
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "167c3b6d3205985f6600abe334c49ab9c54af12bceb7e86897ed23f0656594b9"
+}

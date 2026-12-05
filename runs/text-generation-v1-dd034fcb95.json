@@ -1,0 +1,63 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-generation-v1-dd034fcb95",
+  "source_run_id": "3243ee07-b8f3-4017-8a8c-0d36f7b10bc4",
+  "protocol_id": "mydgx-text-generation-v1",
+  "protocol_family": "text",
+  "score": 84.8,
+  "score_algorithm": "spark-text-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-11-21T18:06:21.231925+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "4214beb4c3ee2323d97d19a5c6a3327f25d969c7db26956e2fc917cf297dc289",
+    "name": "OrcaCyber-Nano-1.0-AI-Defense-Mix-15.7G.gguf",
+    "source": "huggingface",
+    "source_id": "orcarouter/OrcaCyber-Nano-1.0",
+    "quantization": "",
+    "architecture": null,
+    "size_bytes": 15695148832
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "sample_count": 9,
+    "score_provisional": false,
+    "score_dimensions": {
+      "latency": 91.0,
+      "reliability": 100.0,
+      "stability": 95.4,
+      "throughput": 66.7
+    },
+    "reliability_percent": 100.0,
+    "ttft_ms": {
+      "p50": 169.28,
+      "p95": 257.86
+    },
+    "score": 84.8
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "fa844225ddcfae4f51b5fe7d6ec708b811301b965c0d4f56d53c93db24e9016b"
+}

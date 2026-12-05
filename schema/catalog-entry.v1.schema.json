@@ -27,10 +27,16 @@
     "source_run_id": { "type": ["string", "null"], "maxLength": 128 },
     "protocol_id": {
       "type": "string",
-      "enum": ["text", "image", "video"]
+      "minLength": 3,
+      "maxLength": 80,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+    },
+    "protocol_family": {
+      "type": "string",
+      "enum": ["text", "image", "video", "vision", "audio", "other"]
     },
     "score": { "type": ["number", "null"] },
-    "score_algorithm": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "score_algorithm": { "type": "string", "minLength": 1, "maxLength": 96 },
     "valid": { "type": "boolean" },
     "invalid_reason": { "type": ["string", "null"], "maxLength": 500 },
     "completed_at": { "type": ["string", "null"], "format": "date-time" },

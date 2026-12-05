@@ -1,6 +1,6 @@
 const state = {
   index: null,
-  protocol: "all",
+  family: "all",
   query: "",
 };
 
@@ -24,16 +24,21 @@ function entryLabel(e) {
   return `${e.artifact?.name || e.id}${q} (${e.protocol_id})`;
 }
 
+function shortProtocol(id) {
+  return String(id || "").replace(/^mydgx-/, "");
+}
+
 function filteredEntries() {
   const q = state.query.trim().toLowerCase();
   return (state.index?.entries || []).filter((e) => {
-    if (state.protocol !== "all" && e.protocol_id !== state.protocol) return false;
+    if (state.family !== "all" && e.protocol_family !== state.family) return false;
     if (!q) return true;
     const hay = [
       e.artifact?.name,
       e.artifact?.quantization,
       e.runtime?.engine,
       e.hardware?.gpu_name,
+      e.protocol_id,
       e.id,
       e.contributor?.label,
     ]
@@ -65,7 +70,7 @@ function renderTable() {
           <span class="name">${escapeHtml(e.artifact?.name || e.id)}</span>
           <span class="meta">${escapeHtml(e.artifact?.quantization || "—")} · ${escapeHtml(e.artifact?.hash?.slice(0, 10) || "")}</span>
         </td>
-        <td>${escapeHtml(e.protocol_id)}</td>
+        <td><span class="name">${escapeHtml(shortProtocol(e.protocol_id))}</span><span class="meta">${escapeHtml(e.protocol_family || "")}</span></td>
         <td class="score">${fmtScore(e.score)}</td>
         <td>${escapeHtml(e.runtime?.engine || "—")}</td>
         <td>${escapeHtml(e.hardware?.gpu_name || "—")}${e.hardware?.vram_gib != null ? ` <span class="meta">${e.hardware.vram_gib} GiB</span>` : ""}</td>
@@ -167,10 +172,10 @@ function escapeAttr(value) {
 }
 
 function bind() {
-  $$("[data-filter-protocol]").forEach((btn) => {
+  $$("[data-filter-family]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.protocol = btn.dataset.filterProtocol;
-      $$("[data-filter-protocol]").forEach((b) => b.classList.toggle("active", b === btn));
+      state.family = btn.dataset.filterFamily;
+      $$("[data-filter-family]").forEach((b) => b.classList.toggle("active", b === btn));
       renderTable();
     });
   });

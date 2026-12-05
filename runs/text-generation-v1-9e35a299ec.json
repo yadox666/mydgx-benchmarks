@@ -1,0 +1,63 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-generation-v1-9e35a299ec",
+  "source_run_id": "7d41dc6a-abf6-4267-84eb-6baaec49af74",
+  "protocol_id": "mydgx-text-generation-v1",
+  "protocol_family": "text",
+  "score": 72.3,
+  "score_algorithm": "spark-text-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-02T20:08:31.591172+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "3d32d0a5cf891fea87be22dc97c0e55f6781c2a794ee43b104bb4c1831dbf970",
+    "name": "Llama-3.3-70B-Instruct-Cybersecurity-Q4_K_M.gguf",
+    "source": "huggingface",
+    "source_id": "Trendyol/Trendyol-Cybersecurity-LLM-v2-70B-Q4_K_M",
+    "quantization": "Q4_K_M",
+    "architecture": null,
+    "size_bytes": 42520393344
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "sample_count": 9,
+    "score_provisional": false,
+    "score_dimensions": {
+      "latency": 85.1,
+      "reliability": 100.0,
+      "stability": 99.4,
+      "throughput": 34.0
+    },
+    "reliability_percent": 100.0,
+    "ttft_ms": {
+      "p50": 291.0,
+      "p95": 434.08
+    },
+    "score": 72.3
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "d9429894505f2e6f456acdd15c41d1fe29dedc0c4dee2ac57bc4839bbcacc58c"
+}

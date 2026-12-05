@@ -42,6 +42,8 @@
         <div><dt>Texto</dt><dd data-stat="text">—</dd></div>
         <div><dt>Imagen</dt><dd data-stat="image">—</dd></div>
         <div><dt>Vídeo</dt><dd data-stat="video">—</dd></div>
+        <div><dt>Visión</dt><dd data-stat="vision">—</dd></div>
+        <div><dt>Audio</dt><dd data-stat="audio">—</dd></div>
       </dl>
     </section>
 
@@ -51,10 +53,12 @@
         <p>Filtra por protocolo, motor o estado de censura.</p>
       </div>
       <div class="filters" role="group" aria-label="Filtros">
-        <button type="button" class="chip active" data-filter-protocol="all">Todos</button>
-        <button type="button" class="chip" data-filter-protocol="text">Texto</button>
-        <button type="button" class="chip" data-filter-protocol="image">Imagen</button>
-        <button type="button" class="chip" data-filter-protocol="video">Vídeo</button>
+        <button type="button" class="chip active" data-filter-family="all">Todos</button>
+        <button type="button" class="chip" data-filter-family="text">Texto</button>
+        <button type="button" class="chip" data-filter-family="image">Imagen</button>
+        <button type="button" class="chip" data-filter-family="video">Vídeo</button>
+        <button type="button" class="chip" data-filter-family="vision">Visión</button>
+        <button type="button" class="chip" data-filter-family="audio">Audio</button>
         <label class="search-wrap">
           <span class="sr-only">Buscar</span>
           <input id="search" type="search" placeholder="Modelo, GPU, cuantización…" autocomplete="off" />

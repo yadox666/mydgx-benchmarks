@@ -1,0 +1,62 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "video-generation-v1-2a4218c856",
+  "source_run_id": "b10c18d3-9682-4f7b-b94b-5efe3c92bfdb",
+  "protocol_id": "mydgx-video-generation-v1",
+  "protocol_family": "video",
+  "score": 83.1,
+  "score_algorithm": "comfyui-video-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-03T12:26:13.535677+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "c9daf2363e5657fcdf87cc2194fa198503f31a1cf5a664f703ca6180c78a6a4b",
+    "name": "wan2.1_t2v_1.3B_bf16.safetensors, umt5_xxl_fp8_e4m3fn_scaled.safetensors, wan_2.1_vae.safetensors",
+    "source": "comfyui",
+    "source_id": "wan2.1_t2v_1.3B_bf16.safetensors",
+    "quantization": "BF16",
+    "architecture": null,
+    "size_bytes": 9827826743
+  },
+  "runtime": {
+    "engine": "comfyui",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": null
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 2,
+    "score_algorithm": "comfyui-video-v2",
+    "sample_count": 2,
+    "score_provisional": false,
+    "score_dimensions": {
+      "container_integrity": 100.0,
+      "exact_reproducibility": 50.0,
+      "expected_dimensions": 100.0,
+      "expected_temporal_extent": 100.0,
+      "perceptual_reproducibility": 100.0,
+      "performance": 40.5,
+      "reliability": 100.0
+    },
+    "reliability_percent": 100.0,
+    "score": 83.1
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "62435a89c4512451d135d919cb936329f8004b2315d03f9c1c20049c6a453a88"
+}

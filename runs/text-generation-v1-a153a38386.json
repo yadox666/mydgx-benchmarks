@@ -1,0 +1,63 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-generation-v1-a153a38386",
+  "source_run_id": "a25c4eb2-211f-43ac-8c81-158c7a94956a",
+  "protocol_id": "mydgx-text-generation-v1",
+  "protocol_family": "text",
+  "score": 68.4,
+  "score_algorithm": "spark-text-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-11-20T08:22:38.524695+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "ae3c5b5106a061e7fc3501dabc316777f6c7d3646dd837c8e078cee96d08fc0a",
+    "name": "Q6_K/Kimi-Dev-72B-Q6_K-00001-of-00002.gguf, Q6_K/Kimi-Dev-72B-Q6_K-00002-of-00002.gguf",
+    "source": "huggingface",
+    "source_id": "unsloth/Kimi-Dev-72B-GGUF",
+    "quantization": "Q6",
+    "architecture": null,
+    "size_bytes": 64347629248
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 9,
+    "score_algorithm": "spark-text-v2",
+    "sample_count": 9,
+    "score_provisional": false,
+    "score_dimensions": {
+      "latency": 79.2,
+      "reliability": 100.0,
+      "stability": 99.8,
+      "throughput": 27.5
+    },
+    "reliability_percent": 100.0,
+    "ttft_ms": {
+      "p50": 418.7,
+      "p95": 424.95
+    },
+    "score": 68.4
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "ffb9de419fa0d81aa694801ae1ddc7a07d20e474265ae4ffa009c53d4079acba"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "vision-v1-07021f3f64",
+  "source_run_id": "2e102ec6-bc6e-4497-9a8d-67a805044588",
+  "protocol_id": "mydgx-vision-v1",
+  "protocol_family": "vision",
+  "score": 63.0,
+  "score_algorithm": "vision-concept-recall-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-02T19:33:12.332373+00:00",
+  "submitted_at": "2026-12-05T07:33:55Z",
+  "artifact": {
+    "hash": "86b112ccaf6f2f1d3c07f79abbea3ed6a9cadfa8b26f089f7c41085ab369ca97",
+    "name": "Cyber-Tiel-Coder-35B-A3B-UD-Q6_K_XL.gguf",
+    "source": "huggingface",
+    "source_id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF",
+    "quantization": "UD-Q6_K_XL",
+    "architecture": null,
+    "size_bytes": 31843800064
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": null,
+    "ctx": null,
+    "gpu_layers": 99
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "valid_sample_count": 6,
+    "score_algorithm": "vision-concept-recall-v1",
+    "sample_count": 6,
+    "score_provisional": false,
+    "score_dimensions": {
+      "concept_recall": 50.0,
+      "performance": 90.1,
+      "reliability": 100.0
+    },
+    "reliability_percent": 100.0,
+    "score": 63.0
+  },
+  "notes": null,
+  "contributor": {
+    "label": "DGX Spark lab",
+    "github": "yadox666"
+  },
+  "checksum": "61f6888dafd261aa5db9466e4739cfd7035e322f361b0860990595149ac76126"
+}

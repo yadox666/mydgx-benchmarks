@@ -3,7 +3,7 @@ document.documentElement.lang = LANG;
 
 const STR = {
   es: {
-    nav_catalog: "Catálogo", nav_rank: "Ranking", nav_compare: "Comparar", nav_profiles: "Perfiles",
+    nav_catalog: "Catálogo", nav_rank: "Ranking", nav_compare: "Comparar", nav_profiles: "Perfiles", nav_docs: "Documentos", nav_download: "Download",
     eyebrow: "Catálogo comunitario · DGX Spark",
     hero_title: "Resultados reales, listos para comparar",
     hero_lede: "Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.",
@@ -43,7 +43,7 @@ const STR = {
     no_reco: "Aún no hay recomendaciones.",
   },
   en: {
-    nav_catalog: "Catalog", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles",
+    nav_catalog: "Catalog", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
     eyebrow: "Community catalog · DGX Spark",
     hero_title: "Real results, ready to compare",
     hero_lede: "Protocol scores, engine and GPU on clear cards. No probe media. Use it to pick a MyDGX profile.",

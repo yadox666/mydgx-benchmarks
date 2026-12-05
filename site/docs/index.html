@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentos · MyDGX Benchmarks</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/app.css?v=docs" />
+  <link rel="stylesheet" href="../assets/docs.css?v=docs" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 16V8l8-4 8 4v8l-8 4-8-4z" stroke="#13200b" stroke-width="1.8"/><path d="M12 12l8-4M12 12v8M12 12L4 8" stroke="#13200b" stroke-width="1.8"/></svg>
+      </span>
+      <span><strong>MyDGX</strong><em>Benchmarks</em></span>
+    </a>
+    <nav>
+      <a href="../index.html" data-i18n="back">Catálogo</a>
+      <a href="index.html" data-i18n="docs">Documentos</a>
+      <a href="https://github.com/yadox666/MyDGX">Download</a>
+    </nav>
+  </header>
+  <main class="doc">
+    <p class="eyebrow" data-i18n="eyebrow">Documentos</p>
+    <h1 data-i18n="title">Cómo se miden y qué modelos usar</h1>
+    <p class="lede" data-i18n="lede">Informes y metodología publicados con el catálogo. El idioma sigue el del navegador cuando hay versión en inglés.</p>
+    <ul class="doc-list" id="doc-list"></ul>
+  </main>
+  <script>
+    const es = /^es\b/i.test(navigator.language || "");
+    const copy = es ? {
+      back: "Catálogo", docs: "Documentos", eyebrow: "Documentos",
+      title: "Cómo se miden y qué modelos usar",
+      lede: "Informes y metodología publicados con el catálogo."
+    } : {
+      back: "Catalog", docs: "Documents", eyebrow: "Documents",
+      title: "How results are measured, and which model to use",
+      lede: "Reports and methodology published with the catalog."
+    };
+    document.documentElement.lang = es ? "es" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = copy[el.dataset.i18n]; });
+    const items = [
+      { es: "informe.html", en: "informe.html", titleEs: "Informe DGX Spark: 25 modelos, memoria y Cyber Harness", titleEn: "DGX Spark report: 25 models, memory and Cyber Harness", noteEs: "Medido en el Spark. Solo en español.", noteEn: "Measured on the Spark. Spanish only." },
+      { es: "es/benchmarks.html", en: "en/benchmarks.html", titleEs: "Sistema de cálculo de los benchmarks", titleEn: "How the benchmark score is calculated", noteEs: "Protocolos, score y qué se guarda.", noteEn: "Protocols, score and what is stored." },
+      { es: "es/modelos.html", en: "en/modelos.html", titleEs: "Modelos medidos en el Spark", titleEn: "Models measured on the Spark", noteEs: "Ranking de texto, voz, imagen y visión.", noteEn: "Text, voice, image and vision ranking." },
+      { es: "es/cyber-harness.html", en: "en/cyber-harness.html", titleEs: "Perfiles del Cyber Harness", titleEn: "Cyber Harness profiles", noteEs: "Combinaciones de 1, 2 y 3 perfiles.", noteEn: "Combinations of 1, 2 and 3 profiles." }
+    ];
+    document.getElementById("doc-list").innerHTML = items.map((item) => {
+      const href = es ? item.es : item.en;
+      const title = es ? item.titleEs : item.titleEn;
+      const note = es ? item.noteEs : item.noteEn;
+      return `<li><a href="${href}"><strong>${title}</strong><span>${note}</span></a></li>`;
+    }).join("");
+  </script>
+</body>
+</html>

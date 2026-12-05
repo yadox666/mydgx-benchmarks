@@ -1,0 +1,67 @@
+.doc {
+  width: min(860px, calc(100% - 2rem));
+  margin: 1.5rem auto 3rem;
+}
+.doc article, .doc {
+  color: var(--text);
+}
+.doc h1 {
+  margin: 0.2rem 0 0.8rem;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.doc h2 { margin: 1.8rem 0 0.6rem; font-size: 1.35rem; letter-spacing: -0.02em; }
+.doc h3 { margin: 1.3rem 0 0.4rem; font-size: 1.05rem; }
+.doc p, .doc li { color: var(--text-secondary); line-height: 1.55; }
+.doc p { margin: 0.7rem 0; }
+.doc a { color: var(--accent-strong); }
+.doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  background: var(--surface-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.doc pre {
+  overflow: auto;
+  padding: 0.9rem 1rem;
+  background: #151915;
+  color: #f2f5f0;
+  border-radius: 10px;
+}
+.doc pre code { background: none; color: inherit; padding: 0; }
+.doc blockquote {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 10px 10px 0;
+}
+.doc blockquote p { margin: 0; color: var(--text); }
+.doc table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.doc th, .doc td {
+  text-align: left;
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.doc th { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.doc .table-wrap { overflow-x: auto; margin: 1rem 0; }
+.doc ul, .doc ol { padding-left: 1.2rem; }
+.doc hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+.doc-list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 10px; }
+.doc-list a {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--shadow);
+}
+.doc-list a:hover { border-color: var(--accent); }
+.doc-list strong { color: var(--text); font-size: 1.02rem; }
+.doc-list span { color: var(--text-secondary); font-size: 0.9rem; }

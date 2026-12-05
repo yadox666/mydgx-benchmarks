@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Harness — Profile Loadout Manual · MyDGX Benchmarks</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/app.css?v=docs" />
+  <link rel="stylesheet" href="../assets/docs.css?v=docs" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 16V8l8-4 8 4v8l-8 4-8-4z" stroke="#13200b" stroke-width="1.8"/><path d="M12 12l8-4M12 12v8M12 12L4 8" stroke="#13200b" stroke-width="1.8"/></svg>
+      </span>
+      <span><strong>MyDGX</strong><em>Benchmarks</em></span>
+    </a>
+    <nav>
+      <a href="../index.html">Catalog</a>
+      <a href="../docs/index.html">Documents</a>
+      <a href="https://github.com/yadox666/MyDGX">Download</a>
+    </nav>
+  </header>
+  <main class="doc">
+    <article>
+<h1>Cyber Harness — Profile Loadout Manual</h1>
+<p>How many model profiles you keep loaded on the Spark changes how the <strong>cyber harness</strong> behaves: which agent role runs on which model, how much work runs in parallel, and whether a non-cyber workload (for example a RAG stack) can share the box. This manual explains the 3 / 2 / 1 profile loadouts and the effect of each on the harness.</p>
+<h2>The pieces</h2>
+<h3>The three cyber tiers</h3>
+<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Model</th><th>Context</th><th>Footprint</th><th>What it is for</th></tr></thead><tbody><tr><td><strong>big</strong></td><td>Cyber‑Tiel 35B (Q6) + privacy filter</td><td>262K</td><td>~54 GB</td><td>The flagship reasoner. Planning, orchestration, deep analysis, PoC design. Also the <strong>default / fallback</strong> for every role.</td></tr><tr><td><strong>medium</strong></td><td>BugHunter v8 (35B‑A3B, Q4)</td><td>131K</td><td>~25 GB</td><td>Fast executor. High‑volume &quot;run and check&quot; work.</td></tr><tr><td><strong>small</strong></td><td>DeepSeek 9B</td><td>131K</td><td>~14 GB</td><td>Light, cheap tasks. Recon and write‑ups.</td></tr></tbody></table></div>
+<p>Each profile occupies <strong>one load slot</strong>. The slot cap is <strong>4</strong>, and the usable memory budget is <strong>~120.5 GB</strong> (124.6 GB total minus a 4 GB reserve). The per‑profile memory fit check is the real guard — the slot cap is only a ceiling.</p>
+<h3>How the harness maps roles to tiers</h3>
+<div class="table-wrap"><table><thead><tr><th>Agent role</th><th>Bound tier</th></tr></thead><tbody><tr><td>Planning / decomposition / main control</td><td><strong>big</strong> (default)</td></tr><tr><td>Deep reasoning / PoC design / pentest reasoning</td><td><strong>big</strong> (default)</td></tr><tr><td>Worker (run &amp; check)</td><td><strong>medium</strong></td></tr><tr><td>Finding retest</td><td><strong>medium</strong></td></tr><tr><td>OSINT / recon</td><td><strong>small</strong></td></tr><tr><td>Report writing</td><td><strong>small</strong></td></tr></tbody></table></div>
+<h3>The fallback rule (important)</h3>
+<p>If an agent&#x27;s bound tier <strong>is not loaded</strong>, the harness does not fail — it <strong>falls back to the default tier (big)</strong>. Mechanically: the call returns &quot;model not loaded,&quot; the harness fails over to big, and a circuit breaker opens for that tier for a short cooldown (~5 min) so subsequent calls skip straight to big instead of retrying a dead model. When the tier is loaded again, it rejoins automatically once the breaker lapses.</p>
+<p><strong>Consequence:</strong> the harness keeps working with <em>whatever</em> tiers are loaded — as long as <strong>big is one of them</strong>. big is the floor. If big is not loaded, the planning/orchestration roles have nothing to fall back to and the harness cannot drive a case.</p>
+<hr>
+<h2>3 profiles active — full tiering</h2>
+<p><strong>Loadout:</strong> big + medium + small (~93 GB, 3/4 slots, ~27 GB free). No room for a RAG/non‑cyber profile.</p>
+<p><strong>Use this when:</strong> you are actively working a case and want maximum throughput — the whole Spark dedicated to cyber.</p>
+<p><strong>Effect on the harness:</strong></p>
+<ul><li>Every role runs on its ideal model.</li><li>The worker offloads to medium and recon/reporting offload to small, so they</li></ul>
+<p>run <strong>in parallel with</strong> big instead of queueing behind it.</p>
+<ul><li>big is freed up to focus on planning and the hard reasoning.</li><li>This is the fastest end‑to‑end mode for a live investigation.</li></ul>
+<p><strong>Trade‑off:</strong> no RAG or other non‑cyber workload can be resident at the same time.</p>
+<hr>
+<h2>2 profiles active — partial tiering</h2>
+<p>With two slots you pick which specialization to keep. The remaining roles fall back to big.</p>
+<h3>big + medium</h3>
+<p>~79 GB. Planning/reasoning on big, the worker and retest on medium. OSINT and report writing <strong>fall back to big</strong>. <strong>Use when:</strong> execution‑heavy work (lots of run‑and‑check) and recon/reporting is light. You keep the worker fast without paying for the small model.</p>
+<h3>big + small</h3>
+<p>~68 GB. Planning/reasoning on big, recon and reporting on small. The worker and retest <strong>fall back to big</strong>. <strong>Use when:</strong> OSINT/recon‑heavy or report‑heavy phases where you want cheap, parallel recon/write‑ups, and the worker volume is low enough to sit on big.</p>
+<h3>big + a non‑cyber profile (e.g. RAG)</h3>
+<p>~106 GB for big + a ~52 GB RAG stack. All cyber roles <strong>collapse onto big</strong> via fallback (medium and small are not loaded). <strong>Use when:</strong> you need a document/RAG workload resident at the same time as the harness. The harness still fully functions, but as a <strong>single‑model</strong> setup — everything runs on Cyber‑Tiel, with no offload, so it is slower under load.</p>
+<h3>medium + small (no big) — avoid</h3>
+<p>The planning/orchestration roles default to big, which is not loaded, and have nothing to fall back to. The harness cannot orchestrate a case. Only useful for direct API calls to those two models, not for running the harness.</p>
+<hr>
+<h2>1 profile active — single model</h2>
+<h3>big only</h3>
+<p>~54 GB, leaving ~66 GB free (enough to also hold one non‑cyber profile later). The <strong>entire harness runs on Cyber‑Tiel</strong>: every bound role falls back to big. Everything works; there is no offload, so heavy phases run serially on one model. <strong>Use when:</strong> focused deep work, constrained memory, or you want the simplest and strongest single‑model setup. This is also the safe fallback mode whenever a non‑cyber profile is sharing the box.</p>
+<h3>medium only / small only — not viable for the harness</h3>
+<p>big is not loaded, so orchestration has no fallback and the harness cannot drive a case. These are fine as a plain model endpoint (direct gateway calls) but not for the harness workflow.</p>
+<hr>
+<h2>Quick reference</h2>
+<div class="table-wrap"><table><thead><tr><th>Loadout</th><th>~Memory</th><th>Slots</th><th>Harness result</th></tr></thead><tbody><tr><td>big + medium + small</td><td>93 GB</td><td>3</td><td>Full tiering, max parallel throughput, no RAG</td></tr><tr><td>big + medium</td><td>79 GB</td><td>2</td><td>Fast worker; recon/report on big</td></tr><tr><td>big + small</td><td>68 GB</td><td>2</td><td>Cheap recon/report; worker on big</td></tr><tr><td>big + RAG</td><td>106 GB</td><td>2</td><td>Full harness, single‑model, RAG resident</td></tr><tr><td>big only</td><td>54 GB</td><td>1</td><td>Full harness, single‑model, simplest</td></tr><tr><td>medium/small without big</td><td>—</td><td>1–2</td><td><strong>Broken</strong> — no orchestration model</td></tr></tbody></table></div>
+<p><strong>Rules of thumb</strong></p>
+<ul><li><strong>Always keep big loaded</strong> if you want the harness to orchestrate a case.</li><li>Add <strong>medium</strong> for execution‑heavy work, <strong>small</strong> for recon/reporting‑heavy</li></ul>
+<p>work, <strong>both</strong> when you want everything parallel and the Spark is dedicated to cyber.</p>
+<ul><li>A non‑cyber profile (RAG, etc.) can share the box only with <strong>big alone</strong> —</li></ul>
+<p>never with the extra tiers, and never all three cyber tiers at once (that exceeds the memory budget).</p>
+<ul><li>After you load a tier that had been missing, give it ~a minute: its breaker</li></ul>
+<p>cooldown has to lapse before the harness routes to it again.</p>
+    </article>
+  </main>
+</body>
+</html>

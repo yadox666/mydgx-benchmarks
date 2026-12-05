@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Harness: manual de combinaciones de perfiles · MyDGX Benchmarks</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/app.css?v=docs" />
+  <link rel="stylesheet" href="../assets/docs.css?v=docs" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 16V8l8-4 8 4v8l-8 4-8-4z" stroke="#13200b" stroke-width="1.8"/><path d="M12 12l8-4M12 12v8M12 12L4 8" stroke="#13200b" stroke-width="1.8"/></svg>
+      </span>
+      <span><strong>MyDGX</strong><em>Benchmarks</em></span>
+    </a>
+    <nav>
+      <a href="../index.html">Catálogo</a>
+      <a href="../docs/index.html">Documentos</a>
+      <a href="https://github.com/yadox666/MyDGX">Download</a>
+    </nav>
+  </header>
+  <main class="doc">
+    <article>
+<h1>Cyber Harness: manual de combinaciones de perfiles</h1>
+<p>Cuántos perfiles de modelo tienes cargados en el Spark cambia cómo se comporta el <strong>cyber harness</strong>: qué rol de agente corre en qué modelo, cuánto trabajo va en paralelo y si una carga que no es de ciberseguridad (por ejemplo, un stack RAG) puede compartir el equipo. Este manual explica las combinaciones de 3, 2 y 1 perfiles y el efecto de cada una en el harness.</p>
+<h2>Las piezas</h2>
+<h3>Los tres niveles cyber</h3>
+<div class="table-wrap"><table><thead><tr><th>Nivel</th><th>Modelo</th><th>Contexto</th><th>Memoria</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>big</strong></td><td>Cyber‑Tiel 35B (Q6) + filtro de privacidad</td><td>262K</td><td>~54 GB</td><td>El modelo principal de razonamiento. Planificación, orquestación, análisis a fondo y diseño de PoC. También es el nivel <strong>predeterminado y de respaldo</strong> de todos los roles.</td></tr><tr><td><strong>medium</strong></td><td>BugHunter v8 (35B‑A3B, Q4)</td><td>131K</td><td>~25 GB</td><td>Ejecutor rápido. Mucho trabajo de «ejecutar y comprobar».</td></tr><tr><td><strong>small</strong></td><td>DeepSeek 9B</td><td>131K</td><td>~14 GB</td><td>Tareas ligeras y baratas. Reconocimiento e informes.</td></tr></tbody></table></div>
+<p>Cada perfil ocupa <strong>una plaza de carga</strong>. El límite es de <strong>4 plazas</strong> y la memoria utilizable es de <strong>~120,5 GB</strong> (124,6 GB en total menos una reserva de 4 GB). La protección real es la comprobación de que cada perfil cabe en memoria; el límite de plazas solo es un techo.</p>
+<h3>Cómo asigna el harness los roles a los niveles</h3>
+<div class="table-wrap"><table><thead><tr><th>Rol del agente</th><th>Nivel asignado</th></tr></thead><tbody><tr><td>Planificación / descomposición / control principal</td><td><strong>big</strong> (predeterminado)</td></tr><tr><td>Razonamiento a fondo / diseño de PoC / razonamiento de pentest</td><td><strong>big</strong> (predeterminado)</td></tr><tr><td>Worker (ejecutar y comprobar)</td><td><strong>medium</strong></td></tr><tr><td>Repetición de pruebas de hallazgos</td><td><strong>medium</strong></td></tr><tr><td>OSINT / reconocimiento</td><td><strong>small</strong></td></tr><tr><td>Redacción de informes</td><td><strong>small</strong></td></tr></tbody></table></div>
+<h3>La regla de respaldo (importante)</h3>
+<p>Si el nivel asignado a un agente <strong>no está cargado</strong>, el harness no falla: <strong>pasa al nivel predeterminado (big)</strong>. En la práctica, la llamada devuelve «model not loaded», el harness la redirige a big y se abre un circuit breaker para ese nivel durante un breve periodo de espera (~5 min). Así, las llamadas siguientes van directamente a big en lugar de reintentar un modelo que no responde. Cuando el nivel vuelve a cargarse, se reincorpora automáticamente en cuanto vence el breaker.</p>
+<p><strong>Consecuencia:</strong> el harness sigue funcionando con <em>los niveles que haya</em> cargados, siempre que <strong>big sea uno de ellos</strong>. big es el mínimo. Si big no está cargado, los roles de planificación y orquestación no tienen adónde pasar y el harness no puede llevar un caso.</p>
+<hr>
+<h2>3 perfiles activos: todos los niveles</h2>
+<p><strong>Combinación:</strong> big + medium + small (~93 GB, 3 de 4 plazas, ~27 GB libres). No queda sitio para un perfil RAG ni para otro que no sea cyber.</p>
+<p><strong>Úsala cuando:</strong> estés trabajando un caso y quieras el máximo rendimiento, con todo el Spark dedicado a ciberseguridad.</p>
+<p><strong>Efecto en el harness:</strong></p>
+<ul><li>Cada rol corre en su modelo ideal.</li><li>El worker se descarga en medium, y el reconocimiento y los informes en small,</li></ul>
+<p>así que corren <strong>en paralelo con</strong> big en vez de esperar detrás de él.</p>
+<ul><li>big queda libre para la planificación y el razonamiento difícil.</li><li>Es el modo más rápido de principio a fin para una investigación en curso.</li></ul>
+<p><strong>Contrapartida:</strong> no puede haber cargado a la vez un RAG ni otra carga que no sea cyber.</p>
+<hr>
+<h2>2 perfiles activos: niveles parciales</h2>
+<p>Con dos plazas eliges qué especialización mantener. Los roles restantes pasan a big.</p>
+<h3>big + medium</h3>
+<p>~79 GB. Planificación y razonamiento en big; el worker y la repetición de pruebas en medium. El OSINT y la redacción de informes <strong>pasan a big</strong>. <strong>Úsala cuando:</strong> haya mucha ejecución (mucho «ejecutar y comprobar») y poco reconocimiento o informes. Mantienes un worker rápido sin pagar por el modelo small.</p>
+<h3>big + small</h3>
+<p>~68 GB. Planificación y razonamiento en big; reconocimiento e informes en small. El worker y la repetición de pruebas <strong>pasan a big</strong>. <strong>Úsala cuando:</strong> estés en fases con mucho OSINT, reconocimiento o informes, y quieras reconocimiento e informes baratos y en paralelo, con poco volumen de worker para que quepa en big.</p>
+<h3>big + un perfil que no es cyber (p. ej. RAG)</h3>
+<p>~106 GB para big más un stack RAG de ~52 GB. Todos los roles cyber <strong>se concentran en big</strong> por el respaldo (medium y small no están cargados). <strong>Úsala cuando:</strong> necesites una carga de documentos o RAG cargada a la vez que el harness. El harness sigue funcionando por completo, pero como configuración de <strong>un solo modelo</strong>: todo corre en Cyber‑Tiel, sin descargar trabajo en otros modelos, así que va más lento con mucha carga.</p>
+<h3>medium + small (sin big): evítala</h3>
+<p>Los roles de planificación y orquestación usan big por defecto, que no está cargado, y no tienen adónde pasar. El harness no puede orquestar un caso. Solo sirve para llamadas directas a la API de esos dos modelos, no para usar el harness.</p>
+<hr>
+<h2>1 perfil activo: un solo modelo</h2>
+<h3>Solo big</h3>
+<p>~54 GB, con ~66 GB libres (suficiente para cargar después un perfil que no sea cyber). <strong>Todo el harness corre en Cyber‑Tiel</strong>: cada rol asignado pasa a big. Todo funciona; no hay descarga de trabajo en otros modelos, así que las fases pesadas van en serie en un solo modelo. <strong>Úsala cuando:</strong> hagas trabajo a fondo y concentrado, tengas poca memoria o quieras la configuración de un solo modelo más simple y potente. También es el modo de respaldo seguro siempre que un perfil que no es cyber comparta el equipo.</p>
+<h3>Solo medium / solo small: no sirven para el harness</h3>
+<p>big no está cargado, así que la orquestación no tiene respaldo y el harness no puede llevar un caso. Sirven como endpoint de modelo normal (llamadas directas al gateway), pero no para el flujo del harness.</p>
+<hr>
+<h2>Referencia rápida</h2>
+<div class="table-wrap"><table><thead><tr><th>Combinación</th><th>~Memoria</th><th>Plazas</th><th>Resultado en el harness</th></tr></thead><tbody><tr><td>big + medium + small</td><td>93 GB</td><td>3</td><td>Todos los niveles, máximo rendimiento en paralelo, sin RAG</td></tr><tr><td>big + medium</td><td>79 GB</td><td>2</td><td>Worker rápido; reconocimiento e informes en big</td></tr><tr><td>big + small</td><td>68 GB</td><td>2</td><td>Reconocimiento e informes baratos; worker en big</td></tr><tr><td>big + RAG</td><td>106 GB</td><td>2</td><td>Harness completo, un solo modelo, RAG cargado</td></tr><tr><td>Solo big</td><td>54 GB</td><td>1</td><td>Harness completo, un solo modelo, lo más simple</td></tr><tr><td>medium/small sin big</td><td>—</td><td>1–2</td><td><strong>No funciona</strong>: no hay modelo de orquestación</td></tr></tbody></table></div>
+<p><strong>Reglas prácticas</strong></p>
+<ul><li><strong>Mantén siempre big cargado</strong> si quieres que el harness orqueste un caso.</li><li>Añade <strong>medium</strong> para trabajo con mucha ejecución, <strong>small</strong> para trabajo con</li></ul>
+<p>mucho reconocimiento o informes y <strong>los dos</strong> cuando quieras todo en paralelo y el Spark esté dedicado a ciberseguridad.</p>
+<ul><li>Un perfil que no es cyber (RAG, etc.) solo puede compartir el equipo con</li></ul>
+<p><strong>big solo</strong>: nunca con los niveles extra, y nunca con los tres niveles cyber a la vez (supera la memoria disponible).</p>
+<ul><li>Cuando cargues un nivel que faltaba, dale ~un minuto: tiene que vencer el</li></ul>
+<p>periodo de espera de su breaker antes de que el harness vuelva a enviarle trabajo.</p>
+    </article>
+  </main>
+</body>
+</html>

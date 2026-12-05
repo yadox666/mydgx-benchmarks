@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/app.css?v=ranking" />
+  <link rel="stylesheet" href="assets/app.css?v=catalog-link" />
 </head>
 <body>
   <header class="top">
@@ -54,7 +54,7 @@
       </dl>
     </section>
 
-    <section class="toolbar" id="catalog">
+    <section class="toolbar" id="filters">
       <div class="filters" role="group" aria-label="Familia">
         <button type="button" class="chip" data-filter-family="all" data-i18n="family_all">Todos</button>
         <button type="button" class="chip active" data-filter-family="text" data-i18n="family_text">Texto</button>
@@ -92,7 +92,7 @@
       <div class="leader-row" id="leader-row"></div>
     </section>
 
-    <div class="section-split" id="models">
+    <div class="section-split" id="catalog">
       <p class="eyebrow" data-i18n="models_kicker">Catálogo</p>
       <h2 data-i18n="models_title">Modelos medidos</h2>
       <p data-i18n="models_lede">Una ficha por modelo y cuantización, con la última medición de cada protocolo: score, velocidad, memoria y licencia.</p>
@@ -151,6 +151,6 @@
     <p><span data-i18n="footer">Datos sanitizados · sin media de probes</span> · <span id="generated-at"></span></p>
     <a href="https://github.com/yadox666/mydgx-benchmarks">GitHub</a>
   </footer>
-  <script src="assets/app.js?v=ranking" type="module"></script>
+  <script src="assets/app.js?v=catalog-link" type="module"></script>
 </body>
 </html>

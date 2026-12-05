@@ -324,6 +324,7 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
 .section-split {
   margin: 28px 0 12px;
   max-width: 760px;
+  scroll-margin-top: 18px;
 }
 .section-split h2 {
   margin: 0;

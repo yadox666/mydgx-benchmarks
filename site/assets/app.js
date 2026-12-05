@@ -957,7 +957,9 @@ function paint() {
 function bind() {
   $$("[data-filter-family]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.family = btn.dataset.filterFamily;
+      const family = btn.dataset.filterFamily;
+      state.family = family;
+      if (family === "image" || family === "video" || family === "audio") state.specialty = "";
       $$("[data-filter-family]").forEach((b) => b.classList.toggle("active", b === btn));
       paint();
     });

@@ -86,7 +86,7 @@ body {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) 280px minmax(260px, 0.85fr);
+  grid-template-columns: minmax(0, 1.2fr) 168px minmax(260px, 0.9fr);
   gap: 28px;
   align-items: end;
   padding: 28px 0 8px;
@@ -600,7 +600,7 @@ table.mini td:last-child { text-align: right; font-weight: 650; }
 
 @media (max-width: 860px) {
   .hero, .leader-row, .compare-pick, .compare-grid { grid-template-columns: 1fr; }
-  .spark { max-width: 240px; }
+  .spark { max-width: 168px; }
   .search-wrap { margin-left: 0; max-width: none; }
   .stats { grid-template-columns: repeat(3, 1fr); }
 }

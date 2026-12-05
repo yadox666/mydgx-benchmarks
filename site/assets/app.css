@@ -369,6 +369,13 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   gap: 12px;
   margin-bottom: 18px;
 }
+.proto-row {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.proto-row .pill { cursor: pointer; }
 .card-links {
   grid-column: 1 / -1;
   display: flex;

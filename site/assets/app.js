@@ -268,6 +268,26 @@ function bestPerModel(rows) {
   return picked;
 }
 
+function modelCards(rows) {
+  const groups = new Map();
+  for (const entry of bestPerModel(rows)) {
+    const key = modelKey(entry);
+    const list = groups.get(key) || [];
+    list.push(entry);
+    groups.set(key, list);
+  }
+  return [...groups.values()];
+}
+
+function primaryEntry(group) {
+  const weight = (entry) => {
+    const id = entry.protocol_id || "";
+    if (/text-generation|image-generation|video-generation|vision-v1|tts-v1|asr-v1/.test(id) && !id.includes("uncensored")) return 0;
+    return 5;
+  };
+  return [...group].sort((a, b) => weight(a) - weight(b) || (Number(b.score) || 0) - (Number(a.score) || 0))[0];
+}
+
 function fillVersions() {
   const select = $("#version");
   if (!select) return;
@@ -524,24 +544,29 @@ function modelLink(entry) {
   return "";
 }
 
-function renderCards(rows) {
-  const cards = bestPerModel(rows);
-  $("#catalog-empty").hidden = cards.length > 0;
+function renderCards(groups) {
+  const ordered = [...groups].sort((a, b) => (Number(primaryEntry(b).score) || -1) - (Number(primaryEntry(a).score) || -1));
+  $("#catalog-empty").hidden = ordered.length > 0;
   $("#catalog-empty").textContent = t("empty_filter");
-  $("#card-grid").innerHTML = sorted(cards)
-    .map((e) => {
+  $("#card-grid").innerHTML = ordered
+    .map((group) => {
+      const e = primaryEntry(group);
       const q = quantLabel(e);
-      const peers = cards.filter((item) => item.protocol_id === e.protocol_id);
+      const peers = bestPerModel(state.index?.entries || []).filter((item) => item.protocol_id === e.protocol_id);
       const link = modelLink(e);
       const file = e.artifact?.filename || "";
       const size = fmtBytes(e.artifact?.size_bytes);
       const params = paramLine(e);
+      const protocols = [...group].sort((a, b) => String(a.protocol_id).localeCompare(String(b.protocol_id)));
+      const protocolRow = protocols.length > 1
+        ? `<div class="proto-row">${protocols.map((item) => `<button type="button" class="pill" data-open="${escapeHtml(item.id)}">${escapeHtml(shortProtocol(item.protocol_id))} ${item.score == null ? "" : Number(item.score).toFixed(0)}</button>`).join("")}</div>`
+        : "";
       return `<article class="card" data-open="${escapeHtml(e.id)}">
         ${ring(e.score)}
         <span>
           <h3>${escapeHtml(prettyName(e.artifact?.name))}</h3>
           ${uncensoredMark(e)}
-          <div class="sub">${escapeHtml(shortProtocol(e.protocol_id))}${params ? ` · ${escapeHtml(params)}` : ""}</div>
+          <div class="sub">${params ? escapeHtml(params) : escapeHtml(shortProtocol(e.protocol_id))}</div>
           <div class="meta-row">
             ${familyPill(e)}
             ${q ? `<span class="pill">${escapeHtml(q)}</span>` : ""}
@@ -551,6 +576,7 @@ function renderCards(rows) {
           </div>
         </span>
         ${metricBars(e, peers)}
+        ${protocolRow}
         <div class="card-links">
           ${link ? `<a class="hf-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a>` : ""}
           ${file ? `<span title="${escapeHtml(file)}">${escapeHtml(t("download"))} · ${escapeHtml(file.length > 42 ? `${file.slice(0, 40)}…` : file)}</span>` : ""}
@@ -837,10 +863,11 @@ function openDrawer(id) {
 }
 
 function paint() {
-  const rows = bestPerModel(filtered());
+  const groups = modelCards(filtered());
+  const rows = groups.map(primaryEntry);
   renderChart(rows);
   renderLeaders(rows);
-  renderCards(rows);
+  renderCards(groups);
 }
 
 function bind() {

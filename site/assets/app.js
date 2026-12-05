@@ -1,4 +1,4 @@
-const state = { index: null, family: "all", query: "" };
+const state = { index: null, family: "all", query: "", version: "latest" };
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -92,15 +92,43 @@ function renderStats() {
   $("#generated-at").textContent = gen ? `actualizado ${gen.slice(0, 16).replace("T", " ")} UTC` : "";
 }
 
+function runIdentity(entry) {
+  const artifact = entry.artifact || {};
+  const who = (artifact.source_id || prettyName(artifact.name) || artifact.hash || "").toLowerCase();
+  const quant = (artifact.quantization || "").toLowerCase();
+  return `${entry.protocol_id}|${who}|${quant}`;
+}
+
 function bestPerModel(rows) {
   const groups = new Map();
   for (const entry of rows) {
-    const key = `${entry.protocol_id}|${entry.artifact?.hash || prettyName(entry.artifact?.name)}`;
-    const current = groups.get(key);
-    const newer = !current || String(entry.completed_at || "") > String(current.completed_at || "");
-    if (newer) groups.set(key, entry);
+    const key = runIdentity(entry);
+    const list = groups.get(key) || [];
+    list.push(entry);
+    groups.set(key, list);
   }
-  return [...groups.values()];
+  const picked = [];
+  for (const list of groups.values()) {
+    const ordered = [...list].sort((a, b) => String(b.completed_at || "").localeCompare(String(a.completed_at || "")));
+    if (state.version === "latest") {
+      picked.push(ordered[0]);
+      continue;
+    }
+    const match = ordered.find((entry) => (entry.completed_at || "").slice(0, 10) === state.version);
+    if (match) picked.push(match);
+  }
+  return picked;
+}
+
+function fillVersions() {
+  const select = $("#version");
+  if (!select) return;
+  const dates = [...new Set((state.index?.entries || []).map((entry) => (entry.completed_at || "").slice(0, 10)).filter(Boolean))];
+  dates.sort().reverse();
+  select.innerHTML =
+    `<option value="latest">Última de cada modelo</option>` +
+    dates.map((date) => `<option value="${date}">${date} · anterior</option>`).join("");
+  select.value = state.version;
 }
 
 function chartPoint(entry) {
@@ -389,12 +417,12 @@ function optionLabel(e) {
 
 function modelKey(entry) {
   const artifact = entry.artifact || {};
-  return artifact.hash || `${artifact.source_id || ""}|${artifact.filename || artifact.name || entry.id}`;
+  return `${(artifact.source_id || prettyName(artifact.name)).toLowerCase()}|${(artifact.quantization || "").toLowerCase()}`;
 }
 
 function modelGroups() {
   const grouped = new Map();
-  for (const entry of state.index?.entries || []) {
+  for (const entry of bestPerModel(state.index?.entries || [])) {
     const key = modelKey(entry);
     const list = grouped.get(key) || [];
     list.push(entry);
@@ -632,7 +660,7 @@ function openDrawer(id) {
 }
 
 function paint() {
-  const rows = filtered();
+  const rows = bestPerModel(filtered());
   renderChart(rows);
   renderLeaders(rows);
   renderCards(rows);
@@ -649,6 +677,12 @@ function bind() {
   $("#search").addEventListener("input", (ev) => {
     state.query = ev.target.value;
     paint();
+  });
+  $("#version").addEventListener("change", (ev) => {
+    state.version = ev.target.value;
+    paint();
+    renderCompareSelects();
+    renderCompare();
   });
   document.body.addEventListener("click", (ev) => {
     if (ev.target.closest("a")) return;
@@ -672,6 +706,7 @@ async function boot() {
     return;
   }
   state.index = await res.json();
+  fillVersions();
   renderStats();
   paint();
   renderCompareSelects();

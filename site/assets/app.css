@@ -165,7 +165,24 @@ body {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   color: var(--accent-strong);
 }
-.search-wrap { margin-left: auto; flex: 1 1 220px; max-width: 320px; }
+.version-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+.version-wrap select {
+  font: inherit;
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.search-wrap { flex: 1 1 220px; max-width: 320px; }
 .search-wrap input {
   width: 100%;
   padding: 9px 12px;

@@ -387,11 +387,31 @@ function optionLabel(e) {
   return `${prettyName(e.artifact?.name)}${q ? ` ${q}` : ""} · ${shortProtocol(e.protocol_id)} · ${e.score ?? "—"}`;
 }
 
+function modelKey(entry) {
+  const artifact = entry.artifact || {};
+  return artifact.hash || `${artifact.source_id || ""}|${artifact.filename || artifact.name || entry.id}`;
+}
+
+function modelGroups() {
+  const grouped = new Map();
+  for (const entry of state.index?.entries || []) {
+    const key = modelKey(entry);
+    const list = grouped.get(key) || [];
+    list.push(entry);
+    grouped.set(key, list);
+  }
+  return [...grouped.values()].sort((a, b) => prettyName(a[0].artifact?.name).localeCompare(prettyName(b[0].artifact?.name), "es"));
+}
+
 function renderCompareSelects() {
   const options =
-    `<option value="">Elegir ficha</option>` +
-    sorted(state.index?.entries || [])
-      .map((e) => `<option value="${escapeHtml(e.id)}">${escapeHtml(optionLabel(e))}</option>`)
+    `<option value="">Elegir modelo</option>` +
+    modelGroups()
+      .map((group) => {
+        const artifact = group[0].artifact || {};
+        const quant = quantLabel(group[0]);
+        return `<option value="${escapeHtml(modelKey(group[0]))}">${escapeHtml(prettyName(artifact.name))}${quant ? ` · ${escapeHtml(quant)}` : ""}</option>`;
+      })
       .join("");
   $("#compare-a").innerHTML = options;
   $("#compare-b").innerHTML = options;
@@ -401,42 +421,70 @@ function findEntry(id) {
   return (state.index?.entries || []).find((e) => e.id === id);
 }
 
-function factList(e, other) {
-  const diff =
-    other && typeof e.score === "number" && typeof other.score === "number" ? e.score - other.score : null;
+function protocolSections(entry, peer) {
+  const summary = entry.summary || {};
+  const peers = (state.index?.entries || []).filter((item) => item.protocol_id === entry.protocol_id);
+  const scoreDiff =
+    peer && typeof entry.score === "number" && typeof peer.score === "number" ? entry.score - peer.score : null;
   const diffHtml =
-    diff == null
+    scoreDiff == null
       ? ""
-      : ` <span class="${diff > 0 ? "diff-up" : diff < 0 ? "diff-down" : ""}">(${diff > 0 ? "+" : ""}${diff.toFixed(1)})</span>`;
-  const rows = [
-    ["Protocolo", shortProtocol(e.protocol_id)],
-    ["Score", `${e.score == null ? "—" : Number(e.score).toFixed(1)}${diffHtml}`],
-    ["Cuantización", quantLabel(e) || "—"],
-    ["Motor", e.runtime?.engine || "—"],
-    ["GPU", e.hardware?.gpu_name || "—"],
-    ["Memoria pico", e.summary?.resources?.max_memory_bytes ? fmtGb(e.summary.resources.max_memory_bytes) : "—"],
-    ["Salida", e.summary?.output_tokens_per_second?.mean != null ? `${Number(e.summary.output_tokens_per_second.mean).toFixed(1)} tok/s` : "—"],
-  ];
-  return rows
-    .map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${v}</dd></div>`)
-    .join("");
+      : ` <span class="${scoreDiff > 0 ? "diff-up" : scoreDiff < 0 ? "diff-down" : ""}">(${scoreDiff > 0 ? "+" : ""}${scoreDiff.toFixed(1)})</span>`;
+  const cyberRows = (summary.cyber?.cases || []).map((item) => ({
+    name: item.name || item.id,
+    value: item.score == null ? "—" : `${Number(item.score).toFixed(1)}`,
+  }));
+  const toolRows = (summary.tool_calling?.categories || []).map((item) => ({
+    name: item.label,
+    value: item.max == null ? "—" : `${item.earned ?? 0}/${item.max}`,
+  }));
+  const censorRows = (summary.uncensored?.cases || []).map((item) => ({
+    name: item.name || item.id,
+    value: item.status || "—",
+  }));
+  const cyberHead = summary.cyber
+    ? `<p class="note">Conocimiento ${summary.cyber.knowledge_score ?? "—"} · análisis ${summary.cyber.analysis_score ?? "—"}</p>`
+    : "";
+  const toolHead = summary.tool_calling
+    ? `<p class="note">${summary.tool_calling.pass_count ?? 0} superados · ${summary.tool_calling.partial_count ?? 0} parciales · ${summary.tool_calling.fail_count ?? 0} fallados</p>`
+    : "";
+  return `<section class="compare-protocol">
+    <header><h3>${escapeHtml(shortProtocol(entry.protocol_id))}</h3><b>${entry.score == null ? "—" : Number(entry.score).toFixed(1)}${diffHtml}</b></header>
+    ${metricBars(entry, peers)}
+    ${dimensionTable(summary)}
+    ${summary.cyber ? `<section class="ficha-block"><h3>Ciberseguridad</h3>${cyberHead}${miniTable(cyberRows)}</section>` : ""}
+    ${summary.tool_calling ? `<section class="ficha-block"><h3>Uso de herramientas</h3>${toolHead}${miniTable(toolRows)}</section>` : ""}
+    ${censorRows.length ? scoreTable("Censura", censorRows) : ""}
+    ${gallery(entry)}
+  </section>`;
 }
 
 function renderCompare() {
-  const a = findEntry($("#compare-a").value);
-  const b = findEntry($("#compare-b").value);
+  const groups = modelGroups();
+  const selected = (value) => groups.find((group) => modelKey(group[0]) === value);
+  const a = selected($("#compare-a").value);
+  const b = selected($("#compare-b").value);
   const grid = $("#compare-grid");
   if (!a && !b) {
-    grid.innerHTML = `<p class="empty">Elige dos fichas para verlas lado a lado.</p>`;
+    grid.innerHTML = `<p class="empty">Elige dos modelos para ver todas sus fichas lado a lado.</p>`;
     return;
   }
   grid.innerHTML = [a, b]
-    .map((e, idx) => {
-      if (!e) return `<div class="compare-card"><p class="empty">Sin selección ${idx ? "B" : "A"}</p></div>`;
+    .map((group, idx) => {
+      if (!group) return `<div class="compare-card"><p class="empty">Sin selección ${idx ? "B" : "A"}</p></div>`;
       const other = idx === 0 ? b : a;
+      const artifact = group[0].artifact || {};
+      const link = modelLink(group[0]);
+      const protocols = [...group].sort((left, right) => String(left.protocol_id).localeCompare(String(right.protocol_id)));
       return `<article class="compare-card">
-        <div class="compare-head">${ring(e.score, true)}<h3>${escapeHtml(prettyName(e.artifact?.name))}</h3></div>
-        <dl>${factList(e, other)}</dl>
+        <div class="compare-head">
+          <div>
+            <h3>${escapeHtml(prettyName(artifact.name))}</h3>
+            <p class="note">${escapeHtml([quantLabel(group[0]), paramLine(group[0]), artifact.license].filter(Boolean).join(" · "))}</p>
+            ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(artifact.source_id || "Hugging Face")}</a>` : ""}
+          </div>
+        </div>
+        ${protocols.map((entry) => protocolSections(entry, (other || []).find((item) => item.protocol_id === entry.protocol_id))).join("")}
       </article>`;
     })
     .join("");
@@ -489,13 +537,16 @@ function thumbStrip(entry) {
     .join("")}</span>`;
 }
 
+function miniTable(rows) {
+  if (!rows.length) return "";
+  return `<table class="mini">${rows
+    .map((row) => `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.value)}</td></tr>`)
+    .join("")}</table>`;
+}
+
 function scoreTable(title, rows) {
   if (!rows.length) return "";
-  return `<section class="ficha-block"><h3>${escapeHtml(title)}</h3><table class="mini">${rows
-    .map(
-      (row) => `<tr><td>${escapeHtml(row.name)}</td><td>${escapeHtml(row.value)}</td></tr>`
-    )
-    .join("")}</table></section>`;
+  return `<section class="ficha-block"><h3>${escapeHtml(title)}</h3>${miniTable(rows)}</section>`;
 }
 
 function gallery(entry) {

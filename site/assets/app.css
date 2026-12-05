@@ -419,6 +419,9 @@ body {
   margin-bottom: 12px;
 }
 .compare-head h3 { margin: 0; font-size: 15px; }
+.compare-protocol { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.compare-protocol > header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.compare-protocol h3 { margin: 0; font-size: 14px; }
 .compare-card dl { margin: 0; display: grid; gap: 8px; }
 .compare-card dt {
   font-size: 11px;

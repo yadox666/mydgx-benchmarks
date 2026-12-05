@@ -211,6 +211,7 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   margin: 22px 0 14px;
 }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.specialty-filters { flex-basis: 100%; }
 .chip {
   font: inherit;
   font-size: 13px;
@@ -226,6 +227,27 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   color: var(--accent-strong);
+}
+.chip.specialty { display: inline-flex; align-items: center; gap: 6px; }
+.chip.specialty b {
+  min-width: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--surface-soft, #f3f1ea);
+  color: var(--text-muted);
+  font-size: 11px;
+  text-align: center;
+}
+.chip.specialty.active {
+  color: var(--category, var(--accent-strong));
+  border-color: var(--category, var(--accent));
+  background: color-mix(in srgb, var(--category, var(--accent)) 14%, var(--surface));
+}
+.chip.specialty.active b { background: var(--category, var(--accent)); color: #fff; }
+.chip:disabled { opacity: .45; cursor: default; }
+.pill.specialty {
+  color: var(--category, var(--text));
+  background: color-mix(in srgb, var(--category, var(--blue)) 14%, white);
 }
 .version-wrap {
   display: flex;

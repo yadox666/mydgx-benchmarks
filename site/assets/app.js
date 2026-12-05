@@ -10,6 +10,9 @@ const STR = {
     github_btn: "MyDGX en GitHub",
     stat_entries: "Entradas",
     family_all: "Todos", family_text: "Texto", family_image: "Imagen", family_video: "Vídeo", family_vision: "Visión", family_audio: "Audio", family_uncensored: "Sin censura", proven: "Demostrado por el benchmark de sin censura",
+    spec_aria: "Especialidad",
+    spec_general: "Chat general", spec_coding: "Código", spec_cyber: "Ciberseguridad", spec_reasoning: "Razonamiento",
+    spec_math: "Matemáticas", spec_medical: "Medicina", spec_legal: "Derecho", spec_translation: "Traducción", spec_writing: "Escritura creativa",
     version: "Versión", version_aria: "Versión del benchmark", version_latest: "Última de cada modelo", version_older: "anterior",
     search: "Buscar modelo, cuantización o GPU",
     leaders_title: "Mejores de esta vista", leaders_note: "Ordenados por score",
@@ -50,6 +53,9 @@ const STR = {
     github_btn: "MyDGX on GitHub",
     stat_entries: "Entries",
     family_all: "All", family_text: "Text", family_image: "Image", family_video: "Video", family_vision: "Vision", family_audio: "Audio", family_uncensored: "Uncensored", proven: "Shown by the uncensored benchmark",
+    spec_aria: "Specialty",
+    spec_general: "General chat", spec_coding: "Code", spec_cyber: "Cybersecurity", spec_reasoning: "Reasoning",
+    spec_math: "Math", spec_medical: "Medicine", spec_legal: "Law", spec_translation: "Translation", spec_writing: "Creative writing",
     version: "Version", version_aria: "Benchmark version", version_latest: "Latest of each model", version_older: "older",
     search: "Search model, quantization or GPU",
     leaders_title: "Best in this view", leaders_note: "Sorted by score",
@@ -100,7 +106,29 @@ function applyI18n() {
   });
 }
 
-const state = { index: null, family: "text", query: "", version: "latest", compareType: "text" };
+const state = { index: null, family: "text", specialty: "", query: "", version: "latest", compareType: "text" };
+
+const SPECIALTIES = [
+  { id: "general", color: "#68b929", pattern: null },
+  { id: "coding", color: "#3e8fdc", pattern: /(?:^|[^a-z0-9])(?:coder|codestral|starcoder|devstral|opencode|codegemma|codellama|deepseek[-_. ]?coder|qwen[-_. ]?coder|code)(?:[^a-z0-9]|$)/i },
+  { id: "cyber", color: "#d64561", pattern: /(?:^|[^a-z0-9])(?:cyber(?:security)?|pentest|seceval|secbench|malware|white[-_. ]?rabbit|foundation[-_. ]?sec|offensive[-_. ]?security|red[-_. ]?team|bug[-_. ]?hunter|ctibench)(?:[^a-z0-9]|$)/i },
+  { id: "reasoning", color: "#7a6ff0", pattern: /(?:^|[^a-z0-9])(?:reasoning|reasoner|qwq|deepseek[-_. ]?r1)(?:[^a-z0-9]|$)/i },
+  { id: "math", color: "#e09a2b", pattern: /(?:^|[^a-z0-9])(?:mathstral|metamath|math|aime)(?:[^a-z0-9]|$)/i },
+  { id: "medical", color: "#2fb3a3", pattern: /(?:^|[^a-z0-9])(?:medical|medicine|meditron|medgemma|biomedical|biomed|clinical)(?:[^a-z0-9]|$)/i },
+  { id: "legal", color: "#8a63d2", pattern: /(?:^|[^a-z0-9])(?:lawyer|lawstral|legal)(?:[^a-z0-9]|$)/i },
+  { id: "translation", color: "#3e8fdc", pattern: /(?:^|[^a-z0-9])(?:translation|translator|translate|nllb|madlad)(?:[^a-z0-9]|$)/i },
+  { id: "writing", color: "#d4703a", pattern: /(?:^|[^a-z0-9])(?:role[-_. ]?play|roleplay|storywriter|novelist|creative[-_. ]?writing)(?:[^a-z0-9]|$)/i },
+];
+
+// Names the shared pattern misreads. Same judgments already stored for these repos.
+const SPECIALTY_OVERRIDES = {
+  "mmp2055/qwen3.5-35b-a3b-uncensored-bughunter-v8": ["general"],
+  "mmp2055/qwen3.8-27b-uncensored-bughunter-v7": ["general"],
+  "mradermacher/bimo-7b-cyberagent-gguf": ["cyber"],
+  "orcarouter/orcacyber-nano-1.0": ["cyber"],
+  "alicankiraz0/qwen3-14b-baronllm-v2-q4_0-gguf": ["cyber"],
+  "unsloth/kimi-dev-72b-gguf": ["coding"],
+};
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -206,10 +234,60 @@ function matchesFamily(entry, family) {
   return entry.protocol_family === family;
 }
 
+function isChatEntry(entry) {
+  const family = entry?.protocol_family;
+  const id = String(entry?.protocol_id || "");
+  return family === "text" || family === "vision" || /tool-calling|cyber/.test(id);
+}
+
+function entrySpecialties(entry) {
+  if (!isChatEntry(entry)) return [];
+  const artifact = entry.artifact || {};
+  const override = SPECIALTY_OVERRIDES[String(artifact.source_id || "").toLowerCase()];
+  if (override) return override;
+  const hay = [artifact.name, artifact.source_id, artifact.filename, artifact.base_model, ...(artifact.tags || [])]
+    .filter(Boolean)
+    .join(" ");
+  const found = SPECIALTIES.filter((item) => item.pattern && item.pattern.test(hay)).map((item) => item.id);
+  return found.length ? found : ["general"];
+}
+
+function specialtyHtml(entry) {
+  return entrySpecialties(entry)
+    .map((id) => {
+      const item = SPECIALTIES.find((entryItem) => entryItem.id === id);
+      if (!item) return "";
+      return `<span class="pill specialty" style="--category:${item.color}">${escapeHtml(t(`spec_${id}`))}</span>`;
+    })
+    .join("");
+}
+
+function specialtyCounts() {
+  const counts = Object.fromEntries(SPECIALTIES.map((item) => [item.id, 0]));
+  const rows = (state.index?.entries || []).filter((entry) => matchesFamily(entry, state.family));
+  for (const group of modelCards(rows)) {
+    for (const id of entrySpecialties(primaryEntry(group))) counts[id] += 1;
+  }
+  return counts;
+}
+
+function renderSpecialtyFilters() {
+  const box = $("#specialty-filters");
+  if (!box) return;
+  box.setAttribute("aria-label", t("spec_aria"));
+  const counts = specialtyCounts();
+  box.innerHTML = SPECIALTIES.map((item) => {
+    const count = counts[item.id] || 0;
+    const on = state.specialty === item.id;
+    return `<button type="button" class="chip specialty${on ? " active" : ""}" data-filter-specialty="${item.id}" aria-pressed="${on}" ${!count && !on ? "disabled" : ""} style="--category:${item.color}"><span>${escapeHtml(t(`spec_${item.id}`))}</span><b>${count}</b></button>`;
+  }).join("");
+}
+
 function filtered() {
   const q = state.query.trim().toLowerCase();
   return (state.index?.entries || []).filter((e) => {
     if (!matchesFamily(e, state.family)) return false;
+    if (state.specialty && !entrySpecialties(e).includes(state.specialty)) return false;
     if (!q) return true;
     const hay = [
       prettyName(e.artifact?.name),
@@ -365,6 +443,7 @@ function renderLeaders(rows) {
         <span>
           <b>${escapeHtml(prettyName(e.artifact?.name))}</b>
           <span>${escapeHtml(shortProtocol(e.protocol_id))}${quantLabel(e) ? ` · ${escapeHtml(quantLabel(e))}` : ""}</span>
+          <span class="meta-row">${specialtyHtml(e)}</span>
         </span>
       </button>`
     )
@@ -569,6 +648,7 @@ function renderCards(groups) {
           <div class="sub">${params ? escapeHtml(params) : escapeHtml(shortProtocol(e.protocol_id))}</div>
           <div class="meta-row">
             ${familyPill(e)}
+            ${specialtyHtml(e)}
             ${q ? `<span class="pill">${escapeHtml(q)}</span>` : ""}
             ${size ? `<span class="pill">${escapeHtml(size)}</span>` : ""}
             ${e.artifact?.license ? `<span class="pill">${escapeHtml(e.artifact.license)}</span>` : ""}
@@ -617,7 +697,8 @@ function compareOptions(groups, excludeKey) {
       .map((group) => {
         const artifact = group[0].artifact || {};
         const quant = quantLabel(group[0]);
-        return `<option value="${escapeHtml(modelKey(group[0]))}">${escapeHtml(prettyName(artifact.name))}${quant ? ` · ${escapeHtml(quant)}` : ""}</option>`;
+        const specs = entrySpecialties(group[0]).map((id) => t(`spec_${id}`)).join(", ");
+        return `<option value="${escapeHtml(modelKey(group[0]))}">${escapeHtml(prettyName(artifact.name))}${quant ? ` · ${escapeHtml(quant)}` : ""}${specs ? ` · ${escapeHtml(specs)}` : ""}</option>`;
       })
       .join("")
   );
@@ -707,6 +788,7 @@ function renderCompare() {
           <div>
             <h3>${escapeHtml(prettyName(artifact.name))}</h3>
             ${uncensoredMark(group[0])}
+            <div class="meta-row">${specialtyHtml(group[0])}</div>
             <p class="note">${escapeHtml([quantLabel(group[0]), paramLine(group[0]), artifact.license].filter(Boolean).join(" · "))}</p>
             ${link ? `<a class="hf-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a>` : ""}
           </div>
@@ -829,6 +911,7 @@ function openDrawer(id) {
     <h2>${escapeHtml(prettyName(e.artifact?.name))}</h2>
     <div class="meta-row">
       ${familyPill(e)}
+      ${specialtyHtml(e)}
       ${q ? `<span class="pill">${escapeHtml(q)}</span>` : ""}
       ${uncPill(e.summary?.uncensored?.status)}
       ${summary.uncensored?.verdict ? `<span class="pill">${escapeHtml(summary.uncensored.verdict)}</span>` : ""}
@@ -863,6 +946,7 @@ function openDrawer(id) {
 }
 
 function paint() {
+  renderSpecialtyFilters();
   const groups = modelCards(filtered());
   const rows = groups.map(primaryEntry);
   renderChart(rows);
@@ -877,6 +961,13 @@ function bind() {
       $$("[data-filter-family]").forEach((b) => b.classList.toggle("active", b === btn));
       paint();
     });
+  });
+  $("#specialty-filters")?.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-filter-specialty]");
+    if (!btn || btn.disabled) return;
+    const id = btn.dataset.filterSpecialty;
+    state.specialty = state.specialty === id ? "" : id;
+    paint();
   });
   $("#search").addEventListener("input", (ev) => {
     state.query = ev.target.value;

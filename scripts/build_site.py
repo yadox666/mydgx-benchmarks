@@ -29,6 +29,11 @@ def main() -> int:
     media = ROOT / "media"
     if media.is_dir():
         shutil.copytree(media, DIST / "media")
+    recipes = ROOT / "recipes" / "recipes.json"
+    if recipes.is_file():
+        recipes_out = DIST / "recipes"
+        recipes_out.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(recipes, recipes_out / "recipes.json")
     runs_out = DIST / "runs"
     runs_out.mkdir(parents=True, exist_ok=True)
     for path in RUNS.rglob("*.json"):

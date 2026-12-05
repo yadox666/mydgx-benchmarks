@@ -3,7 +3,21 @@ document.documentElement.lang = LANG;
 
 const STR = {
   es: {
-    nav_catalog: "Catálogo", nav_rank: "Ranking", nav_compare: "Comparar", nav_profiles: "Perfiles", nav_docs: "Documentos", nav_download: "Download",
+    nav_catalog: "Catálogo", nav_recipes: "Recetas", nav_rank: "Ranking", nav_compare: "Comparar", nav_profiles: "Perfiles", nav_docs: "Documentos", nav_download: "Download",
+    recipes_lede: "Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.",
+    recipes_empty: "No hay recetas en esta categoría.",
+    recipes_fail: "No se pudieron cargar las recetas.",
+    recipes_measured: "medida con todo cargado",
+    recipes_estimated: "estimada",
+    recipes_left: "quedan {n} GiB de 128",
+    recipes_models_one: "modelo",
+    recipes_models_many: "modelos",
+    recipes_open: "Ver ficha",
+    recipes_json: "Descargar JSON",
+    recipes_unmeasured: "Sin ficha en el catálogo",
+    recipes_ctx: "contexto",
+    cat_text: "Texto", cat_code: "Código", cat_vision: "Visión", cat_embeddings: "Embeddings",
+    cat_image: "Imagen", cat_video: "Vídeo", cat_audio: "Voz / audio", cat_privacy: "Privacidad",
     eyebrow: "Catálogo comunitario · DGX Spark",
     hero_title: "Resultados reales, listos para comparar",
     hero_lede: "Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.",
@@ -46,7 +60,21 @@ const STR = {
     no_reco: "Aún no hay recomendaciones.",
   },
   en: {
-    nav_catalog: "Catalog", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
+    nav_catalog: "Catalog", nav_recipes: "Recipes", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
+    recipes_lede: "Measured combinations that fit together in a DGX Spark. Each model links to its catalog card.",
+    recipes_empty: "No recipes in this category.",
+    recipes_fail: "Recipes could not be loaded.",
+    recipes_measured: "measured with everything loaded",
+    recipes_estimated: "estimated",
+    recipes_left: "{n} GiB left of 128",
+    recipes_models_one: "model",
+    recipes_models_many: "models",
+    recipes_open: "Open card",
+    recipes_json: "Download JSON",
+    recipes_unmeasured: "No catalog card",
+    recipes_ctx: "context",
+    cat_text: "Text", cat_code: "Code", cat_vision: "Vision", cat_embeddings: "Embeddings",
+    cat_image: "Image", cat_video: "Video", cat_audio: "Voice / audio", cat_privacy: "Privacy",
     eyebrow: "Community catalog · DGX Spark",
     hero_title: "Real results, ready to compare",
     hero_lede: "Protocol scores, engine and GPU on clear cards. No probe media. Use it to pick a MyDGX profile.",
@@ -106,7 +134,19 @@ function applyI18n() {
   });
 }
 
-const state = { index: null, family: "text", specialty: "", query: "", version: "latest", compareType: "text" };
+const state = { index: null, family: "text", specialty: "", query: "", version: "latest", compareType: "text", recipes: [], recipeCategory: "all" };
+
+const RECIPE_CATEGORIES = [
+  { id: "text", color: "#68b929" },
+  { id: "code", color: "#68b929" },
+  { id: "vision", color: "#e09a2b" },
+  { id: "embeddings", color: "#2fb3a3" },
+  { id: "image", color: "#c05bd6" },
+  { id: "video", color: "#9b66db" },
+  { id: "audio", color: "#3e8fdc" },
+  { id: "privacy", color: "#d0a32b" },
+];
+const SPARK_GIB = 128;
 
 const SPECIALTIES = [
   { id: "general", color: "#68b929", pattern: null },
@@ -945,6 +985,152 @@ function openDrawer(id) {
   $("#drawer").hidden = false;
 }
 
+function recipeTitle(recipe) {
+  return String(recipe.name || "").replace(/^RECIPE\s*[·:\-]\s*/i, "").trim() || recipe.id;
+}
+
+function recipeText(value) {
+  if (!value || typeof value !== "object") return "";
+  return value[LANG] || value.en || value.es || "";
+}
+
+function recipeModels(recipe) {
+  return [recipe, ...(recipe.additional_models || [])].filter((model) => model.enabled !== false);
+}
+
+function recipeMemory(recipe) {
+  if (recipe.memory_gib) return { gib: Number(recipe.memory_gib), measured: true };
+  const mb = recipeModels(recipe).reduce((sum, model) => sum + Number(model.estimated_memory_mb || 0), 0);
+  return mb > 0 ? { gib: mb / 1024, measured: false } : null;
+}
+
+function recipeModelFile(model) {
+  return String(model.model_filename || (model.model_files || [])[0] || (model.comfyui?.files || [])[0]?.filename || "").split("/").pop();
+}
+
+function recipeModelName(model) {
+  if (model.name && !/^RECIPE\b/i.test(model.name)) return model.name;
+  if (model.comfyui && model.model_alias) return model.model_alias;
+  if (model.engine === "privacy-filter" && model.model_alias) return model.model_alias;
+  const file = recipeModelFile(model).replace(/(-\d{5}-of-\d{5})?\.(gguf|safetensors)$/i, "");
+  const alias = model.model_alias || "";
+  const reference = String(model.model_repo || model.model_ref || "").split("/").pop() || "";
+  return file || alias || reference.replace(/[-_.]gguf$/i, "") || model.id || "Modelo";
+}
+
+function recipeQuant(model) {
+  const file = recipeModelFile(model);
+  const match = file.match(/(?:^|[-_.])((?:UD[-_.])?(?:Q\d[\w.]*|IQ\d[\w.]*|int8|fp8|bf16))(?:\.|$)/i);
+  return match ? match[1] : "";
+}
+
+function catalogForRecipeModel(model) {
+  const repos = [model.model_repo, ...(model.comfyui?.files || []).map((file) => file.repo)]
+    .map((item) => String(item || "").toLowerCase())
+    .filter(Boolean);
+  if (!repos.length) return null;
+  const file = String(model.model_filename || (model.model_files || [])[0] || "").toLowerCase();
+  const entries = (state.index?.entries || []).filter((entry) => {
+    const id = String(entry.artifact?.source_id || "").toLowerCase();
+    if (!repos.includes(id)) return false;
+    if (!file) return true;
+    const filename = String(entry.artifact?.filename || "").toLowerCase();
+    return filename === file || filename.endsWith(`/${file}`);
+  });
+  if (!entries.length) return null;
+  const latest = new Map();
+  for (const entry of entries) {
+    const prev = latest.get(entry.protocol_id);
+    if (!prev || String(entry.completed_at || "") > String(prev.completed_at || "")) latest.set(entry.protocol_id, entry);
+  }
+  const groups = new Map();
+  for (const entry of latest.values()) {
+    const key = modelKey(entry);
+    groups.set(key, [...(groups.get(key) || []), entry]);
+  }
+  const ranked = [...groups.values()].sort((a, b) => (Number(primaryEntry(b).score) || -1) - (Number(primaryEntry(a).score) || -1));
+  return primaryEntry(ranked[0]);
+}
+
+function recipeModelHtml(model) {
+  const entry = catalogForRecipeModel(model);
+  const name = recipeModelName(model);
+  const quant = recipeQuant(model) || (entry ? quantLabel(entry) : "");
+  const ctx = Number(model.context_size) >= 1024 ? `${Math.round(model.context_size / 1024)}K ${t("recipes_ctx")}` : "";
+  const kv = model.cache_type_k ? `KV ${model.cache_type_k}` : "";
+  const spec = model.spec_type === "draft-mtp" ? "MTP" : model.spec_type || "";
+  const size = entry ? fmtBytes(entry.artifact?.size_bytes) : "";
+  const bits = [quant, ctx, kv, spec, model.engine, size].filter(Boolean).join(" · ");
+  const metrics = entry ? metricsOf(entry).slice(0, 3) : [];
+  const repo = model.model_repo || (model.comfyui?.files || [])[0]?.repo || "";
+  const link = repo.includes("/") ? `https://huggingface.co/${repo}` : "";
+  const open = entry ? `<button type="button" data-open="${escapeHtml(entry.id)}">${escapeHtml(t("recipes_open"))}</button>` : `<span class="pill">${escapeHtml(t("recipes_unmeasured"))}</span>`;
+  return `<li>
+    ${entry ? ring(entry.score) : `<div class="score-ring" style="--score:0deg"><strong>—</strong></div>`}
+    <div>
+      <h4>${escapeHtml(name)}</h4>
+      ${uncensoredMark(entry || { artifact: { name, source_id: repo, filename: recipeModelFile(model) } })}
+      <div class="meta-row">${bits ? `<span class="pill">${escapeHtml(bits)}</span>` : ""}${entry?.artifact?.license ? `<span class="pill">${escapeHtml(entry.artifact.license)}</span>` : ""}${open}</div>
+      ${metrics.length ? `<div class="recipe-metrics">${metrics.map((metric) => `<div><small>${escapeHtml(metric.label)}</small><b>${escapeHtml(metric.text)}</b></div>`).join("")}</div>` : ""}
+      ${link ? `<a class="hf-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a>` : ""}
+    </div>
+  </li>`;
+}
+
+function renderRecipes() {
+  const list = $("#recipe-list");
+  const empty = $("#recipe-empty");
+  const filters = $("#recipe-filters");
+  if (!list || !filters) return;
+  const recipes = state.recipes || [];
+  const counts = Object.fromEntries(RECIPE_CATEGORIES.map((item) => [item.id, 0]));
+  for (const recipe of recipes) {
+    for (const id of recipe.categories || []) if (id in counts) counts[id] += 1;
+  }
+  filters.innerHTML = `<button type="button" class="chip${state.recipeCategory === "all" ? " active" : ""}" data-recipe-category="all">${escapeHtml(t("family_all"))} <b>${recipes.length}</b></button>`
+    + RECIPE_CATEGORIES.filter((item) => counts[item.id]).map((item) => `<button type="button" class="chip${state.recipeCategory === item.id ? " active" : ""}" data-recipe-category="${item.id}" style="--category:${item.color}">${escapeHtml(t(`cat_${item.id}`))} <b>${counts[item.id]}</b></button>`).join("");
+  const visible = recipes.filter((recipe) => state.recipeCategory === "all" || (recipe.categories || []).includes(state.recipeCategory));
+  if (empty) {
+    empty.hidden = visible.length > 0;
+    empty.textContent = recipes.length ? t("recipes_empty") : t("recipes_fail");
+  }
+  list.innerHTML = visible.map((recipe) => {
+    const models = recipeModels(recipe);
+    const memory = recipeMemory(recipe);
+    const used = memory ? Math.max(4, Math.min(100, (memory.gib / SPARK_GIB) * 100)) : 0;
+    const left = memory ? Math.max(0, SPARK_GIB - memory.gib) : null;
+    const cats = (recipe.categories || []).map((id) => {
+      const item = RECIPE_CATEGORIES.find((entry) => entry.id === id);
+      return item ? `<span class="pill cat" style="--category:${item.color}">${escapeHtml(t(`cat_${id}`))}</span>` : "";
+    }).join("");
+    const note = recipeText(recipe.changelog);
+    return `<article class="recipe">
+      <header class="recipe-head">
+        <div>
+          <p class="recipe-kicker">RECIPE · v${escapeHtml(recipe.version || 1)}</p>
+          <h3>${escapeHtml(recipeTitle(recipe))}</h3>
+          <div class="meta-row">
+            ${cats}
+            <span class="pill">${models.length} ${escapeHtml(models.length === 1 ? t("recipes_models_one") : t("recipes_models_many"))}</span>
+          </div>
+        </div>
+        ${memory ? `<div class="recipe-memory" title="${escapeHtml(memory.measured ? t("recipes_measured") : t("recipes_estimated"))}">
+          <b>${memory.gib.toLocaleString(LANG === "es" ? "es" : "en", { maximumFractionDigits: 1 })} <small>GiB</small></b>
+          <span>${escapeHtml(memory.measured ? t("recipes_measured") : t("recipes_estimated"))}</span>
+          <span class="recipe-meter"><i style="width:${used.toFixed(0)}%"></i></span>
+          <span>${escapeHtml(t("recipes_left").replace("{n}", left.toLocaleString(LANG === "es" ? "es" : "en", { maximumFractionDigits: 1 })))}</span>
+        </div>` : ""}
+      </header>
+      <p class="recipe-desc">${escapeHtml(recipeText(recipe.description) || recipe.source || "")}</p>
+      ${note ? `<p class="recipe-note"><b>v${escapeHtml(recipe.version || 1)}</b> · ${escapeHtml(note)}</p>` : ""}
+      <ul class="recipe-models">${models.map(recipeModelHtml).join("")}</ul>
+      <div class="recipe-actions">
+        <button type="button" data-recipe-download="${escapeHtml(recipe.id)}">${escapeHtml(t("recipes_json"))}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
 function paint() {
   renderSpecialtyFilters();
   const groups = modelCards(filtered());
@@ -998,6 +1184,26 @@ function bind() {
     renderCompare();
   });
   $("#compare-b").addEventListener("change", renderCompare);
+  $("#recipe-filters")?.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-recipe-category]");
+    if (!btn) return;
+    state.recipeCategory = btn.dataset.recipeCategory;
+    renderRecipes();
+  });
+  $("#recipe-list")?.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("[data-recipe-download]");
+    if (!btn) return;
+    ev.stopPropagation();
+    const recipe = state.recipes.find((item) => item.id === btn.dataset.recipeDownload);
+    if (!recipe) return;
+    const blob = new Blob([JSON.stringify(recipe, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `mydgx-recipe-${recipeTitle(recipe).replace(/[^A-Za-z0-9._-]+/g, "-").toLowerCase()}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  });
   $$("[data-close]").forEach((el) => el.addEventListener("click", () => { $("#drawer").hidden = true; }));
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape") $("#drawer").hidden = true;
@@ -1007,16 +1213,24 @@ function bind() {
 async function boot() {
   applyI18n();
   bind();
-  const res = await fetch("data/index.json", { cache: "no-store" });
+  const [res, recipesRes] = await Promise.all([
+    fetch("data/index.json", { cache: "no-store" }),
+    fetch("recipes/recipes.json", { cache: "no-store" }),
+  ]);
   if (!res.ok) {
     $("#catalog-empty").hidden = false;
     $("#catalog-empty").textContent = t("load_fail");
     return;
   }
   state.index = await res.json();
+  if (recipesRes.ok) {
+    const catalog = await recipesRes.json();
+    state.recipes = Array.isArray(catalog.recipes) ? catalog.recipes : [];
+  }
   fillVersions();
   renderStats();
   paint();
+  renderRecipes();
   renderCompareSelects();
   renderCompare();
   renderRecommendations();

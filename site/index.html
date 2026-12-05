@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/app.css?v=specialty-clear" />
+  <link rel="stylesheet" href="assets/app.css?v=recipes" />
 </head>
 <body>
   <header class="top">
@@ -24,6 +24,7 @@
     </a>
     <nav>
       <a href="#catalog" data-i18n="nav_catalog">Catálogo</a>
+      <a href="#recipes" data-i18n="nav_recipes">Recetas</a>
       <a href="#leaders" data-i18n="nav_rank">Ranking</a>
       <a href="#compare" data-i18n="nav_compare">Comparar</a>
       <a href="#profiles" data-i18n="nav_profiles">Perfiles</a>
@@ -97,6 +98,16 @@
       <p class="empty" id="catalog-empty" hidden>No hay fichas con estos filtros.</p>
     </section>
 
+    <section id="recipes" class="panel">
+      <header>
+        <h2 data-i18n="nav_recipes">Recetas</h2>
+        <p data-i18n="recipes_lede">Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.</p>
+      </header>
+      <div class="filters" id="recipe-filters" role="group" aria-label="Categoría"></div>
+      <div class="recipe-list" id="recipe-list"></div>
+      <p class="empty" id="recipe-empty" hidden>No hay recetas en esta categoría.</p>
+    </section>
+
     <section id="compare" class="panel">
       <header>
         <h2 data-i18n="nav_compare">Comparar</h2>
@@ -132,6 +143,6 @@
     <p><span data-i18n="footer">Datos sanitizados · sin media de probes</span> · <span id="generated-at"></span></p>
     <a href="https://github.com/yadox666/mydgx-benchmarks">GitHub</a>
   </footer>
-  <script src="assets/app.js?v=specialty-clear" type="module"></script>
+  <script src="assets/app.js?v=recipes" type="module"></script>
 </body>
 </html>

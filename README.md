@@ -13,6 +13,7 @@ No almacena media de probes sexuales ni hostnames. Ver [POLICY.md](POLICY.md).
 runs/                  # fichas públicas (mydgx-catalog-entry)
 runs/examples/         # bundle de ejemplo para sanitizar
 recommendations/       # sugerencias de perfil para MyDGX
+recipes/recipes.json   # recetas de ejemplo: perfiles que caben juntos
 schema/                # JSON Schema v1
 scripts/               # validate · sanitize · index · site
 site/                  # UI estática (Pages)

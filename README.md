@@ -2,6 +2,9 @@
 
 Catálogo **versionado en git** de resultados MyDGX: fichas sanitizadas, comparables entre DGX, publicadas con **GitHub Pages** y validadas por **Actions**.
 
+- Repo: https://github.com/yadox666/mydgx-benchmarks
+- Sitio: https://yadox666.github.io/mydgx-benchmarks/
+
 No almacena media de probes sexuales ni hostnames. Ver [POLICY.md](POLICY.md).
 
 ## Estructura
@@ -42,9 +45,7 @@ python3 -m http.server -d dist 8080
 
 ## GitHub Pages
 
-1. Crea un repo (o extrae esta carpeta) y sube el contenido.
-2. Settings → Pages → Source: **GitHub Actions**.
-3. El workflow `Deploy Pages` publica `dist/` en cada push a `main`.
+Ya configurado en este repo: Source = **GitHub Actions**. Cada push a `main` regenera `dist/` y despliega el sitio.
 
 ## Relación con MyDGX
 

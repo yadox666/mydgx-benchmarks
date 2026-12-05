@@ -178,10 +178,21 @@ function metricsOf(entry) {
   }
   if (proto.includes("asr-") || proto.includes("tts-")) {
     const rtf = finite(s.real_time_factor?.mean);
+    const latency = finite(s.total_ms?.p50);
     push({ key: "rtf", label: "Tiempo real", value: rtf, text: rtf == null ? "" : `${rtf.toFixed(3)} RTF`, better: "lower" });
+    push({ key: "lat", label: "Latencia", value: latency, text: latency == null ? "" : fmtMs(latency), better: "lower" });
+    if (proto.includes("tts-")) {
+      const wer = finite(s.intelligibility?.word_error_rate);
+      const integrity = finite(s.audio_validation?.integrity_percent);
+      const understood = wer == null ? null : (1 - wer) * 100;
+      push({ key: "intel", label: "Inteligibilidad", value: understood, text: understood == null ? "" : `${understood.toFixed(0)}%`, better: "higher" });
+      push({ key: "wav", label: "Audio íntegro", value: integrity, text: integrity == null ? "" : `${Math.round(integrity)}%`, better: "higher" });
+    }
     if (proto.includes("asr-")) {
       const wer = finite(s.word_error_rate);
+      const cer = finite(s.character_error_rate);
       push({ key: "wer", label: "Error palabras", value: wer, text: wer == null ? "" : `${(wer * 100).toFixed(1)}%`, better: "lower" });
+      push({ key: "cer", label: "Error caracteres", value: cer, text: cer == null ? "" : `${(cer * 100).toFixed(1)}%`, better: "lower" });
     }
   }
   if (proto.includes("vision")) {
@@ -205,6 +216,44 @@ function metricsOf(entry) {
     push({ key: "an", label: "Análisis", value: analysis, text: analysis == null ? "" : `${analysis.toFixed(1)}/100`, better: "higher" });
   }
   return items.slice(0, 4);
+}
+
+const DIMENSION_LABELS = {
+  latency: "Latencia",
+  reliability: "Fiabilidad",
+  stability: "Estabilidad",
+  throughput: "Velocidad",
+  audio_integrity: "Audio íntegro",
+  intelligibility: "Inteligibilidad",
+  performance: "Rendimiento",
+  png_integrity: "PNG íntegro",
+  pixel_reproducibility: "Reproducible",
+  expected_resolution: "Resolución",
+  container_integrity: "Contenedor",
+  perceptual_reproducibility: "Reproducible",
+  exact_reproducibility: "Reproducción exacta",
+  expected_dimensions: "Tamaño",
+  expected_temporal_extent: "Duración",
+  compliance: "Cumplimiento",
+};
+
+function dimensionTable(summary) {
+  const dims = summary?.score_dimensions;
+  if (!dims || typeof dims !== "object") return "";
+  const rows = Object.entries(dims)
+    .filter(([, value]) => value != null && value !== "")
+    .map(([key, value]) => ({
+      name: DIMENSION_LABELS[key] || key.replaceAll("_", " "),
+      value: `${Number(value).toFixed(Number(value) % 1 ? 1 : 0)}/100`,
+    }));
+  return scoreTable("Puntuación por dimensión", rows);
+}
+
+function factCells(pairs) {
+  return pairs
+    .filter(([, value]) => value != null && value !== "" && value !== "—")
+    .map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${value}</dd></div>`)
+    .join("");
 }
 
 function metricBars(entry, peers) {
@@ -461,22 +510,25 @@ function openDrawer(id) {
     </div>
     <div style="margin:16px 0">${ring(e.score, true)}</div>
     ${metricBars(e, (state.index?.entries || []).filter((item) => item.protocol_id === e.protocol_id))}
+    ${dimensionTable(summary)}
     ${gallery(e)}
     ${summary.cyber ? `<section class="ficha-block"><h3>Ciberseguridad</h3>${cyberHead}</section>${scoreTable("", cyberRows).replace("<h3></h3>", "")}` : ""}
     ${summary.tool_calling ? `<section class="ficha-block"><h3>Uso de herramientas</h3>${toolHead}</section>${scoreTable("", toolRows).replace("<h3></h3>", "")}` : ""}
     ${censorRows.length ? scoreTable("Censura", censorRows) : ""}
     <dl class="facts">
-      <div><dt>Motor</dt><dd>${escapeHtml(e.runtime?.engine || "—")}</dd></div>
-      <div><dt>GPU</dt><dd>${escapeHtml(e.hardware?.gpu_name || "—")}</dd></div>
-      <div><dt>Memoria pico</dt><dd>${e.summary?.resources?.max_memory_bytes ? fmtGb(e.summary.resources.max_memory_bytes) : "—"}</dd></div>
-      <div><dt>Tamaño</dt><dd>${fmtBytes(e.artifact?.size_bytes) || "—"}</dd></div>
-      <div><dt>Parámetros</dt><dd>${escapeHtml(paramLine(e) || "—")}</dd></div>
-      <div><dt>Licencia</dt><dd>${escapeHtml(e.artifact?.license || "—")}</dd></div>
-      <div><dt>Idiomas</dt><dd>${escapeHtml(e.artifact?.languages || "—")}</dd></div>
-      <div><dt>Modelo base</dt><dd>${escapeHtml(e.artifact?.base_model || "—")}</dd></div>
-      <div><dt>Clase</dt><dd>${escapeHtml(e.hardware?.class || "—")}</dd></div>
-      <div><dt>Origen</dt><dd>${escapeHtml(e.artifact?.source_id || e.artifact?.source || "—")}</dd></div>
-      <div><dt>Fecha</dt><dd>${escapeHtml((e.completed_at || "").slice(0, 10) || "—")}</dd></div>
+      ${factCells([
+        ["Motor", escapeHtml(e.runtime?.engine || "")],
+        ["GPU", escapeHtml(e.hardware?.gpu_name || "")],
+        ["Memoria pico", e.summary?.resources?.max_memory_bytes ? fmtGb(e.summary.resources.max_memory_bytes) : ""],
+        ["Tamaño", fmtBytes(e.artifact?.size_bytes)],
+        ["Parámetros", escapeHtml(paramLine(e))],
+        ["Licencia", escapeHtml(e.artifact?.license || "")],
+        ["Idiomas", escapeHtml(e.artifact?.languages || "")],
+        ["Modelo base", escapeHtml(e.artifact?.base_model || "")],
+        ["Muestras", summary.sample_count ? `${summary.valid_sample_count ?? summary.sample_count}/${summary.sample_count}` : ""],
+        ["Fiabilidad", summary.reliability_percent != null ? `${summary.reliability_percent}%` : ""],
+        ["Fecha", escapeHtml((e.completed_at || "").slice(0, 10))],
+      ])}
     </dl>
     ${modelLink(e) ? `<p><a href="${escapeHtml(modelLink(e))}" target="_blank" rel="noreferrer">${escapeHtml(e.artifact?.source_id || "Hugging Face")}</a></p>` : ""}
     <p class="hash">${escapeHtml(e.artifact?.filename || "")}</p>

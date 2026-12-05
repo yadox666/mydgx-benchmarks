@@ -86,11 +86,44 @@ body {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  grid-template-columns: minmax(0, 1.15fr) 220px minmax(260px, 0.85fr);
   gap: 28px;
   align-items: end;
   padding: 28px 0 8px;
 }
+.spark { margin: 0; }
+.spark img {
+  width: 100%;
+  display: block;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 18px 24px rgba(21, 32, 43, 0.18));
+}
+.btn {
+  display: inline-flex;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+.btn:hover { background: var(--accent-strong); color: #fff; }
+a.hf-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent-strong);
@@ -192,13 +225,23 @@ body {
   color: var(--text);
 }
 
-.chart-body { display: grid; gap: 8px; }
+.chart-body { display: flex; flex-direction: column; }
 .chart-row {
   display: grid;
-  grid-template-columns: minmax(120px, 220px) 1fr auto;
-  gap: 10px;
+  grid-template-columns: 28px minmax(0, 200px) minmax(80px, 1fr) 72px;
+  gap: 14px;
   align-items: center;
+  min-height: 40px;
+  padding: 4px 0;
   font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.chart-row:last-child { border-bottom: none; }
+.chart-rank {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .chart-row button {
   font: inherit;
@@ -209,9 +252,12 @@ body {
   padding: 0;
   cursor: pointer;
   color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .chart-track {
-  height: 8px;
+  height: 7px;
   border-radius: 99px;
   background: var(--surface-soft);
   overflow: hidden;
@@ -398,7 +444,7 @@ body {
 
 .compare-pick {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 140px 1fr 1fr;
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -551,6 +597,7 @@ table.mini td:last-child { text-align: right; font-weight: 650; }
 
 @media (max-width: 860px) {
   .hero, .leader-row, .compare-pick, .compare-grid { grid-template-columns: 1fr; }
+  .spark { max-width: 240px; }
   .search-wrap { margin-left: 0; max-width: none; }
   .stats { grid-template-columns: repeat(3, 1fr); }
 }

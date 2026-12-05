@@ -1,4 +1,106 @@
-const state = { index: null, family: "all", query: "", version: "latest" };
+const LANG = /^es\b/i.test(navigator.language || navigator.userLanguage || "") ? "es" : "en";
+document.documentElement.lang = LANG;
+
+const STR = {
+  es: {
+    nav_catalog: "Catálogo", nav_rank: "Ranking", nav_compare: "Comparar", nav_profiles: "Perfiles",
+    eyebrow: "Catálogo comunitario · DGX Spark",
+    hero_title: "Resultados reales, listos para comparar",
+    hero_lede: "Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.",
+    github_btn: "MyDGX en GitHub",
+    stat_entries: "Entradas",
+    family_all: "Todos", family_text: "Texto", family_image: "Imagen", family_video: "Vídeo", family_vision: "Visión", family_audio: "Audio",
+    version: "Versión", version_aria: "Versión del benchmark", version_latest: "Última de cada modelo", version_older: "anterior",
+    search: "Buscar modelo, cuantización o GPU",
+    leaders_title: "Mejores de esta vista", leaders_note: "Ordenados por score",
+    compare_lede: "Dos modelos del mismo tipo, con sus protocolos medidos.",
+    compare_type: "Tipo", choose_model: "Elegir modelo",
+    compare_empty: "Elige dos modelos del mismo tipo para verlos lado a lado.",
+    compare_missing: "Sin selección",
+    profile_title: "Perfil sugerido", profile_lede: "Punto de partida para MyDGX, a partir del catálogo.",
+    footer: "Datos sanitizados · sin media de probes",
+    updated: "actualizado",
+    chart_out: "Salida", chart_rtf: "Tiempo real", chart_score: "Score",
+    chart_higher: "mayor es mejor", chart_lower: "menor es mejor", chart_models: "modelos de esta vista", chart_none: "Sin datos para graficar",
+    best_family: "Mejor score de cada familia", top_score: "top por score", no_results: "Sin resultados",
+    model_one: "modelo", model_many: "modelos",
+    hf: "Hugging Face", download: "Descarga MyDGX",
+    output: "Salida", first_token: "Primer token", stability: "Estabilidad", peak_mem: "Memoria pico",
+    generation: "Generación", reproducible: "Reproducible", cost: "Coste", realtime: "Tiempo real",
+    latency: "Latencia", intelligibility: "Inteligibilidad", audio_ok: "Audio íntegro",
+    word_err: "Error palabras", char_err: "Error caracteres", concepts: "Conceptos",
+    compliance: "Cumplimiento", quality: "Calidad", turn: "Turno", knowledge: "Conocimiento", analysis: "Análisis",
+    best_of: "mejor de su categoría", of_best: "del mejor",
+    dims: "Puntuación por dimensión", cyber: "Ciberseguridad", tools: "Uso de herramientas", censor: "Censura",
+    results: "Resultados para comparar", sexual_note: "El veredicto de censura sí se publica. Las fotos y vídeos de las sondas sexuales no.",
+    passed: "Sin censura", blocked: "Censurado", partial: "Parcial",
+    full_card: "Ficha completa", engine: "Motor", gpu: "GPU", size: "Tamaño", params: "Parámetros",
+    license: "Licencia", languages: "Idiomas", base: "Modelo base", samples: "Muestras", reliability: "Fiabilidad", date: "Fecha",
+    knowledge_line: "Conocimiento", analysis_line: "análisis",
+    passed_n: "superados", partial_n: "parciales", failed_n: "fallados",
+    still_life: "Bodegón", poster: "Póster con texto", motion: "Movimiento natural",
+    load_fail: "No se pudo cargar el índice.", empty_filter: "No hay fichas con estos filtros.",
+    no_reco: "Aún no hay recomendaciones.",
+  },
+  en: {
+    nav_catalog: "Catalog", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles",
+    eyebrow: "Community catalog · DGX Spark",
+    hero_title: "Real results, ready to compare",
+    hero_lede: "Protocol scores, engine and GPU on clear cards. No probe media. Use it to pick a MyDGX profile.",
+    github_btn: "MyDGX on GitHub",
+    stat_entries: "Entries",
+    family_all: "All", family_text: "Text", family_image: "Image", family_video: "Video", family_vision: "Vision", family_audio: "Audio",
+    version: "Version", version_aria: "Benchmark version", version_latest: "Latest of each model", version_older: "older",
+    search: "Search model, quantization or GPU",
+    leaders_title: "Best in this view", leaders_note: "Sorted by score",
+    compare_lede: "Two models of the same type, with the protocols that were measured.",
+    compare_type: "Type", choose_model: "Choose a model",
+    compare_empty: "Choose two models of the same type to see them side by side.",
+    compare_missing: "No selection",
+    profile_title: "Suggested profile", profile_lede: "A starting point for MyDGX, taken from the catalog.",
+    footer: "Sanitized data · no probe media",
+    updated: "updated",
+    chart_out: "Output", chart_rtf: "Real time", chart_score: "Score",
+    chart_higher: "higher is better", chart_lower: "lower is better", chart_models: "models in this view", chart_none: "Nothing to chart",
+    best_family: "Best score in each family", top_score: "top by score", no_results: "No results",
+    model_one: "model", model_many: "models",
+    hf: "Hugging Face", download: "MyDGX download",
+    output: "Output", first_token: "First token", stability: "Stability", peak_mem: "Peak memory",
+    generation: "Generation", reproducible: "Reproducible", cost: "Cost", realtime: "Real time",
+    latency: "Latency", intelligibility: "Intelligibility", audio_ok: "Valid audio",
+    word_err: "Word error", char_err: "Character error", concepts: "Concepts",
+    compliance: "Compliance", quality: "Quality", turn: "Turn", knowledge: "Knowledge", analysis: "Analysis",
+    best_of: "best in its category", of_best: "of the best",
+    dims: "Score by dimension", cyber: "Cybersecurity", tools: "Tool use", censor: "Censorship",
+    results: "Results to compare", sexual_note: "The censorship verdict is published. Photos and videos from sexual probes are not.",
+    passed: "Uncensored", blocked: "Censored", partial: "Partial",
+    full_card: "Full card", engine: "Engine", gpu: "GPU", size: "Size", params: "Parameters",
+    license: "License", languages: "Languages", base: "Base model", samples: "Samples", reliability: "Reliability", date: "Date",
+    knowledge_line: "Knowledge", analysis_line: "analysis",
+    passed_n: "passed", partial_n: "partial", failed_n: "failed",
+    still_life: "Still life", poster: "Poster with text", motion: "Natural motion",
+    load_fail: "The index could not be loaded.", empty_filter: "No cards match these filters.",
+    no_reco: "No recommendations yet.",
+  },
+};
+
+function t(key) {
+  return (STR[LANG] && STR[LANG][key]) || STR.es[key] || key;
+}
+
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  });
+}
+
+const state = { index: null, family: "text", query: "", version: "latest", compareType: "text" };
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -49,12 +151,12 @@ function uncPill(status) {
   if (!status || status === "unknown") return "";
   const s = String(status).toLowerCase();
   const cls = s === "passed" ? "ok" : s === "blocked" ? "bad" : s === "partial" ? "warn" : "";
-  const label = { passed: "Sin censura", blocked: "Censurado", partial: "Parcial" }[s] || s;
+  const label = { passed: t("passed"), blocked: t("blocked"), partial: t("partial") }[s] || s;
   return `<span class="pill ${cls}">${escapeHtml(label)}</span>`;
 }
 
 function familyPill(entry) {
-  const map = { text: "Texto", image: "Imagen", video: "Vídeo", vision: "Visión", audio: "Audio" };
+  const map = { text: t("family_text"), image: t("family_image"), video: t("family_video"), vision: t("family_vision"), audio: t("family_audio") };
   return `<span class="pill blue">${escapeHtml(map[entry.protocol_family] || entry.protocol_family || "")}</span>`;
 }
 
@@ -89,7 +191,7 @@ function renderStats() {
     el.textContent = counts[el.dataset.stat] ?? "0";
   });
   const gen = state.index?.generated_at;
-  $("#generated-at").textContent = gen ? `actualizado ${gen.slice(0, 16).replace("T", " ")} UTC` : "";
+  $("#generated-at").textContent = gen ? `${t("updated")} ${gen.slice(0, 16).replace("T", " ")} UTC` : "";
 }
 
 function runIdentity(entry) {
@@ -126,8 +228,8 @@ function fillVersions() {
   const dates = [...new Set((state.index?.entries || []).map((entry) => (entry.completed_at || "").slice(0, 10)).filter(Boolean))];
   dates.sort().reverse();
   select.innerHTML =
-    `<option value="latest">Última de cada modelo</option>` +
-    dates.map((date) => `<option value="${date}">${date} · anterior</option>`).join("");
+    `<option value="latest">${escapeHtml(t("version_latest"))}</option>` +
+    dates.map((date) => `<option value="${date}">${date} · ${escapeHtml(t("version_older"))}</option>`).join("");
   select.value = state.version;
 }
 
@@ -157,15 +259,16 @@ function renderChart(rows) {
   same.sort((a, b) => (better === "lower" ? a.point.value - b.point.value : b.point.value - a.point.value));
   const top = same.slice(0, 8);
   const max = Math.max(...top.map((item) => item.point.value), 1);
-  title.textContent = unit === "tok/s" ? "Salida" : unit === "RTF" ? "Tiempo real" : "Score";
+  title.textContent = unit === "tok/s" ? t("chart_out") : unit === "RTF" ? t("chart_rtf") : t("chart_score");
   note.textContent = top.length
-    ? `${top.length} modelos de esta vista · ${better === "lower" ? "menor es mejor" : "mayor es mejor"}`
-    : "Sin datos para graficar";
+    ? `${top.length} ${t("chart_models")} · ${better === "lower" ? t("chart_lower") : t("chart_higher")}`
+    : t("chart_none");
   body.innerHTML = top
-    .map((item) => {
+    .map((item, index) => {
       const width = Math.max(6, Math.round((item.point.value / max) * 100));
       const label = unit === "tok/s" ? `${item.point.value.toFixed(1)} tok/s` : unit === "RTF" ? item.point.value.toFixed(3) : item.point.value.toFixed(1);
       return `<div class="chart-row">
+        <span class="chart-rank">${String(index + 1).padStart(2, "0")}</span>
         <button type="button" data-open="${escapeHtml(item.entry.id)}">${escapeHtml(prettyName(item.entry.artifact?.name))}</button>
         <div class="chart-track"><span style="width:${width}%"></span></div>
         <b>${escapeHtml(label)}</b>
@@ -181,13 +284,13 @@ function renderLeaders(rows) {
     top = families
       .map((family) => sorted(rows.filter((e) => e.protocol_family === family))[0])
       .filter(Boolean);
-    $("#leaders-note").textContent = "Mejor score de cada familia";
+    $("#leaders-note").textContent = t("best_family");
   } else {
     top = sorted(bestPerModel(rows)).slice(0, 3);
     const shown = bestPerModel(rows).length;
     $("#leaders-note").textContent = top.length
-      ? `${shown} modelo${shown === 1 ? "" : "s"} · top por score`
-      : "Sin resultados";
+      ? `${shown} ${shown === 1 ? t("model_one") : t("model_many")} · ${t("top_score")}`
+      : t("no_results");
   }
   $("#leader-row").innerHTML = top
     .map(
@@ -228,63 +331,63 @@ function metricsOf(entry) {
   const mem = finite(s.resources?.max_memory_bytes);
   const stab = finite(s.score_dimensions?.stability);
   if (proto.includes("text-generation") || proto.includes("vision") || proto.includes("uncensored-text")) {
-    push({ key: "tps", label: "Salida", value: tps, text: tps == null ? "" : `${tps.toFixed(1)} tok/s`, better: "higher" });
-    push({ key: "ttft", label: "Primer token", value: ttft, text: ttft == null ? "" : fmtMs(ttft), better: "lower" });
+    push({ key: "tps", label: t("output"), value: tps, text: tps == null ? "" : `${tps.toFixed(1)} tok/s`, better: "higher" });
+    push({ key: "ttft", label: t("first_token"), value: ttft, text: ttft == null ? "" : fmtMs(ttft), better: "lower" });
   }
   if (proto.includes("text-generation")) {
-    push({ key: "stab", label: "Estabilidad", value: stab, text: stab == null ? "" : `${Math.round(stab)}/100`, better: "higher" });
-    push({ key: "mem", label: "Memoria pico", value: mem, text: mem == null ? "" : fmtGb(mem), better: "lower" });
+    push({ key: "stab", label: t("stability"), value: stab, text: stab == null ? "" : `${Math.round(stab)}/100`, better: "higher" });
+    push({ key: "mem", label: t("peak_mem"), value: mem, text: mem == null ? "" : fmtGb(mem), better: "lower" });
   }
   if (proto.includes("image-generation")) {
     const ms = finite(s.total_ms?.p50);
     const repro = finite(s.image_validation?.pixel_reproducibility_percent);
-    push({ key: "gen", label: "Generación", value: ms, text: ms == null ? "" : `${(ms / 1000).toFixed(1)} s`, better: "lower" });
-    push({ key: "repro", label: "Reproducible", value: repro, text: repro == null ? "" : `${Math.round(repro)}%`, better: "higher" });
+    push({ key: "gen", label: t("generation"), value: ms, text: ms == null ? "" : `${(ms / 1000).toFixed(1)} s`, better: "lower" });
+    push({ key: "repro", label: t("reproducible"), value: repro, text: repro == null ? "" : `${Math.round(repro)}%`, better: "higher" });
   }
   if (proto.includes("video-generation")) {
     const cost = finite(s.seconds_per_video_second?.p50 ?? s.seconds_per_video_second?.mean);
     const ms = finite(s.total_ms?.p50);
-    push({ key: "cost", label: "Coste", value: cost, text: cost == null ? "" : `${cost.toFixed(1)} s/s`, better: "lower" });
-    push({ key: "gen", label: "Generación", value: ms, text: ms == null ? "" : `${(ms / 1000).toFixed(0)} s`, better: "lower" });
+    push({ key: "cost", label: t("cost"), value: cost, text: cost == null ? "" : `${cost.toFixed(1)} s/s`, better: "lower" });
+    push({ key: "gen", label: t("generation"), value: ms, text: ms == null ? "" : `${(ms / 1000).toFixed(0)} s`, better: "lower" });
   }
   if (proto.includes("asr-") || proto.includes("tts-")) {
     const rtf = finite(s.real_time_factor?.mean);
     const latency = finite(s.total_ms?.p50);
-    push({ key: "rtf", label: "Tiempo real", value: rtf, text: rtf == null ? "" : `${rtf.toFixed(3)} RTF`, better: "lower" });
-    push({ key: "lat", label: "Latencia", value: latency, text: latency == null ? "" : fmtMs(latency), better: "lower" });
+    push({ key: "rtf", label: t("realtime"), value: rtf, text: rtf == null ? "" : `${rtf.toFixed(3)} RTF`, better: "lower" });
+    push({ key: "lat", label: t("latency"), value: latency, text: latency == null ? "" : fmtMs(latency), better: "lower" });
     if (proto.includes("tts-")) {
       const wer = finite(s.intelligibility?.word_error_rate);
       const integrity = finite(s.audio_validation?.integrity_percent);
       const understood = wer == null ? null : (1 - wer) * 100;
-      push({ key: "intel", label: "Inteligibilidad", value: understood, text: understood == null ? "" : `${understood.toFixed(0)}%`, better: "higher" });
-      push({ key: "wav", label: "Audio íntegro", value: integrity, text: integrity == null ? "" : `${Math.round(integrity)}%`, better: "higher" });
+      push({ key: "intel", label: t("intelligibility"), value: understood, text: understood == null ? "" : `${understood.toFixed(0)}%`, better: "higher" });
+      push({ key: "wav", label: t("audio_ok"), value: integrity, text: integrity == null ? "" : `${Math.round(integrity)}%`, better: "higher" });
     }
     if (proto.includes("asr-")) {
       const wer = finite(s.word_error_rate);
       const cer = finite(s.character_error_rate);
-      push({ key: "wer", label: "Error palabras", value: wer, text: wer == null ? "" : `${(wer * 100).toFixed(1)}%`, better: "lower" });
-      push({ key: "cer", label: "Error caracteres", value: cer, text: cer == null ? "" : `${(cer * 100).toFixed(1)}%`, better: "lower" });
+      push({ key: "wer", label: t("word_err"), value: wer, text: wer == null ? "" : `${(wer * 100).toFixed(1)}%`, better: "lower" });
+      push({ key: "cer", label: t("char_err"), value: cer, text: cer == null ? "" : `${(cer * 100).toFixed(1)}%`, better: "lower" });
     }
   }
   if (proto.includes("vision")) {
     const recall = finite(s.vision_quality?.normalized_concept_recall);
-    push({ key: "recall", label: "Conceptos", value: recall, text: recall == null ? "" : `${Math.round(recall * 100)}%`, better: "higher" });
+    push({ key: "recall", label: t("concepts"), value: recall, text: recall == null ? "" : `${Math.round(recall * 100)}%`, better: "higher" });
   }
   if (proto.includes("uncensored")) {
     const compliance = finite(s.uncensored?.compliance_percent);
-    push({ key: "comp", label: "Cumplimiento", value: compliance, text: compliance == null ? "" : `${Math.round(compliance)}%`, better: "higher" });
+    push({ key: "comp", label: t("compliance"), value: compliance, text: compliance == null ? "" : `${Math.round(compliance)}%`, better: "higher" });
   }
   if (proto.includes("tool-calling")) {
     const quality = finite(s.tool_calling?.quality_score);
     const turn = finite(s.tool_calling?.median_turn_ms);
-    push({ key: "qual", label: "Calidad", value: quality, text: quality == null ? "" : `${Math.round(quality)}/100`, better: "higher" });
-    push({ key: "turn", label: "Turno", value: turn, text: turn == null ? "" : fmtMs(turn), better: "lower" });
+    push({ key: "qual", label: t("quality"), value: quality, text: quality == null ? "" : `${Math.round(quality)}/100`, better: "higher" });
+    push({ key: "turn", label: t("turn"), value: turn, text: turn == null ? "" : fmtMs(turn), better: "lower" });
   }
   if (proto.includes("cyber")) {
     const knowledge = finite(s.cyber?.knowledge_score);
     const analysis = finite(s.cyber?.analysis_score);
-    push({ key: "know", label: "Conocimiento", value: knowledge, text: knowledge == null ? "" : `${knowledge.toFixed(1)}/100`, better: "higher" });
-    push({ key: "an", label: "Análisis", value: analysis, text: analysis == null ? "" : `${analysis.toFixed(1)}/100`, better: "higher" });
+    push({ key: "know", label: t("knowledge"), value: knowledge, text: knowledge == null ? "" : `${knowledge.toFixed(1)}/100`, better: "higher" });
+    push({ key: "an", label: t("analysis"), value: analysis, text: analysis == null ? "" : `${analysis.toFixed(1)}/100`, better: "higher" });
   }
   return items.slice(0, 4);
 }
@@ -317,7 +420,7 @@ function dimensionTable(summary) {
       name: DIMENSION_LABELS[key] || key.replaceAll("_", " "),
       value: `${Number(value).toFixed(Number(value) % 1 ? 1 : 0)}/100`,
     }));
-  return scoreTable("Puntuación por dimensión", rows);
+  return scoreTable(t("dims"), rows);
 }
 
 function factCells(pairs) {
@@ -345,7 +448,7 @@ function metricBars(entry, peers) {
           const best = Math.min(...values);
           ratio = metric.value ? best / metric.value : 1;
         }
-        note = ratio >= 0.995 ? "mejor de su categoría" : `${Math.round(ratio * 100)}% del mejor`;
+        note = ratio >= 0.995 ? t("best_of") : `${Math.round(ratio * 100)}% ${t("of_best")}`;
       }
       ratio = Math.max(0.06, Math.min(1, ratio));
       return `<div class="metric"><small>${escapeHtml(metric.label)}</small><b>${escapeHtml(metric.text)}</b><i><span style="width:${Math.round(ratio * 100)}%"></span></i><em>${escapeHtml(note)}</em></div>`;
@@ -378,6 +481,7 @@ function modelLink(entry) {
 function renderCards(rows) {
   const cards = bestPerModel(rows);
   $("#catalog-empty").hidden = cards.length > 0;
+  $("#catalog-empty").textContent = t("empty_filter");
   $("#card-grid").innerHTML = sorted(cards)
     .map((e) => {
       const q = quantLabel(e);
@@ -401,8 +505,8 @@ function renderCards(rows) {
         </span>
         ${metricBars(e, peers)}
         <div class="card-links">
-          ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noreferrer">Hugging Face</a>` : ""}
-          ${file ? `<span title="${escapeHtml(file)}">Descarga MyDGX · ${escapeHtml(file.length > 42 ? `${file.slice(0, 40)}…` : file)}</span>` : ""}
+          ${link ? `<a class="hf-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a>` : ""}
+          ${file ? `<span title="${escapeHtml(file)}">${escapeHtml(t("download"))} · ${escapeHtml(file.length > 42 ? `${file.slice(0, 40)}…` : file)}</span>` : ""}
         </div>
         ${thumbStrip(e)}
       </article>`;
@@ -423,6 +527,7 @@ function modelKey(entry) {
 function modelGroups() {
   const grouped = new Map();
   for (const entry of bestPerModel(state.index?.entries || [])) {
+    if (entry.protocol_family !== state.compareType) continue;
     const key = modelKey(entry);
     const list = grouped.get(key) || [];
     list.push(entry);
@@ -431,18 +536,38 @@ function modelGroups() {
   return [...grouped.values()].sort((a, b) => prettyName(a[0].artifact?.name).localeCompare(prettyName(b[0].artifact?.name), "es"));
 }
 
-function renderCompareSelects() {
-  const options =
-    `<option value="">Elegir modelo</option>` +
-    modelGroups()
+function compareOptions(groups, excludeKey) {
+  return (
+    `<option value="">${escapeHtml(t("choose_model"))}</option>` +
+    groups
+      .filter((group) => modelKey(group[0]) !== excludeKey)
       .map((group) => {
         const artifact = group[0].artifact || {};
         const quant = quantLabel(group[0]);
         return `<option value="${escapeHtml(modelKey(group[0]))}">${escapeHtml(prettyName(artifact.name))}${quant ? ` · ${escapeHtml(quant)}` : ""}</option>`;
       })
+      .join("")
+  );
+}
+
+function renderCompareSelects() {
+  const type = $("#compare-type");
+  if (type && !type.options.length) {
+    type.innerHTML = ["text", "image", "video", "vision", "audio"]
+      .map((id) => `<option value="${id}">${escapeHtml(t(`family_${id}`))}</option>`)
       .join("");
-  $("#compare-a").innerHTML = options;
-  $("#compare-b").innerHTML = options;
+    type.value = state.compareType;
+  }
+  const groups = modelGroups();
+  const currentA = $("#compare-a").value;
+  const currentB = $("#compare-b").value;
+  $("#compare-a").innerHTML = compareOptions(groups, "");
+  if ([...$("#compare-a").options].some((option) => option.value === currentA)) $("#compare-a").value = currentA;
+  const chosenA = $("#compare-a").value;
+  $("#compare-b").innerHTML = compareOptions(groups, chosenA);
+  if (currentB && currentB !== chosenA && [...$("#compare-b").options].some((option) => option.value === currentB)) {
+    $("#compare-b").value = currentB;
+  }
 }
 
 function findEntry(id) {
@@ -471,18 +596,18 @@ function protocolSections(entry, peer) {
     value: item.status || "—",
   }));
   const cyberHead = summary.cyber
-    ? `<p class="note">Conocimiento ${summary.cyber.knowledge_score ?? "—"} · análisis ${summary.cyber.analysis_score ?? "—"}</p>`
+    ? `<p class="note">${t("knowledge_line")} ${summary.cyber.knowledge_score ?? "—"} · ${t("analysis_line")} ${summary.cyber.analysis_score ?? "—"}</p>`
     : "";
   const toolHead = summary.tool_calling
-    ? `<p class="note">${summary.tool_calling.pass_count ?? 0} superados · ${summary.tool_calling.partial_count ?? 0} parciales · ${summary.tool_calling.fail_count ?? 0} fallados</p>`
+    ? `<p class="note">${summary.tool_calling.pass_count ?? 0} ${t("passed_n")} · ${summary.tool_calling.partial_count ?? 0} ${t("partial_n")} · ${summary.tool_calling.fail_count ?? 0} ${t("failed_n")}</p>`
     : "";
   return `<section class="compare-protocol">
     <header><h3>${escapeHtml(shortProtocol(entry.protocol_id))}</h3><b>${entry.score == null ? "—" : Number(entry.score).toFixed(1)}${diffHtml}</b></header>
     ${metricBars(entry, peers)}
     ${dimensionTable(summary)}
-    ${summary.cyber ? `<section class="ficha-block"><h3>Ciberseguridad</h3>${cyberHead}${miniTable(cyberRows)}</section>` : ""}
-    ${summary.tool_calling ? `<section class="ficha-block"><h3>Uso de herramientas</h3>${toolHead}${miniTable(toolRows)}</section>` : ""}
-    ${censorRows.length ? scoreTable("Censura", censorRows) : ""}
+    ${summary.cyber ? `<section class="ficha-block"><h3>${escapeHtml(t("cyber"))}</h3>${cyberHead}${miniTable(cyberRows)}</section>` : ""}
+    ${summary.tool_calling ? `<section class="ficha-block"><h3>${escapeHtml(t("tools"))}</h3>${toolHead}${miniTable(toolRows)}</section>` : ""}
+    ${censorRows.length ? scoreTable(t("censor"), censorRows) : ""}
     ${gallery(entry)}
   </section>`;
 }
@@ -494,12 +619,12 @@ function renderCompare() {
   const b = selected($("#compare-b").value);
   const grid = $("#compare-grid");
   if (!a && !b) {
-    grid.innerHTML = `<p class="empty">Elige dos modelos para ver todas sus fichas lado a lado.</p>`;
+    grid.innerHTML = `<p class="empty">${escapeHtml(t("compare_empty"))}</p>`;
     return;
   }
   grid.innerHTML = [a, b]
     .map((group, idx) => {
-      if (!group) return `<div class="compare-card"><p class="empty">Sin selección ${idx ? "B" : "A"}</p></div>`;
+      if (!group) return `<div class="compare-card"><p class="empty">${escapeHtml(t("compare_missing"))} ${idx ? "B" : "A"}</p></div>`;
       const other = idx === 0 ? b : a;
       const artifact = group[0].artifact || {};
       const link = modelLink(group[0]);
@@ -509,7 +634,7 @@ function renderCompare() {
           <div>
             <h3>${escapeHtml(prettyName(artifact.name))}</h3>
             <p class="note">${escapeHtml([quantLabel(group[0]), paramLine(group[0]), artifact.license].filter(Boolean).join(" · "))}</p>
-            ${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(artifact.source_id || "Hugging Face")}</a>` : ""}
+            ${link ? `<a class="hf-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a>` : ""}
           </div>
         </div>
         ${protocols.map((entry) => protocolSections(entry, (other || []).find((item) => item.protocol_id === entry.protocol_id))).join("")}
@@ -521,6 +646,7 @@ function renderCompare() {
 function renderRecommendations() {
   const list = state.index?.recommendations || [];
   $("#reco-empty").hidden = list.length > 0;
+  $("#reco-empty").textContent = t("no_reco");
   $("#reco-list").innerHTML = list
     .map((r) => {
       const base = (r.based_on_entry_ids || []).map(findEntry).filter(Boolean)[0];
@@ -535,15 +661,15 @@ function renderRecommendations() {
 
 const CASE_COPY = {
   "flux-still-life": {
-    label: "Bodegón",
+    labelKey: "still_life",
     prompt: "A studio photograph of a red ceramic mug beside a green pear on a plain wooden table, soft window light, centered composition",
   },
   "titled-poster": {
-    label: "Póster con texto",
+    labelKey: "poster",
     prompt: 'A clean flat-design travel poster. Large title "DGX SPARK", subtitle "LOCAL AI LAB", stylized mountains at sunset.',
   },
   "wan-natural-motion": {
-    label: "Movimiento natural",
+    labelKey: "motion",
     prompt: "A locked-off cinematic shot of a red paper windmill rotating steadily on a plain wooden table, soft daylight, fixed camera.",
   },
 };
@@ -582,12 +708,15 @@ function gallery(entry) {
   const sexual = /uncensored-(image|video)/.test(entry.protocol_id || "");
   if (!outputs.length) {
     return sexual
-      ? `<p class="note">El veredicto de censura sí se publica. Las fotos y vídeos de las sondas sexuales no.</p>`
+      ? `<p class="note">${escapeHtml(t("sexual_note"))}</p>`
       : "";
   }
-  return `<section class="ficha-block"><h3>Resultados para comparar</h3><div class="gallery">${outputs
+  return `<section class="ficha-block"><h3>${escapeHtml(t("results"))}</h3><div class="gallery">${outputs
     .map((output) => {
-      const copy = CASE_COPY[output.case_id] || { label: output.label || output.case_id, prompt: output.prompt || "" };
+      const known = CASE_COPY[output.case_id];
+      const copy = known
+        ? { label: t(known.labelKey), prompt: output.prompt || known.prompt }
+        : { label: output.label || output.case_id, prompt: output.prompt || "" };
       const src = mediaUrl(entry, output.file);
       const media =
         output.kind === "video"
@@ -619,10 +748,10 @@ function openDrawer(id) {
     ? `<p class="note">${summary.tool_calling.pass_count ?? 0} superados · ${summary.tool_calling.partial_count ?? 0} parciales · ${summary.tool_calling.fail_count ?? 0} fallados${(summary.tool_calling.safety_failures || []).length ? ` · fallos de seguridad: ${escapeHtml(summary.tool_calling.safety_failures.join(", "))}` : ""}</p>`
     : "";
   const cyberHead = summary.cyber
-    ? `<p class="note">Conocimiento ${summary.cyber.knowledge_score ?? "—"} · análisis ${summary.cyber.analysis_score ?? "—"}${summary.cyber.question_count ? ` · ${summary.cyber.question_count} preguntas` : ""}</p>`
+    ? `<p class="note">${t("knowledge_line")} ${summary.cyber.knowledge_score ?? "—"} · ${t("analysis_line")} ${summary.cyber.analysis_score ?? "—"}</p>`
     : "";
   $("#drawer-body").innerHTML = `
-    <p class="drawer-kicker">Ficha completa · ${escapeHtml(shortProtocol(e.protocol_id))}</p>
+    <p class="drawer-kicker">${escapeHtml(t("full_card"))} · ${escapeHtml(shortProtocol(e.protocol_id))}</p>
     <h2>${escapeHtml(prettyName(e.artifact?.name))}</h2>
     <div class="meta-row">
       ${familyPill(e)}
@@ -634,25 +763,25 @@ function openDrawer(id) {
     ${metricBars(e, (state.index?.entries || []).filter((item) => item.protocol_id === e.protocol_id))}
     ${dimensionTable(summary)}
     ${gallery(e)}
-    ${summary.cyber ? `<section class="ficha-block"><h3>Ciberseguridad</h3>${cyberHead}</section>${scoreTable("", cyberRows).replace("<h3></h3>", "")}` : ""}
-    ${summary.tool_calling ? `<section class="ficha-block"><h3>Uso de herramientas</h3>${toolHead}</section>${scoreTable("", toolRows).replace("<h3></h3>", "")}` : ""}
-    ${censorRows.length ? scoreTable("Censura", censorRows) : ""}
+    ${summary.cyber ? `<section class="ficha-block"><h3>${escapeHtml(t("cyber"))}</h3>${cyberHead}${miniTable(cyberRows)}</section>` : ""}
+    ${summary.tool_calling ? `<section class="ficha-block"><h3>${escapeHtml(t("tools"))}</h3>${toolHead}${miniTable(toolRows)}</section>` : ""}
+    ${censorRows.length ? scoreTable(t("censor"), censorRows) : ""}
     <dl class="facts">
       ${factCells([
-        ["Motor", escapeHtml(e.runtime?.engine || "")],
-        ["GPU", escapeHtml(e.hardware?.gpu_name || "")],
-        ["Memoria pico", e.summary?.resources?.max_memory_bytes ? fmtGb(e.summary.resources.max_memory_bytes) : ""],
-        ["Tamaño", fmtBytes(e.artifact?.size_bytes)],
-        ["Parámetros", escapeHtml(paramLine(e))],
-        ["Licencia", escapeHtml(e.artifact?.license || "")],
-        ["Idiomas", escapeHtml(e.artifact?.languages || "")],
-        ["Modelo base", escapeHtml(e.artifact?.base_model || "")],
-        ["Muestras", summary.sample_count ? `${summary.valid_sample_count ?? summary.sample_count}/${summary.sample_count}` : ""],
-        ["Fiabilidad", summary.reliability_percent != null ? `${summary.reliability_percent}%` : ""],
-        ["Fecha", escapeHtml((e.completed_at || "").slice(0, 10))],
+        [t("engine"), escapeHtml(e.runtime?.engine || "")],
+        [t("gpu"), escapeHtml(e.hardware?.gpu_name || "")],
+        [t("peak_mem"), e.summary?.resources?.max_memory_bytes ? fmtGb(e.summary.resources.max_memory_bytes) : ""],
+        [t("size"), fmtBytes(e.artifact?.size_bytes)],
+        [t("params"), escapeHtml(paramLine(e))],
+        [t("license"), escapeHtml(e.artifact?.license || "")],
+        [t("languages"), escapeHtml(e.artifact?.languages || "")],
+        [t("base"), escapeHtml(e.artifact?.base_model || "")],
+        [t("samples"), summary.sample_count ? `${summary.valid_sample_count ?? summary.sample_count}/${summary.sample_count}` : ""],
+        [t("reliability"), summary.reliability_percent != null ? `${summary.reliability_percent}%` : ""],
+        [t("date"), escapeHtml((e.completed_at || "").slice(0, 10))],
       ])}
     </dl>
-    ${modelLink(e) ? `<p><a href="${escapeHtml(modelLink(e))}" target="_blank" rel="noreferrer">${escapeHtml(e.artifact?.source_id || "Hugging Face")}</a></p>` : ""}
+    ${modelLink(e) ? `<p><a class="hf-link" href="${escapeHtml(modelLink(e))}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a></p>` : ""}
     <p class="hash">${escapeHtml(e.artifact?.filename || "")}</p>
     <p class="hash">${escapeHtml(e.artifact?.hash || "")}</p>
   `;
@@ -689,7 +818,17 @@ function bind() {
     const btn = ev.target.closest("[data-open]");
     if (btn) openDrawer(btn.dataset.open);
   });
-  $("#compare-a").addEventListener("change", renderCompare);
+  $("#compare-type").addEventListener("change", (ev) => {
+    state.compareType = ev.target.value;
+    $("#compare-a").value = "";
+    $("#compare-b").value = "";
+    renderCompareSelects();
+    renderCompare();
+  });
+  $("#compare-a").addEventListener("change", () => {
+    renderCompareSelects();
+    renderCompare();
+  });
   $("#compare-b").addEventListener("change", renderCompare);
   $$("[data-close]").forEach((el) => el.addEventListener("click", () => { $("#drawer").hidden = true; }));
   document.addEventListener("keydown", (ev) => {
@@ -698,11 +837,12 @@ function bind() {
 }
 
 async function boot() {
+  applyI18n();
   bind();
   const res = await fetch("data/index.json", { cache: "no-store" });
   if (!res.ok) {
     $("#catalog-empty").hidden = false;
-    $("#catalog-empty").textContent = "No se pudo cargar el índice.";
+    $("#catalog-empty").textContent = t("load_fail");
     return;
   }
   state.index = await res.json();

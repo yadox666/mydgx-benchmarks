@@ -23,48 +23,52 @@
       </span>
     </a>
     <nav>
-      <a href="#catalog">Catálogo</a>
-      <a href="#leaders">Ranking</a>
-      <a href="#compare">Comparar</a>
-      <a href="#profiles">Perfiles</a>
+      <a href="#catalog" data-i18n="nav_catalog">Catálogo</a>
+      <a href="#leaders" data-i18n="nav_rank">Ranking</a>
+      <a href="#compare" data-i18n="nav_compare">Comparar</a>
+      <a href="#profiles" data-i18n="nav_profiles">Perfiles</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Catálogo comunitario · DGX Spark</p>
-        <h1>Resultados reales, listos para comparar</h1>
-        <p>Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.</p>
+        <p class="eyebrow" data-i18n="eyebrow">Catálogo comunitario · DGX Spark</p>
+        <h1 data-i18n="hero_title">Resultados reales, listos para comparar</h1>
+        <p data-i18n="hero_lede">Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.</p>
+        <a class="btn" href="https://github.com/yadox666/MyDGX" target="_blank" rel="noreferrer" data-i18n="github_btn">MyDGX en GitHub</a>
       </div>
+      <figure class="spark">
+        <img src="assets/spark.png" alt="NVIDIA DGX Spark" />
+      </figure>
       <dl class="stats" id="stats">
-        <div><dt>Entradas</dt><dd data-stat="entries">—</dd></div>
-        <div><dt>Texto</dt><dd data-stat="text">—</dd></div>
-        <div><dt>Imagen</dt><dd data-stat="image">—</dd></div>
-        <div><dt>Vídeo</dt><dd data-stat="video">—</dd></div>
-        <div><dt>Visión</dt><dd data-stat="vision">—</dd></div>
-        <div><dt>Audio</dt><dd data-stat="audio">—</dd></div>
+        <div><dt data-i18n="stat_entries">Entradas</dt><dd data-stat="entries">—</dd></div>
+        <div><dt data-i18n="family_text">Texto</dt><dd data-stat="text">—</dd></div>
+        <div><dt data-i18n="family_image">Imagen</dt><dd data-stat="image">—</dd></div>
+        <div><dt data-i18n="family_video">Vídeo</dt><dd data-stat="video">—</dd></div>
+        <div><dt data-i18n="family_vision">Visión</dt><dd data-stat="vision">—</dd></div>
+        <div><dt data-i18n="family_audio">Audio</dt><dd data-stat="audio">—</dd></div>
       </dl>
     </section>
 
     <section class="toolbar" id="catalog">
       <div class="filters" role="group" aria-label="Familia">
-        <button type="button" class="chip active" data-filter-family="all">Todos</button>
-        <button type="button" class="chip" data-filter-family="text">Texto</button>
-        <button type="button" class="chip" data-filter-family="image">Imagen</button>
-        <button type="button" class="chip" data-filter-family="video">Vídeo</button>
-        <button type="button" class="chip" data-filter-family="vision">Visión</button>
-        <button type="button" class="chip" data-filter-family="audio">Audio</button>
+        <button type="button" class="chip" data-filter-family="all" data-i18n="family_all">Todos</button>
+        <button type="button" class="chip active" data-filter-family="text" data-i18n="family_text">Texto</button>
+        <button type="button" class="chip" data-filter-family="image" data-i18n="family_image">Imagen</button>
+        <button type="button" class="chip" data-filter-family="video" data-i18n="family_video">Vídeo</button>
+        <button type="button" class="chip" data-filter-family="vision" data-i18n="family_vision">Visión</button>
+        <button type="button" class="chip" data-filter-family="audio" data-i18n="family_audio">Audio</button>
       </div>
       <label class="version-wrap">
-        Versión
-        <select id="version" aria-label="Versión del benchmark">
-          <option value="latest">Última de cada modelo</option>
+        <span data-i18n="version">Versión</span>
+        <select id="version" data-i18n-aria="version_aria">
+          <option value="latest" data-i18n="version_latest">Última de cada modelo</option>
         </select>
       </label>
       <label class="search-wrap">
         <span class="sr-only">Buscar</span>
-        <input id="search" type="search" placeholder="Buscar modelo, cuantización o GPU" autocomplete="off" />
+          <input id="search" type="search" data-i18n-placeholder="search" placeholder="Buscar modelo, cuantización o GPU" autocomplete="off" />
       </label>
     </section>
 
@@ -78,8 +82,8 @@
 
     <section id="leaders" class="leaders" aria-label="Mejores scores">
       <header>
-        <h2>Mejores de esta vista</h2>
-        <p id="leaders-note">Ordenados por score</p>
+        <h2 data-i18n="leaders_title">Mejores de esta vista</h2>
+        <p id="leaders-note" data-i18n="leaders_note">Ordenados por score</p>
       </header>
       <div class="leader-row" id="leader-row"></div>
     </section>
@@ -91,10 +95,11 @@
 
     <section id="compare" class="panel">
       <header>
-        <h2>Comparar</h2>
-        <p>Los dos modelos, con texto, ciberseguridad, herramientas, censura y el resto de protocolos.</p>
+        <h2 data-i18n="nav_compare">Comparar</h2>
+        <p data-i18n="compare_lede">Dos modelos del mismo tipo, con sus protocolos medidos.</p>
       </header>
       <div class="compare-pick">
+        <label><span data-i18n="compare_type">Tipo</span><select id="compare-type"></select></label>
         <label>A<select id="compare-a"></select></label>
         <label>B<select id="compare-b"></select></label>
       </div>
@@ -103,8 +108,8 @@
 
     <section id="profiles" class="panel">
       <header>
-        <h2>Perfil sugerido</h2>
-        <p>Punto de partida para MyDGX, a partir del catálogo.</p>
+        <h2 data-i18n="profile_title">Perfil sugerido</h2>
+        <p data-i18n="profile_lede">Punto de partida para MyDGX, a partir del catálogo.</p>
       </header>
       <ul class="reco-list" id="reco-list"></ul>
       <p class="empty" id="reco-empty" hidden>Aún no hay recomendaciones.</p>
@@ -120,7 +125,7 @@
   </aside>
 
   <footer class="foot">
-    <p>Datos sanitizados · sin media de probes · <span id="generated-at"></span></p>
+    <p><span data-i18n="footer">Datos sanitizados · sin media de probes</span> · <span id="generated-at"></span></p>
     <a href="https://github.com/yadox666/mydgx-benchmarks">GitHub</a>
   </footer>
   <script src="assets/app.js" type="module"></script>

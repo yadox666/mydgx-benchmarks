@@ -699,8 +699,8 @@ table.mini td:last-child { text-align: right; font-weight: 650; }
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 12px;
-  align-items: center;
-  padding: 10px;
+  align-items: start;
+  padding: 12px;
   border-radius: 12px;
   background: var(--surface-soft);
 }
@@ -712,7 +712,15 @@ table.mini td:last-child { text-align: right; font-weight: 650; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.recipe-metrics div { min-width: 0; }
+.recipe-metrics div { min-width: 0; padding: 8px 10px; border-radius: 10px; background: var(--surface); }
+.recipe-model-note { margin: 6px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.45; }
+.recipe-facts { margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px 12px; }
+.recipe-facts div { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.recipe-facts dt { color: var(--text-muted); font-size: 11px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.recipe-facts dd { margin: 0; overflow: hidden; font-size: 13px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.recipe-files-label { margin: 10px 0 4px; color: var(--text-muted); font-size: 11px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
+.recipe-files { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.recipe-files li { display: block; padding: 0; background: transparent; color: var(--text-secondary); font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .recipe-metrics small { display: block; color: var(--text-muted); font-size: 11px; font-weight: 650; }
 .recipe-metrics b { display: block; margin-top: 1px; font-size: 14px; }
 .recipe-actions {

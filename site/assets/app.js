@@ -15,7 +15,21 @@ const STR = {
     recipes_open: "Ver ficha",
     recipes_json: "Descargar JSON",
     recipes_unmeasured: "Sin ficha en el catálogo",
-    recipes_ctx: "contexto",
+    recipes_ctx: "Contexto",
+    recipes_alias: "Alias",
+    recipes_sampling: "Muestreo",
+    recipes_flash: "Flash Attention",
+    recipes_parallel: "Paralelo",
+    recipes_model_mem: "Memoria del modelo",
+    recipes_steps: "Pasos",
+    recipes_speed: "Tiempo",
+    recipes_precision: "Precisión",
+    recipes_files: "Archivos",
+    recipes_main: "Principal",
+    recipes_yes: "Sí",
+    recipes_no: "No",
+    recipes_gated: "Acceso restringido",
+    recipes_seconds: "{n} s",
     cat_text: "Texto", cat_code: "Código", cat_vision: "Visión", cat_embeddings: "Embeddings",
     cat_image: "Imagen", cat_video: "Vídeo", cat_audio: "Voz / audio", cat_privacy: "Privacidad",
     eyebrow: "Catálogo comunitario · DGX Spark",
@@ -72,7 +86,21 @@ const STR = {
     recipes_open: "Open card",
     recipes_json: "Download JSON",
     recipes_unmeasured: "No catalog card",
-    recipes_ctx: "context",
+    recipes_ctx: "Context",
+    recipes_alias: "Alias",
+    recipes_sampling: "Sampling",
+    recipes_flash: "Flash Attention",
+    recipes_parallel: "Parallel",
+    recipes_model_mem: "Model memory",
+    recipes_steps: "Steps",
+    recipes_speed: "Time",
+    recipes_precision: "Precision",
+    recipes_files: "Files",
+    recipes_main: "Primary",
+    recipes_yes: "Yes",
+    recipes_no: "No",
+    recipes_gated: "Gated download",
+    recipes_seconds: "{n} s",
     cat_text: "Text", cat_code: "Code", cat_vision: "Vision", cat_embeddings: "Embeddings",
     cat_image: "Image", cat_video: "Video", cat_audio: "Voice / audio", cat_privacy: "Privacy",
     eyebrow: "Community catalog · DGX Spark",
@@ -1052,26 +1080,115 @@ function catalogForRecipeModel(model) {
   return primaryEntry(ranked[0]);
 }
 
-function recipeModelHtml(model) {
+const PROFILE_MODELS = {
+  "flux3-klein": {
+    license: "FLUX Kommunity", size_gb: 11, seconds: 8, steps: 16, precision: "int8", gated: true,
+    es: "Muy versátil en estilos. Repositorio con acceso restringido: acepta la licencia y configura el token de Hugging Face.",
+    en: "Very versatile across styles. Gated repository: accept the license and set a Hugging Face token.",
+  },
+  "flux-3-image-klein": {
+    license: "FLUX Kommunity", size_gb: 11, seconds: 8, steps: 16, precision: "int8", gated: true,
+    es: "Muy versátil en estilos. Repositorio con acceso restringido: acepta la licencia y configura el token de Hugging Face.",
+    en: "Very versatile across styles. Gated repository: accept the license and set a Hugging Face token.",
+  },
+  "qwen-image-turbo": {
+    license: "Qwen Research", size_gb: 17.3, seconds: 10, steps: 8, precision: "int8",
+    es: "El de más detalle y buen texto en titulares. Licencia solo para investigación y uso no comercial.",
+    en: "The most detail and good headline text. Research and non-commercial use only.",
+  },
+  "qwen-image-2.1-turbo": {
+    license: "Qwen Research", size_gb: 17.3, seconds: 10, steps: 8, precision: "int8",
+    es: "El de más detalle y buen texto en titulares. Licencia solo para investigación y uso no comercial.",
+    en: "The most detail and good headline text. Research and non-commercial use only.",
+  },
+  "privacy-filter": {
+    license: "Apache-2.0", size_gb: 2.8,
+    es: "Detecta y oculta datos personales en texto. No ocupa un hueco de modelo, así que cabe junto a otros perfiles.",
+    en: "Detects and masks personal data in text. It does not take a model slot, so it runs next to other profiles.",
+  },
+};
+
+function profileCard(model) {
+  return PROFILE_MODELS[model.model_alias] || PROFILE_MODELS[model.model_ref] || null;
+}
+
+function recipeFiles(model) {
+  const comfy = model.comfyui?.files || [];
+  if (comfy.length) {
+    return comfy.map((file) => {
+      const name = String(file.filename || "").split("/").pop();
+      return file.folder ? `${file.folder}/${name}` : name;
+    }).filter(Boolean);
+  }
+  return [recipeModelFile(model), model.draft_filename].filter(Boolean);
+}
+
+function recipeSampling(model) {
+  if (model.temperature == null || model.temperature === "") return "";
+  return [
+    `T ${model.temperature}`,
+    model.top_p != null ? `top_p ${model.top_p}` : "",
+    model.top_k != null ? `top_k ${model.top_k}` : "",
+    model.min_p ? `min_p ${model.min_p}` : "",
+    model.repeat_penalty && model.repeat_penalty !== 1 ? `repeat ${model.repeat_penalty}` : "",
+  ].filter(Boolean).join(" · ");
+}
+
+function recipeFactsHtml(pairs) {
+  const cells = pairs
+    .filter(([, value]) => value != null && value !== "")
+    .map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd title="${escapeHtml(value)}">${escapeHtml(value)}</dd></div>`)
+    .join("");
+  return cells ? `<dl class="recipe-facts">${cells}</dl>` : "";
+}
+
+function recipeModelHtml(model, primary) {
   const entry = catalogForRecipeModel(model);
+  const card = profileCard(model);
   const name = recipeModelName(model);
-  const quant = recipeQuant(model) || (entry ? quantLabel(entry) : "");
-  const ctx = Number(model.context_size) >= 1024 ? `${Math.round(model.context_size / 1024)}K ${t("recipes_ctx")}` : "";
-  const kv = model.cache_type_k ? `KV ${model.cache_type_k}` : "";
-  const spec = model.spec_type === "draft-mtp" ? "MTP" : model.spec_type || "";
-  const size = entry ? fmtBytes(entry.artifact?.size_bytes) : "";
-  const bits = [quant, ctx, kv, spec, model.engine, size].filter(Boolean).join(" · ");
-  const metrics = entry ? metricsOf(entry).slice(0, 3) : [];
+  const quant = recipeQuant(model) || (entry ? quantLabel(entry) : "") || card?.precision || "";
   const repo = model.model_repo || (model.comfyui?.files || [])[0]?.repo || "";
   const link = repo.includes("/") ? `https://huggingface.co/${repo}` : "";
-  const open = entry ? `<button type="button" data-open="${escapeHtml(entry.id)}">${escapeHtml(t("recipes_open"))}</button>` : `<span class="pill">${escapeHtml(t("recipes_unmeasured"))}</span>`;
+  const metrics = entry ? metricsOf(entry).slice(0, 4) : [];
+  const memoryMb = Number(model.estimated_memory_mb || 0);
+  const files = recipeFiles(model);
+  const note = card ? (card[LANG] || card.en || card.es) : "";
+  const spec = model.spec_type === "draft-mtp" ? (model.draft_filename || "MTP") : (model.spec_type || "");
+  const facts = recipeFactsHtml([
+    [t("recipes_alias"), model.model_alias || ""],
+    [t("engine"), model.engine || entry?.runtime?.engine || ""],
+    [t("params"), entry ? paramLine(entry) : ""],
+    [t("size"), entry ? fmtBytes(entry.artifact?.size_bytes) : (card?.size_gb ? `${card.size_gb} GB` : "")],
+    [t("license"), entry?.artifact?.license || card?.license || ""],
+    [t("languages"), entry?.artifact?.languages || ""],
+    [t("base"), entry?.artifact?.base_model || ""],
+    [t("recipes_ctx"), Number(model.context_size) >= 1024 ? `${Math.round(model.context_size / 1024)}K` : ""],
+    ["KV", model.cache_type_k && model.cache_type_v ? `${model.cache_type_k} / ${model.cache_type_v}` : (model.cache_type_k || "")],
+    ["MTP", spec],
+    [t("recipes_sampling"), recipeSampling(model)],
+    [t("recipes_flash"), typeof model.flash_attention === "boolean" ? (model.flash_attention ? t("recipes_yes") : t("recipes_no")) : ""],
+    [t("recipes_parallel"), model.parallel ? String(model.parallel) : ""],
+    [t("recipes_model_mem"), memoryMb > 0 ? `${(memoryMb / 1024).toLocaleString(LANG === "es" ? "es" : "en", { maximumFractionDigits: 1 })} GiB` : ""],
+    [t("peak_mem"), entry?.summary?.resources?.max_memory_bytes ? fmtGb(entry.summary.resources.max_memory_bytes) : ""],
+    [t("recipes_steps"), card?.steps ? String(card.steps) : ""],
+    [t("recipes_speed"), card?.seconds ? t("recipes_seconds").replace("{n}", card.seconds) : ""],
+    [t("recipes_precision"), card?.precision || ""],
+    [t("recipes_gated"), card?.gated ? t("recipes_yes") : ""],
+  ]);
   return `<li>
     ${entry ? ring(entry.score) : `<div class="score-ring" style="--score:0deg"><strong>—</strong></div>`}
     <div>
       <h4>${escapeHtml(name)}</h4>
       ${uncensoredMark(entry || { artifact: { name, source_id: repo, filename: recipeModelFile(model) } })}
-      <div class="meta-row">${bits ? `<span class="pill">${escapeHtml(bits)}</span>` : ""}${entry?.artifact?.license ? `<span class="pill">${escapeHtml(entry.artifact.license)}</span>` : ""}${open}</div>
+      <div class="meta-row">
+        ${primary ? `<span class="pill ok">${escapeHtml(t("recipes_main"))}</span>` : ""}
+        ${quant ? `<span class="pill">${escapeHtml(quant)}</span>` : ""}
+        ${entry ? `<button type="button" data-open="${escapeHtml(entry.id)}">${escapeHtml(t("recipes_open"))}</button>` : ""}
+      </div>
+      ${note ? `<p class="recipe-model-note">${escapeHtml(note)}</p>` : ""}
       ${metrics.length ? `<div class="recipe-metrics">${metrics.map((metric) => `<div><small>${escapeHtml(metric.label)}</small><b>${escapeHtml(metric.text)}</b></div>`).join("")}</div>` : ""}
+      ${facts}
+      ${files.length ? `<p class="recipe-files-label">${escapeHtml(t("recipes_files"))}</p><ul class="recipe-files">${files.map((file) => `<li>${escapeHtml(file)}</li>`).join("")}</ul>` : ""}
       ${link ? `<a class="hf-link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer">${escapeHtml(t("hf"))}</a>` : ""}
     </div>
   </li>`;
@@ -1123,7 +1240,7 @@ function renderRecipes() {
       </header>
       <p class="recipe-desc">${escapeHtml(recipeText(recipe.description) || recipe.source || "")}</p>
       ${note ? `<p class="recipe-note"><b>v${escapeHtml(recipe.version || 1)}</b> · ${escapeHtml(note)}</p>` : ""}
-      <ul class="recipe-models">${models.map(recipeModelHtml).join("")}</ul>
+      <ul class="recipe-models">${models.map((model, index) => recipeModelHtml(model, index === 0)).join("")}</ul>
       <div class="recipe-actions">
         <button type="button" data-recipe-download="${escapeHtml(recipe.id)}">${escapeHtml(t("recipes_json"))}</button>
       </div>

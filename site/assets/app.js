@@ -50,6 +50,10 @@ const STR = {
     spec_math: "Matemáticas", spec_medical: "Medicina", spec_legal: "Derecho", spec_translation: "Traducción", spec_writing: "Escritura creativa",
     version: "Versión", version_aria: "Versión del benchmark", version_latest: "Última de cada modelo", version_older: "anterior",
     search: "Buscar modelo, cuantización o GPU",
+    search_label: "Buscar",
+    search_clear: "Limpiar búsqueda",
+    search_one: "{n} resultado",
+    search_many: "{n} resultados",
     leaders_title: "Mejores de esta vista", leaders_note: "Ordenados por score",
     compare_lede: "Dos modelos del mismo tipo, con sus protocolos medidos.",
     compare_type: "Tipo", compare_category: "Categoría", choose_model: "Elegir modelo",
@@ -128,6 +132,10 @@ const STR = {
     spec_math: "Math", spec_medical: "Medicine", spec_legal: "Law", spec_translation: "Translation", spec_writing: "Creative writing",
     version: "Version", version_aria: "Benchmark version", version_latest: "Latest of each model", version_older: "older",
     search: "Search model, quantization or GPU",
+    search_label: "Search",
+    search_clear: "Clear search",
+    search_one: "{n} result",
+    search_many: "{n} results",
     leaders_title: "Best in this view", leaders_note: "Sorted by score",
     compare_lede: "Two models of the same type, with the protocols that were measured.",
     compare_type: "Type", compare_category: "Category", choose_model: "Choose a model",
@@ -1299,8 +1307,26 @@ function renderRecipes() {
   }).join("");
 }
 
+function syncSearch() {
+  const box = $("#scoring");
+  const clear = $("#search-clear");
+  const query = state.query.trim();
+  if (clear) clear.hidden = !query;
+  if (!box) return;
+  if (!query) {
+    box.classList.remove("search-active", "search-empty");
+    delete box.dataset.count;
+    return;
+  }
+  const count = modelCards(filtered()).length;
+  box.classList.add("search-active");
+  box.classList.toggle("search-empty", count === 0);
+  box.dataset.count = t(count === 1 ? "search_one" : "search_many").replace("{n}", String(count));
+}
+
 function paint() {
   renderSpecialtyFilters();
+  syncSearch();
   const groups = modelCards(filtered());
   const rows = groups.map(primaryEntry);
   renderChart(rows);
@@ -1327,6 +1353,20 @@ function bind() {
   });
   $("#search").addEventListener("input", (ev) => {
     state.query = ev.target.value;
+    paint();
+  });
+  $("#search").addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape" || !state.query) return;
+    ev.stopPropagation();
+    state.query = "";
+    ev.currentTarget.value = "";
+    paint();
+  });
+  $("#search-clear")?.addEventListener("click", () => {
+    state.query = "";
+    const input = $("#search");
+    input.value = "";
+    input.focus();
     paint();
   });
   $("#version").addEventListener("change", (ev) => {

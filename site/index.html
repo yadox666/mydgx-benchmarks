@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@450;550;650;750&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="assets/app.css?v=catalog-link" />
+  <link rel="stylesheet" href="assets/app.css?v=search-box2" />
 </head>
 <body>
   <header class="top">
@@ -55,6 +55,13 @@
     </section>
 
     <section class="toolbar" id="filters">
+      <label class="search-wrap" id="scoring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="sr-only" data-i18n="search_label">Buscar</span>
+        <input id="search" type="search" data-i18n-placeholder="search" placeholder="Buscar modelo, cuantización o GPU" autocomplete="off" />
+        <button type="button" id="search-clear" hidden data-i18n-aria="search_clear" aria-label="Limpiar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </label>
+      <div class="toolbar-row">
       <div class="filters" role="group" aria-label="Familia">
         <button type="button" class="chip" data-filter-family="all" data-i18n="family_all">Todos</button>
         <button type="button" class="chip active" data-filter-family="text" data-i18n="family_text">Texto</button>
@@ -71,10 +78,7 @@
           <option value="latest" data-i18n="version_latest">Última de cada modelo</option>
         </select>
       </label>
-      <label class="search-wrap">
-        <span class="sr-only">Buscar</span>
-          <input id="search" type="search" data-i18n-placeholder="search" placeholder="Buscar modelo, cuantización o GPU" autocomplete="off" />
-      </label>
+      </div>
     </section>
 
     <div class="section-split" id="ranking">
@@ -151,6 +155,6 @@
     <p><span data-i18n="footer">Datos sanitizados · sin media de probes</span> · <span id="generated-at"></span></p>
     <a href="https://github.com/yadox666/mydgx-benchmarks">GitHub</a>
   </footer>
-  <script src="assets/app.js?v=catalog-link" type="module"></script>
+  <script src="assets/app.js?v=search-box2" type="module"></script>
 </body>
 </html>

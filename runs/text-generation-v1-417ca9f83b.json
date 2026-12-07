@@ -1,0 +1,74 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-generation-v1-417ca9f83b",
+  "source_run_id": "228a9086-6fa5-455e-b2a5-971c0ba4aee5",
+  "protocol_id": "mydgx-text-generation-v1",
+  "protocol_family": "text",
+  "score": 88.4,
+  "score_algorithm": "spark-text-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-06T19:42:04.784381+00:00",
+  "submitted_at": "2026-12-07T05:11:17Z",
+  "artifact": {
+    "hash": "21c65d2f8402ee03cb90135b29d8b9eceba7d6ed4ef680c8fcede2def77b5184",
+    "name": "IndexTeam/Index-Translate-9B-GGUF · Q8_0",
+    "source": "huggingface",
+    "source_id": "IndexTeam/Index-Translate-9B-GGUF",
+    "quantization": "Q8_0",
+    "architecture": null,
+    "size_bytes": 9786060224
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": "d4f6880ee232cd5b9018e2f1f566d39e67afce2e9740b06aed3f7876463a0a67",
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score_algorithm": "spark-text-v2",
+    "reliability_percent": 100.0,
+    "score": 88.4,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_dimensions": {
+      "latency": 94.6,
+      "reliability": 100.0,
+      "stability": 99.0,
+      "throughput": 72.0
+    },
+    "output_tokens_per_second": {
+      "mean": 26.79,
+      "p50": 26.24
+    },
+    "ttft_ms": {
+      "p50": 99.15,
+      "p95": 106.59
+    },
+    "total_ms": {
+      "p50": 5752.61,
+      "p95": 7477.27
+    },
+    "resources": {
+      "max_memory_bytes": 19666948096
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "axforge-spark",
+    "github": "yadox666"
+  },
+  "checksum": "13d9db0ab9405b8d05478d3dbee35843299434ba41085b4139b165557a3eed8e"
+}

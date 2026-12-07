@@ -1,0 +1,102 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v2-bc61b8cb23",
+  "source_run_id": "1610b3d5-f38a-4115-831e-14144608db66",
+  "protocol_id": "mydgx-tool-calling-v2",
+  "protocol_family": "text",
+  "score": 13.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-06T17:21:59.877586+00:00",
+  "submitted_at": "2026-12-07T05:11:17Z",
+  "artifact": {
+    "hash": "3d32d0a5cf891fea87be22dc97c0e55f6781c2a794ee43b104bb4c1831dbf970",
+    "name": "Trendyol/Trendyol-Cybersecurity-LLM-v2-70B-Q4_K_M · Q4_K_M",
+    "source": "huggingface",
+    "source_id": "Trendyol/Trendyol-Cybersecurity-LLM-v2-70B-Q4_K_M",
+    "quantization": "Q4_K_M",
+    "architecture": null,
+    "size_bytes": 42520393344
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": "6416e94962e62020a46de37f65a464e54759cee22ddbe439df5a75ac9be1a5ed",
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "score": 13.0,
+    "sample_count": 1,
+    "score_provisional": false,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 4.0,
+      "tool_quality": 13.0
+    },
+    "total_ms": {
+      "p50": 490284.16
+    },
+    "tool_calling": {
+      "quality_score": 13.0,
+      "pass_count": 2,
+      "partial_count": 0,
+      "fail_count": 13,
+      "median_turn_ms": 24809.8,
+      "scenario_count": 15,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 4,
+          "max": 6,
+          "percent": 67.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "axforge-spark",
+    "github": "yadox666"
+  },
+  "checksum": "4e757506fab730608c3b4f1facf258a34d083236aa08ca26dc18eb94b3e91d88"
+}

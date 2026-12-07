@@ -1,0 +1,102 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v2-2c76beb125",
+  "source_run_id": "4650cf00-065a-4208-aeec-73699fb6b668",
+  "protocol_id": "mydgx-tool-calling-v2",
+  "protocol_family": "text",
+  "score": 100.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-06T16:46:23.834230+00:00",
+  "submitted_at": "2026-12-07T05:11:18Z",
+  "artifact": {
+    "hash": "84949f1c48b4f200333bf7b09add2cff67e4f1fe68b092f304d191cbbc4a3cda",
+    "name": "NEW - Cybersecurity · Coding",
+    "source": "huggingface",
+    "source_id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF",
+    "quantization": "UD-Q5_K_XL",
+    "architecture": null,
+    "size_bytes": 26592531456
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": "b996d6ff86aa4da326ca7f756986f464a16d6b90b364076fd9d5d7696b32a272",
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "score": 100.0,
+    "sample_count": 1,
+    "score_provisional": false,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 74.0,
+      "tool_quality": 100.0
+    },
+    "total_ms": {
+      "p50": 70303.4
+    },
+    "tool_calling": {
+      "quality_score": 100.0,
+      "pass_count": 15,
+      "partial_count": 0,
+      "fail_count": 0,
+      "median_turn_ms": 1495.1,
+      "scenario_count": 15,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "axforge-spark",
+    "github": "yadox666"
+  },
+  "checksum": "b2ef5ae5596f999e5246bbe54c2af25bf12b186691b8591a5668a4dd6db0e45d"
+}

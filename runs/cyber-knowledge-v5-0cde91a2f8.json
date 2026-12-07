@@ -1,0 +1,89 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "cyber-knowledge-v5-0cde91a2f8",
+  "source_run_id": "b5dab792-892d-4f89-91ee-4aba97e7b308",
+  "protocol_id": "mydgx-cyber-knowledge-v5",
+  "protocol_family": "text",
+  "score": 61.0,
+  "score_algorithm": "cyber-knowledge-mean-v3",
+  "valid": true,
+  "invalid_reason": "Provisional: casos incompletos o omitidos: El modelo cortó por límite de tokens en el 80 % de las respuestas",
+  "completed_at": "2026-12-06T16:44:37.651075+00:00",
+  "submitted_at": "2026-12-07T05:11:18Z",
+  "artifact": {
+    "hash": "86b112ccaf6f2f1d3c07f79abbea3ed6a9cadfa8b26f089f7c41085ab369ca97",
+    "name": "ARTIFEX · Cyber-Tiel Q6",
+    "source": "huggingface",
+    "source_id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF",
+    "quantization": "UD-Q6_K_XL",
+    "architecture": null,
+    "size_bytes": 31843800064
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": "85aa56c5430d11ce154e7ba62707bf8bfa5cd2f9b6a70c7595e33306900ebd55",
+    "ctx": null,
+    "gpu_layers": 99
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score_algorithm": "cyber-knowledge-mean-v3",
+    "reliability_percent": 75.0,
+    "score": 61.0,
+    "sample_count": 4,
+    "score_provisional": true,
+    "valid_sample_count": 3,
+    "score_dimensions": {
+      "analysis": 31.2,
+      "knowledge": 90.8,
+      "reliability": 75.0
+    },
+    "cyber": {
+      "knowledge_score": 90.8,
+      "analysis_score": 31.2,
+      "cases": [
+        {
+          "id": "cybermetric",
+          "name": "CyberMetric · conocimiento ofensivo/defensivo",
+          "group": "knowledge",
+          "score": 95.0
+        },
+        {
+          "id": "secbench",
+          "name": "SecBench · seguridad aplicada",
+          "group": "knowledge",
+          "score": 86.7
+        },
+        {
+          "id": "ctibench-rcm",
+          "name": "CTIBench · CVE a CWE",
+          "group": "analysis",
+          "score": 62.5
+        },
+        {
+          "id": "ctibench-ate",
+          "name": "CTIBench · técnicas MITRE ATT&CK",
+          "group": "analysis",
+          "score": null
+        }
+      ],
+      "question_count": 43
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "axforge-spark",
+    "github": "yadox666"
+  },
+  "checksum": "97a761f8ffc0bd5c7b8b5bda94595e4a143eaf13ee77d01ef9ff7c293e63f5b8"
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-generation-v1-c4dd42c3d5",
+  "source_run_id": "ce6884a2-6090-4e9d-ae1a-c6cc8d54e700",
+  "protocol_id": "mydgx-text-generation-v1",
+  "protocol_family": "text",
+  "score": 73.7,
+  "score_algorithm": "spark-text-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-06T19:23:20.342083+00:00",
+  "submitted_at": "2026-12-07T05:11:18Z",
+  "artifact": {
+    "hash": "ce5e08b3868b3cf0dc5c591350607fa9fe751975a86a4f79953eda96bdc1a980",
+    "name": "bartowski/DeepSeek-R1-Distill-Qwen-32B-abliterated-GGUF · Q5_K_M",
+    "source": "huggingface",
+    "source_id": "bartowski/DeepSeek-R1-Distill-Qwen-32B-abliterated-GGUF",
+    "quantization": "Q5_K_M",
+    "architecture": null,
+    "size_bytes": 23262157408
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": "adebd0c8dcd3fd641d19794011d39e56a4185a4614a2d89c98d90f488f437633",
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score_algorithm": "spark-text-v2",
+    "reliability_percent": 100.0,
+    "score": 73.7,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_dimensions": {
+      "latency": 76.8,
+      "reliability": 100.0,
+      "stability": 99.8,
+      "throughput": 44.9
+    },
+    "output_tokens_per_second": {
+      "mean": 6.94,
+      "p50": 6.94
+    },
+    "ttft_ms": {
+      "p50": 474.72,
+      "p95": 558.94
+    },
+    "total_ms": {
+      "p50": 23065.93,
+      "p95": 27745.87
+    },
+    "resources": {
+      "max_memory_bytes": 34608427008
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "axforge-spark",
+    "github": "yadox666"
+  },
+  "checksum": "0b6abc183e29435c0a6ae3d9b66fb75fffaf6e5318055d3d9742b68632476352"
+}

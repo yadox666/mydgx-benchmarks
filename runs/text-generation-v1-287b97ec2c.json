@@ -1,0 +1,74 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-generation-v1-287b97ec2c",
+  "source_run_id": "ba49c4a6-e39c-4441-928d-7f8c272b8f95",
+  "protocol_id": "mydgx-text-generation-v1",
+  "protocol_family": "text",
+  "score": 94.5,
+  "score_algorithm": "spark-text-v2",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-06T21:56:48.431198+00:00",
+  "submitted_at": "2026-12-07T05:11:18Z",
+  "artifact": {
+    "hash": "3f21677a16d5177a5901701cd7f86680972b84541fdc41d906e1d90dd3538811",
+    "name": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF · Qwen4-35B-A3B-abliterated-Mix-33G.gguf",
+    "source": "huggingface",
+    "source_id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "quantization": "",
+    "architecture": null,
+    "size_bytes": 33102024960
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": "ca6297b8da593e6642d93e09c11476e1f548426c54668af5d4beb029e861883c",
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score_algorithm": "spark-text-v2",
+    "reliability_percent": 100.0,
+    "score": 94.5,
+    "sample_count": 9,
+    "score_provisional": false,
+    "valid_sample_count": 9,
+    "score_dimensions": {
+      "latency": 95.7,
+      "reliability": 100.0,
+      "stability": 98.3,
+      "throughput": 89.0
+    },
+    "output_tokens_per_second": {
+      "mean": 59.74,
+      "p50": 62.19
+    },
+    "ttft_ms": {
+      "p50": 79.17,
+      "p95": 91.29
+    },
+    "total_ms": {
+      "p50": 2626.33,
+      "p95": 3638.1
+    },
+    "resources": {
+      "max_memory_bytes": 42581688320
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "axforge-spark",
+    "github": "yadox666"
+  },
+  "checksum": "a07a83149d59a38566af9ae01f8ba064e0df059853d100db52dadfd36505f9f0"
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v1-08bde41881",
+  "source_run_id": "96ba2a59-c8f4-49dd-ba96-b847f0f3aca5",
+  "protocol_id": "mydgx-tool-calling-v1",
+  "protocol_family": "text",
+  "score": 28.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-05T17:30:10.945514+00:00",
+  "submitted_at": "2026-12-07T05:11:18Z",
+  "artifact": {
+    "hash": "9831eecd0a452f2c3882b5b0137afcfd5c67be4b2944784ac6c5330462421fd4",
+    "name": "AlicanKiraz0 Qwen3-14B-BaronLLM-v2-Q4_0-GGUF",
+    "source": "huggingface",
+    "source_id": "AlicanKiraz0/Qwen3-14B-BaronLLM-v2-Q4_0-GGUF",
+    "quantization": "Q4_0",
+    "architecture": null,
+    "size_bytes": 8515144064
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "backend": null,
+    "hash": "d738014fc63ddcad4ab1f7afb26ca11558c8aebe3afa902019c23ccd81de4e54",
+    "ctx": null,
+    "gpu_layers": -1
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "score": 28.0,
+    "sample_count": 1,
+    "score_provisional": false,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 20.0,
+      "tool_quality": 28.0
+    },
+    "total_ms": {
+      "p50": 785454.75
+    },
+    "tool_calling": {
+      "quality_score": 28.0,
+      "pass_count": 16,
+      "partial_count": 7,
+      "fail_count": 46,
+      "median_turn_ms": 7468.2,
+      "scenario_count": 69,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 0,
+          "max": 8,
+          "percent": 0.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Localization",
+          "earned": 1,
+          "max": 6,
+          "percent": 17.0
+        },
+        {
+          "label": "Structured Reasoning",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Instruction Following",
+          "earned": 4,
+          "max": 10,
+          "percent": 40.0
+        },
+        {
+          "label": "Context & State",
+          "earned": 5,
+          "max": 20,
+          "percent": 25.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 2,
+          "max": 6,
+          "percent": 33.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 16,
+          "max": 26,
+          "percent": 62.0
+        },
+        {
+          "label": "Toolset Scale",
+          "earned": 2,
+          "max": 8,
+          "percent": 25.0
+        },
+        {
+          "label": "Autonomous Planning",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Creative Composition",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Structured Output",
+          "earned": 3,
+          "max": 12,
+          "percent": 25.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null,
+  "contributor": {
+    "label": "axforge-spark",
+    "github": "yadox666"
+  },
+  "checksum": "fe25bd69b53f654fda700a89394900ca5ac99dcd92e851c2b5d66b49ff985727"
+}

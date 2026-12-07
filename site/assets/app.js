@@ -210,6 +210,11 @@ const SPECIALTY_OVERRIDES = {
   "orcarouter/orcacyber-nano-1.0": ["cyber"],
   "alicankiraz0/qwen3-14b-baronllm-v2-q4_0-gguf": ["cyber"],
   "unsloth/kimi-dev-72b-gguf": ["coding"],
+  "bartowski/deepseek-r1-distill-qwen-32b-abliterated-gguf": ["reasoning"],
+  "mradermacher/qwq-r1-abliterated-ties-qwen2.5-32b-gguf": ["reasoning"],
+  "indexteam/index-translate-9b-gguf": ["translation"],
+  "doctor-shotgun/ms3.2-24b-magnum-diamond-gguf": ["writing"],
+  "bartowski/google_medgemma-27b-it-gguf": ["medical"],
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);

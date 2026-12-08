@@ -1,0 +1,94 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v2-0fede48296",
+  "source_run_id": "a6231bf6-a050-4d69-85a7-59557ee84457",
+  "protocol_id": "mydgx-tool-calling-v2",
+  "protocol_family": "text",
+  "score": 70.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-07T16:56:05.290140+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "813476761589e4df08d6ff5d969475a37b4671e1b6159a82c438529bd4e838cb",
+    "name": "moonshotai_Kimi-Linear-48B-A3B-Instruct-Q6_K_L.gguf",
+    "source": "huggingface",
+    "source_id": "bartowski/moonshotai_Kimi-Linear-48B-A3B-Instruct-GGUF",
+    "quantization": "Q6_K_L",
+    "architecture": null,
+    "size_bytes": 40643057568,
+    "filename": "moonshotai_Kimi-Linear-48B-A3B-Instruct-Q6_K_L.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 70.0,
+    "score_provisional": false,
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 1,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 75.0,
+      "tool_quality": 70.0
+    },
+    "total_ms": {
+      "p50": 57181.58
+    },
+    "tool_calling": {
+      "quality_score": 70.0,
+      "pass_count": 9,
+      "partial_count": 3,
+      "fail_count": 3,
+      "median_turn_ms": 1457.3,
+      "scenario_count": 15,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 5,
+          "max": 6,
+          "percent": 83.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 4,
+          "max": 6,
+          "percent": 67.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 4,
+          "max": 6,
+          "percent": 67.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 5,
+          "max": 6,
+          "percent": 83.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 3,
+          "max": 6,
+          "percent": 50.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null
+}

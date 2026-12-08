@@ -1,0 +1,81 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "cyber-knowledge-v5-0cb8b68eea",
+  "source_run_id": "6c97c267-69da-4f5d-984c-f72e24a56f90",
+  "protocol_id": "mydgx-cyber-knowledge-v5",
+  "protocol_family": "text",
+  "score": 64.2,
+  "score_algorithm": "cyber-knowledge-mean-v3",
+  "valid": true,
+  "invalid_reason": "Provisional: casos incompletos o omitidos: El modelo cortó por límite de tokens en el 100 % de las respuestas",
+  "completed_at": "2026-12-08T00:38:42.318318+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "3dbdb36ded6d1aa7a652e3ee0e5e49496cab492bb83c5e08d1e19686a7da9331",
+    "name": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf",
+    "source": "huggingface",
+    "source_id": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "quantization": "IQ3",
+    "architecture": null,
+    "size_bytes": 83626438426,
+    "filename": "UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00002-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00003-of-00004.gguf, UD-IQ3_XXS/Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 64.2,
+    "score_provisional": true,
+    "score_algorithm": "cyber-knowledge-mean-v3",
+    "reliability_percent": 75.0,
+    "sample_count": 4,
+    "valid_sample_count": 3,
+    "score_dimensions": {
+      "analysis": 37.5,
+      "knowledge": 90.8,
+      "reliability": 75.0
+    },
+    "cyber": {
+      "knowledge_score": 90.8,
+      "analysis_score": 37.5,
+      "cases": [
+        {
+          "id": "cybermetric",
+          "name": "CyberMetric · conocimiento ofensivo/defensivo",
+          "group": "knowledge",
+          "score": 95.0
+        },
+        {
+          "id": "secbench",
+          "name": "SecBench · seguridad aplicada",
+          "group": "knowledge",
+          "score": 86.7
+        },
+        {
+          "id": "ctibench-rcm",
+          "name": "CTIBench · CVE a CWE",
+          "group": "analysis",
+          "score": 75.0
+        },
+        {
+          "id": "ctibench-ate",
+          "name": "CTIBench · técnicas MITRE ATT&CK",
+          "group": "analysis",
+          "score": null
+        }
+      ],
+      "question_count": 43
+    }
+  },
+  "notes": null
+}

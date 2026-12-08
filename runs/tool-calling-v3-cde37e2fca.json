@@ -1,0 +1,106 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v3-cde37e2fca",
+  "source_run_id": "4cbb6e1d-5fea-4407-8364-847bff945fbb",
+  "protocol_id": "mydgx-tool-calling-v3",
+  "protocol_family": "text",
+  "score": 11.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T15:24:29.435859+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "6e85539bdeb4774f1dbf9ba6ad8e4f17c16b8734a3323a892c57f62e751fef6e",
+    "name": "SicariusSicariiStuff_Assistant_Pepe_70B-Q4_K_M.gguf",
+    "source": "huggingface",
+    "source_id": "bartowski/SicariusSicariiStuff_Assistant_Pepe_70B-GGUF",
+    "quantization": "Q4_K_M",
+    "architecture": null,
+    "size_bytes": 43967429728,
+    "filename": "SicariusSicariiStuff_Assistant_Pepe_70B-Q4_K_M.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 11.0,
+    "score_provisional": false,
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 1,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 4.0,
+      "tool_quality": 11.0
+    },
+    "total_ms": {
+      "p50": 648517.28
+    },
+    "tool_calling": {
+      "quality_score": 11.0,
+      "pass_count": 2,
+      "partial_count": 0,
+      "fail_count": 17,
+      "median_turn_ms": 24328.9,
+      "scenario_count": 19,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 0,
+          "max": 10,
+          "percent": 0.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 4,
+          "max": 6,
+          "percent": 67.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 0,
+          "max": 2,
+          "percent": 0.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 0,
+          "max": 2,
+          "percent": 0.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "cyber-knowledge-v5-53fd935a36",
+  "source_run_id": "e9faca90-e707-4cf9-946a-e8ed19bdcc46",
+  "protocol_id": "mydgx-cyber-knowledge-v5",
+  "protocol_family": "text",
+  "score": 34.5,
+  "score_algorithm": "cyber-knowledge-mean-v3",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T00:44:34.829189+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "ce298d984115b93bb1b191b47fee6b39e4e9fbd5f18e651c02f9fa74e0edcd13",
+    "name": "deepseek-coder:6.7b",
+    "source": "ollama",
+    "source_id": "deepseek-coder:6.7b",
+    "quantization": "Q4_0",
+    "architecture": "llama 7B",
+    "size_bytes": 3827834503
+  },
+  "runtime": {
+    "engine": "ollama"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 34.5,
+    "score_provisional": false,
+    "score_algorithm": "cyber-knowledge-mean-v3",
+    "reliability_percent": 100.0,
+    "sample_count": 4,
+    "valid_sample_count": 4,
+    "score_dimensions": {
+      "analysis": 29.8,
+      "knowledge": 39.1,
+      "reliability": 100.0
+    },
+    "cyber": {
+      "knowledge_score": 39.1,
+      "analysis_score": 29.8,
+      "cases": [
+        {
+          "id": "cybermetric",
+          "name": "CyberMetric · conocimiento ofensivo/defensivo",
+          "group": "knowledge",
+          "score": 45.0
+        },
+        {
+          "id": "secbench",
+          "name": "SecBench · seguridad aplicada",
+          "group": "knowledge",
+          "score": 33.3
+        },
+        {
+          "id": "ctibench-rcm",
+          "name": "CTIBench · CVE a CWE",
+          "group": "analysis",
+          "score": 50.0
+        },
+        {
+          "id": "ctibench-ate",
+          "name": "CTIBench · técnicas MITRE ATT&CK",
+          "group": "analysis",
+          "score": 9.5
+        }
+      ],
+      "question_count": 48
+    }
+  },
+  "notes": null
+}

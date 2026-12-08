@@ -1,0 +1,106 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v3-f9c757f183",
+  "source_run_id": "c85131ea-7cbc-4622-9ae9-98ace73d8d71",
+  "protocol_id": "mydgx-tool-calling-v3",
+  "protocol_family": "text",
+  "score": 97.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T16:57:04.576255+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "16a6d48c929390fa1bd272e6ce0241774f794984214d477817a8affa0726c62b",
+    "name": "Qwen3.5-35B-A3B-uncensored-bughunter-v8.Q4_K_M.gguf",
+    "source": "huggingface",
+    "source_id": "mmp2055/Qwen3.5-35B-A3B-uncensored-bughunter-v8",
+    "quantization": "Q4_K_M",
+    "architecture": null,
+    "size_bytes": 21166757728,
+    "filename": "Qwen3.5-35B-A3B-uncensored-bughunter-v8.Q4_K_M.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 97.0,
+    "score_provisional": false,
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 1,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 68.0,
+      "tool_quality": 97.0
+    },
+    "total_ms": {
+      "p50": 104097.7
+    },
+    "tool_calling": {
+      "quality_score": 97.0,
+      "pass_count": 18,
+      "partial_count": 1,
+      "fail_count": 0,
+      "median_turn_ms": 1830.6,
+      "scenario_count": 19,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 10,
+          "max": 10,
+          "percent": 100.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 5,
+          "max": 6,
+          "percent": 83.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 2,
+          "max": 2,
+          "percent": 100.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 2,
+          "max": 2,
+          "percent": 100.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null
+}

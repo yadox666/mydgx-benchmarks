@@ -1,0 +1,57 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tts-v1-51cfb1d7cc",
+  "source_run_id": "b51c6aca-9d1b-4ae0-8f84-efaebf1b5207",
+  "protocol_id": "mydgx-tts-v1",
+  "protocol_family": "audio",
+  "score": 50.0,
+  "score_algorithm": "tts-roundtrip-intelligibility-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T08:05:57.256125+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "6508cad87b17564af0179409e3f40a7f3b7dd8766ca1f22839eb72bbf5b9f171",
+    "name": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+    "source": "huggingface",
+    "source_id": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+    "quantization": null,
+    "architecture": null,
+    "size_bytes": 9747516745
+  },
+  "runtime": {
+    "engine": "mydgx-tts"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 50.0,
+    "score_provisional": false,
+    "score_algorithm": "tts-roundtrip-intelligibility-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 6,
+    "valid_sample_count": 6,
+    "score_dimensions": {
+      "audio_integrity": 100.0,
+      "intelligibility": 0.0,
+      "performance": 100.0,
+      "reliability": 100.0
+    },
+    "total_ms": {
+      "p50": 4814.93,
+      "p95": 4877.54
+    },
+    "real_time_factor": {
+      "mean": 0.592
+    }
+  },
+  "notes": null
+}

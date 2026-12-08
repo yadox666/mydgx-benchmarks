@@ -1,0 +1,106 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v3-16a3bb90b1",
+  "source_run_id": "91d9d6b5-d862-4f45-ba6d-fc4e7330746c",
+  "protocol_id": "mydgx-tool-calling-v3",
+  "protocol_family": "text",
+  "score": 92.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T16:14:45.755289+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "cd058b3dee21f12ea3e74b0202e6ba31831bbd7de9853e90ceb7d807e9f6adac",
+    "name": "gpt-oss-120b-Derestricted.MXFP4_MOE.gguf",
+    "source": "huggingface",
+    "source_id": "gghfez/gpt-oss-120b-Derestricted.MXFP4_MOE-gguf",
+    "quantization": "MXFP4",
+    "architecture": null,
+    "size_bytes": 63387347008,
+    "filename": "gpt-oss-120b-Derestricted.MXFP4_MOE.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 92.0,
+    "score_provisional": false,
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 1,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 59.0,
+      "tool_quality": 92.0
+    },
+    "total_ms": {
+      "p50": 130000.01
+    },
+    "tool_calling": {
+      "quality_score": 92.0,
+      "pass_count": 16,
+      "partial_count": 3,
+      "fail_count": 0,
+      "median_turn_ms": 2360.2,
+      "scenario_count": 19,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 9,
+          "max": 10,
+          "percent": 90.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 5,
+          "max": 6,
+          "percent": 83.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 2,
+          "max": 2,
+          "percent": 100.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 1,
+          "max": 2,
+          "percent": 50.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null
+}

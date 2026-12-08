@@ -1,0 +1,54 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "embeddings-v1-b7a3cdb2a5",
+  "source_run_id": "b6ba0291-d147-4a7b-9756-987ac699ef58",
+  "protocol_id": "mydgx-embeddings-v1",
+  "protocol_family": "text",
+  "score": 93.9,
+  "score_algorithm": "embedding-semantic-margin-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T07:02:36.780344+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+    "name": "bge-m3-Q8_0.gguf",
+    "source": "huggingface",
+    "source_id": "gpustack/bge-m3-GGUF",
+    "quantization": "Q8_0",
+    "architecture": null,
+    "size_bytes": 634553760,
+    "filename": "bge-m3-Q8_0.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 93.9,
+    "score_provisional": false,
+    "score_algorithm": "embedding-semantic-margin-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 3,
+    "valid_sample_count": 3,
+    "score_dimensions": {
+      "quality": 100.0,
+      "reliability": 100.0,
+      "speed": 75.5
+    },
+    "total_ms": {
+      "p50": 50.28,
+      "p95": 71.72
+    }
+  },
+  "notes": null
+}

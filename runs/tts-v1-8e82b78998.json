@@ -1,0 +1,57 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tts-v1-8e82b78998",
+  "source_run_id": "58cc0bfa-0f48-4c04-8c94-c0cc48f83f28",
+  "protocol_id": "mydgx-tts-v1",
+  "protocol_family": "audio",
+  "score": 88.7,
+  "score_algorithm": "tts-roundtrip-intelligibility-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T08:04:42.211069+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "13f93b7ce21eea14367f216bb935dafebbce5ebe051a9c9b93ee4fc5f603c968",
+    "name": "fishaudio/s2-pro",
+    "source": "huggingface",
+    "source_id": "fishaudio/s2-pro",
+    "quantization": null,
+    "architecture": null,
+    "size_bytes": 11011629649
+  },
+  "runtime": {
+    "engine": "mydgx-tts"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 88.7,
+    "score_provisional": false,
+    "score_algorithm": "tts-roundtrip-intelligibility-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 6,
+    "valid_sample_count": 6,
+    "score_dimensions": {
+      "audio_integrity": 100.0,
+      "intelligibility": 100,
+      "performance": 43.7,
+      "reliability": 100.0
+    },
+    "total_ms": {
+      "p50": 10503.15,
+      "p95": 12779.5
+    },
+    "real_time_factor": {
+      "mean": 2.2872
+    }
+  },
+  "notes": null
+}

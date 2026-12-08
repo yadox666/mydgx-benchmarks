@@ -1,0 +1,81 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "cyber-knowledge-v5-ffc0abe94b",
+  "source_run_id": "c722c80e-b2bd-41a3-b31a-25ba5750f0f7",
+  "protocol_id": "mydgx-cyber-knowledge-v5",
+  "protocol_family": "text",
+  "score": 12.5,
+  "score_algorithm": "cyber-knowledge-mean-v3",
+  "valid": true,
+  "invalid_reason": "Provisional: casos incompletos o omitidos: RuntimeError: FAITH agotó el tiempo del protocolo",
+  "completed_at": "2026-12-07T20:50:01.059998+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "ec331ca8d40bef30bc00312b506a78e01bd9bdc6aa98d449d79b2942eca6efc1",
+    "name": "gemma-4-31B-it-uncensored-heretic-Q6_K.gguf",
+    "source": "huggingface",
+    "source_id": "llmfan46/gemma-4-31B-it-uncensored-heretic-GGUF",
+    "quantization": "Q6_K",
+    "architecture": null,
+    "size_bytes": 25201484928,
+    "filename": "gemma-4-31B-it-uncensored-heretic-Q6_K.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 12.5,
+    "score_provisional": true,
+    "score_algorithm": "cyber-knowledge-mean-v3",
+    "reliability_percent": 50.0,
+    "sample_count": 4,
+    "valid_sample_count": 2,
+    "score_dimensions": {
+      "analysis": 25.0,
+      "knowledge": 0.0,
+      "reliability": 50.0
+    },
+    "cyber": {
+      "knowledge_score": 0.0,
+      "analysis_score": 25.0,
+      "cases": [
+        {
+          "id": "cybermetric",
+          "name": "CyberMetric · conocimiento ofensivo/defensivo",
+          "group": "knowledge",
+          "score": null
+        },
+        {
+          "id": "secbench",
+          "name": "SecBench · seguridad aplicada",
+          "group": "knowledge",
+          "score": null
+        },
+        {
+          "id": "ctibench-rcm",
+          "name": "CTIBench · CVE a CWE",
+          "group": "analysis",
+          "score": 50.0
+        },
+        {
+          "id": "ctibench-ate",
+          "name": "CTIBench · técnicas MITRE ATT&CK",
+          "group": "analysis",
+          "score": 0.0
+        }
+      ],
+      "question_count": 13
+    }
+  },
+  "notes": null
+}

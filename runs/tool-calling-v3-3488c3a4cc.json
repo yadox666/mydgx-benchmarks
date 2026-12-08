@@ -1,0 +1,106 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v3-3488c3a4cc",
+  "source_run_id": "2a6a395f-a36b-4cf2-be55-866ac723876c",
+  "protocol_id": "mydgx-tool-calling-v3",
+  "protocol_family": "text",
+  "score": 13.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-08T15:39:14.454258+00:00",
+  "submitted_at": "2026-12-08T20:39:52Z",
+  "artifact": {
+    "hash": "826d1dd3f6e05d504f6ed2b1eaba3ca741aee966747cb2bb748b48ab16112dc3",
+    "name": "SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L/SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L-00001-of-00002.gguf, SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L/SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L-00002-of-00002.gguf",
+    "source": "huggingface",
+    "source_id": "bartowski/SicariusSicariiStuff_Assistant_Pepe_70B-GGUF",
+    "quantization": "Q6_K",
+    "architecture": null,
+    "size_bytes": 60591209760,
+    "filename": "SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L/SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L-00001-of-00002.gguf, SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L/SicariusSicariiStuff_Assistant_Pepe_70B-Q6_K_L-00002-of-00002.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 13.0,
+    "score_provisional": false,
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 1,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 3.0,
+      "tool_quality": 13.0
+    },
+    "total_ms": {
+      "p50": 811708.67
+    },
+    "tool_calling": {
+      "quality_score": 13.0,
+      "pass_count": 2,
+      "partial_count": 1,
+      "fail_count": 16,
+      "median_turn_ms": 27774.6,
+      "scenario_count": 19,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 1,
+          "max": 6,
+          "percent": 17.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 0,
+          "max": 10,
+          "percent": 0.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 4,
+          "max": 6,
+          "percent": 67.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 0,
+          "max": 6,
+          "percent": 0.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 0,
+          "max": 2,
+          "percent": 0.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 0,
+          "max": 2,
+          "percent": 0.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null
+}

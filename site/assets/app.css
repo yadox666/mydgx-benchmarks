@@ -229,6 +229,7 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   margin-top: 2px;
 }
 .chip {
+  --category: var(--accent);
   position: relative;
   font: inherit;
   font-size: 13px;
@@ -254,14 +255,15 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
 }
 .chip:hover {
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  background: color-mix(in srgb, var(--category, var(--accent)) 7%, transparent);
 }
-.chip:hover::after { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.chip:hover::after { background: color-mix(in srgb, var(--category, var(--accent)) 45%, transparent); }
 .chip.active {
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: color-mix(in srgb, var(--category, var(--accent)) 10%, transparent);
 }
-.chip.active::after { background: var(--accent); }
+.chip.active::after { background: var(--category, var(--accent)); }
+.chip.active b { color: var(--category, var(--accent)); font-weight: 800; }
 .chip.specialty { display: inline-flex; align-items: center; gap: 8px; }
 .chip.specialty b {
   min-width: 1.5em;
@@ -273,15 +275,10 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
-.chip.specialty.active {
-  color: var(--text);
-  background: color-mix(in srgb, var(--category, var(--accent)) 10%, transparent);
-}
-.chip.specialty.active::after { background: var(--category, var(--accent)); }
 .chip.specialty.active b { color: var(--category, var(--accent)); font-weight: 800; }
 .chip:disabled { opacity: .45; cursor: default; }
 .chip:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--category, var(--accent)) 70%, transparent);
   outline-offset: -2px;
 }
 .pill.specialty {
@@ -469,6 +466,7 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
 .leader span { display: block; margin-top: 2px; color: var(--text-secondary); font-size: 12px; }
 
 .score-ring {
+  --category: var(--accent);
   --score: 0deg;
   width: 58px;
   height: 58px;
@@ -477,7 +475,7 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   border-radius: 50%;
   background:
     radial-gradient(circle closest-side, var(--surface) 74%, transparent 76%),
-    conic-gradient(var(--accent) var(--score), var(--surface-soft) 0);
+    conic-gradient(var(--category, var(--accent)) var(--score), var(--surface-soft) 0);
   text-align: center;
   flex: none;
 }
@@ -541,17 +539,20 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
+.proto-row .tab {
+  --category: var(--accent);
+}
 .proto-row .tab:hover {
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  background: color-mix(in srgb, var(--category, var(--accent)) 7%, transparent);
 }
-.proto-row .tab:hover::after { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.proto-row .tab:hover::after { background: color-mix(in srgb, var(--category, var(--accent)) 45%, transparent); }
 .proto-row .tab.is-active {
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: color-mix(in srgb, var(--category, var(--accent)) 10%, transparent);
 }
-.proto-row .tab.is-active::after { background: var(--accent); }
-.proto-row .tab.is-active b { color: var(--accent-strong); font-weight: 800; }
+.proto-row .tab.is-active::after { background: var(--category, var(--accent)); }
+.proto-row .tab.is-active b { color: var(--category, var(--accent)); font-weight: 800; }
 .card-links {
   grid-column: 1 / -1;
   display: flex;
@@ -563,6 +564,7 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
 .card-links a { color: var(--accent-strong); font-weight: 650; }
 
 .card {
+  --category: var(--accent);
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 12px;
@@ -610,14 +612,14 @@ a.hf-link:hover { background: color-mix(in srgb, var(--accent) 28%, white); }
   height: 4px;
   margin-top: 7px;
   border-radius: 99px;
-  background: color-mix(in srgb, var(--accent) 18%, var(--border));
+  background: color-mix(in srgb, var(--category, var(--accent)) 18%, var(--border));
   overflow: hidden;
 }
 .metric i span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--category, var(--accent));
 }
 .metric em {
   display: block;
@@ -819,19 +821,22 @@ table.mini td:last-child { text-align: right; font-weight: 650; }
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
+.drawer-tabs .tab {
+  --category: var(--accent);
+}
 .drawer-tabs .tab:hover {
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  background: color-mix(in srgb, var(--category, var(--accent)) 7%, transparent);
 }
-.drawer-tabs .tab:hover::after { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.drawer-tabs .tab:hover::after { background: color-mix(in srgb, var(--category, var(--accent)) 45%, transparent); }
 .drawer-tabs .tab.is-active {
   color: var(--text);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: color-mix(in srgb, var(--category, var(--accent)) 10%, transparent);
 }
-.drawer-tabs .tab.is-active::after { background: var(--accent); }
-.drawer-tabs .tab.is-active b { color: var(--accent-strong); font-weight: 800; }
+.drawer-tabs .tab.is-active::after { background: var(--category, var(--accent)); }
+.drawer-tabs .tab.is-active b { color: var(--category, var(--accent)); font-weight: 800; }
 
-.drawer-kicker { margin: 0 0 6px; color: var(--accent-strong); font-size: 11px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
+.drawer-kicker { margin: 0 0 6px; color: var(--category, var(--accent-strong)); font-size: 11px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; }
 .drawer-panel h2 { margin: 0 36px 8px 0; font-size: 22px; letter-spacing: -0.03em; }
 .facts {
   display: grid;

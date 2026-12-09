@@ -184,6 +184,16 @@ function applyI18n() {
 
 const state = { index: null, family: "text", specialty: "", query: "", compareType: "text", compareCategory: "", recipes: [], recipeCategory: "all" };
 
+const FAMILY_COLORS = {
+  all: "#68b929",
+  text: "#68b929",
+  image: "#c05bd6",
+  video: "#9b66db",
+  vision: "#e09a2b",
+  audio: "#3e8fdc",
+  uncensored: "#8a63d2",
+};
+
 const RECIPE_CATEGORIES = [
   { id: "text", color: "#68b929" },
   { id: "code", color: "#68b929" },
@@ -195,6 +205,32 @@ const RECIPE_CATEGORIES = [
   { id: "privacy", color: "#d0a32b" },
 ];
 const SPARK_GIB = 128;
+
+function familyColor(family) {
+  return FAMILY_COLORS[family] || FAMILY_COLORS.text;
+}
+
+function protocolColor(protocolId) {
+  const id = String(protocolId || "");
+  if (id.includes("uncensored")) return FAMILY_COLORS.uncensored;
+  if (id.includes("image-generation")) return FAMILY_COLORS.image;
+  if (id.includes("video-generation")) return FAMILY_COLORS.video;
+  if (id.includes("vision")) return FAMILY_COLORS.vision;
+  if (id.includes("asr-") || id.includes("tts-") || id.includes("audio")) return FAMILY_COLORS.audio;
+  if (id.includes("cyber")) return "#d64561";
+  if (id.includes("tool-calling")) return "#d4703a";
+  if (id.includes("embed") || id.includes("rerank")) return "#2fb3a3";
+  return FAMILY_COLORS.text;
+}
+
+function syncThemeColor(color) {
+  const root = document.documentElement;
+  root.style.setProperty("--accent", color);
+  root.style.setProperty("--accent-strong", color);
+  root.style.setProperty("--accent-soft", `color-mix(in srgb, ${color} 18%, white)`);
+}
+
+
 
 const SPECIALTIES = [
   { id: "general", color: "#68b929", pattern: null },
@@ -263,9 +299,10 @@ function scoreDeg(score) {
   return Math.max(0, Math.min(100, n)) * 3.6;
 }
 
-function ring(score, large = false) {
+function ring(score, large = false, color = "") {
   const shown = score == null || Number.isNaN(Number(score)) ? "—" : Number(score).toFixed(1);
-  return `<div class="score-ring${large ? " lg" : ""}" style="--score:${scoreDeg(score)}deg"><strong>${shown}</strong></div>`;
+  const tint = color ? `--category:${color};` : "";
+  return `<div class="score-ring${large ? " lg" : ""}" style="${tint}--score:${scoreDeg(score)}deg"><strong>${shown}</strong></div>`;
 }
 
 const UNCENSORED_PATTERN = /uncensored|abliterat|\bablit|heretic|derestrict|unrestrict|unleashed|unfiltered|nsfw|dolphin/i;
@@ -318,7 +355,9 @@ function uncPill(status) {
 
 function familyPill(entry) {
   const map = { text: t("family_text"), image: t("family_image"), video: t("family_video"), vision: t("family_vision"), audio: t("family_audio") };
-  return `<span class="pill blue">${escapeHtml(map[entry.protocol_family] || entry.protocol_family || "")}</span>`;
+  const family = entry.protocol_family || "";
+  const color = familyColor(String(entry.protocol_id || "").includes("uncensored") ? "uncensored" : family);
+  return `<span class="pill specialty" style="--category:${color}">${escapeHtml(map[family] || family || "")}</span>`;
 }
 
 function matchesFamily(entry, family) {
@@ -672,7 +711,7 @@ function metricBars(entry, peers) {
         note = ratio >= 0.995 ? t("best_of") : `${Math.round(ratio * 100)}% ${t("of_best")}`;
       }
       ratio = Math.max(0.06, Math.min(1, ratio));
-      return `<div class="metric"><small>${escapeHtml(metric.label)}</small><b>${escapeHtml(metric.text)}</b><i><span style="width:${Math.round(ratio * 100)}%"></span></i><em>${escapeHtml(note)}</em></div>`;
+      return `<div class="metric" style="--category:${protocolColor(entry.protocol_id)}"><small>${escapeHtml(metric.label)}</small><b>${escapeHtml(metric.text)}</b><i><span style="width:${Math.round(ratio * 100)}%"></span></i><em>${escapeHtml(note)}</em></div>`;
     })
     .join("")}</div>`;
 }
@@ -713,15 +752,17 @@ function renderCards(groups) {
       const size = fmtBytes(e.artifact?.size_bytes);
       const params = paramLine(e);
       const protocols = [...group].sort((a, b) => String(a.protocol_id).localeCompare(String(b.protocol_id)));
+      const cardColor = protocolColor(e.protocol_id);
       const protocolRow = protocols.length > 1
         ? `<div class="proto-row" role="tablist" aria-label="${escapeHtml(t("protocols") || "Protocols")}">${protocols.map((item) => {
             const active = item.id === e.id;
             const score = item.score == null ? "—" : Number(item.score).toFixed(0);
-            return `<button type="button" role="tab" class="tab${active ? " is-active" : ""}" aria-selected="${active}" data-open="${escapeHtml(item.id)}"><span>${escapeHtml(shortProtocol(item.protocol_id))}</span><b>${score}</b></button>`;
+            const color = protocolColor(item.protocol_id);
+            return `<button type="button" role="tab" class="tab${active ? " is-active" : ""}" aria-selected="${active}" data-open="${escapeHtml(item.id)}" style="--category:${color}"><span>${escapeHtml(shortProtocol(item.protocol_id))}</span><b>${score}</b></button>`;
           }).join("")}</div>`
         : "";
-      return `<article class="card" data-open="${escapeHtml(e.id)}">
-        ${ring(e.score)}
+      return `<article class="card" data-open="${escapeHtml(e.id)}" style="--category:${cardColor}">
+        ${ring(e.score, false, cardColor)}
         <span>
           <h3>${escapeHtml(prettyName(e.artifact?.name))}</h3>
           ${uncensoredMark(e)}
@@ -1002,11 +1043,13 @@ function openDrawer(id) {
   const siblings = bestPerModel(state.index?.entries || [])
     .filter((item) => modelKey(item) === modelKey(e))
     .sort((a, b) => String(a.protocol_id).localeCompare(String(b.protocol_id)));
+  const drawerColor = protocolColor(e.protocol_id);
   const protocolTabs = siblings.length > 1
     ? `<div class="drawer-tabs" role="tablist" aria-label="${escapeHtml(t("protocols") || "Protocols")}">${siblings.map((item) => {
         const active = item.id === e.id;
         const score = item.score == null ? "—" : Number(item.score).toFixed(0);
-        return `<button type="button" role="tab" class="tab${active ? " is-active" : ""}" aria-selected="${active}" data-open="${escapeHtml(item.id)}"><span>${escapeHtml(shortProtocol(item.protocol_id))}</span><b>${score}</b></button>`;
+        const color = protocolColor(item.protocol_id);
+        return `<button type="button" role="tab" class="tab${active ? " is-active" : ""}" aria-selected="${active}" data-open="${escapeHtml(item.id)}" style="--category:${color}"><span>${escapeHtml(shortProtocol(item.protocol_id))}</span><b>${score}</b></button>`;
       }).join("")}</div>`
     : "";
   const q = quantLabel(e);
@@ -1029,6 +1072,8 @@ function openDrawer(id) {
   const cyberHead = summary.cyber
     ? `<p class="note">${t("knowledge_line")} ${summary.cyber.knowledge_score ?? "—"} · ${t("analysis_line")} ${summary.cyber.analysis_score ?? "—"}</p>`
     : "";
+  const panel = $("#drawer-body");
+  if (panel) panel.style.setProperty("--category", drawerColor);
   $("#drawer-body").innerHTML = `
     ${protocolTabs}
     <p class="drawer-kicker">${escapeHtml(t("full_card"))} · ${escapeHtml(shortProtocol(e.protocol_id))}</p>
@@ -1040,7 +1085,7 @@ function openDrawer(id) {
       ${uncPill(e.summary?.uncensored?.status)}
       ${summary.uncensored?.verdict ? `<span class="pill">${escapeHtml(summary.uncensored.verdict)}</span>` : ""}
     </div>
-    <div style="margin:16px 0">${ring(e.score, true)}</div>
+    <div style="margin:16px 0">${ring(e.score, true, drawerColor)}</div>
     ${metricBars(e, (state.index?.entries || []).filter((item) => item.protocol_id === e.protocol_id))}
     ${dimensionTable(summary)}
     ${gallery(e)}
@@ -1322,6 +1367,9 @@ function syncSearch() {
 }
 
 function paint() {
+  syncThemeColor(
+    (SPECIALTIES.find((item) => item.id === state.specialty) || {}).color || familyColor(state.family)
+  );
   renderSpecialtyFilters();
   syncSearch();
   const groups = modelCards(filtered());
@@ -1342,6 +1390,7 @@ function bind() {
         b.classList.toggle("active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
+      syncThemeColor(familyColor(family));
       paint();
     });
   });
@@ -1350,6 +1399,8 @@ function bind() {
     if (!btn || btn.disabled) return;
     const id = btn.dataset.filterSpecialty;
     state.specialty = state.specialty === id ? "" : id;
+    const specialty = SPECIALTIES.find((item) => item.id === state.specialty);
+    syncThemeColor(specialty ? specialty.color : familyColor(state.family));
     paint();
   });
   $("#search").addEventListener("input", (ev) => {

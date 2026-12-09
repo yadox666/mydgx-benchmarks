@@ -260,8 +260,7 @@ def main() -> int:
     if suggested:
         recommendations = [suggested] + [item for item in recommendations if item.get("id") != suggested["id"]]
         out_reco = RECOMMENDATIONS / "spark-starter-multimodal.json"
-        out_reco.write_text(json.dumps(suggested, indent=2, ensure_ascii=False) + "
-", encoding="utf-8")
+        out_reco.write_text(json.dumps(suggested, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     index = {
         "schema": "mydgx-catalog-index",
         "schema_version": 1,

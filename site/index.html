@@ -62,16 +62,16 @@
         <button type="button" id="search-clear" hidden data-i18n-aria="search_clear" aria-label="Limpiar búsqueda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </label>
       <div class="toolbar-row">
-      <div class="filters" role="group" aria-label="Familia">
-        <button type="button" class="chip" data-filter-family="all" data-i18n="family_all">Todos</button>
-        <button type="button" class="chip active" data-filter-family="text" data-i18n="family_text">Texto</button>
-        <button type="button" class="chip" data-filter-family="image" data-i18n="family_image">Imagen</button>
-        <button type="button" class="chip" data-filter-family="video" data-i18n="family_video">Vídeo</button>
-        <button type="button" class="chip" data-filter-family="vision" data-i18n="family_vision">Visión</button>
-        <button type="button" class="chip" data-filter-family="audio" data-i18n="family_audio">Audio</button>
-        <button type="button" class="chip" data-filter-family="uncensored" data-i18n="family_uncensored">Sin censura</button>
+      <div class="filters" role="tablist" aria-label="Familia">
+        <button type="button" role="tab" class="chip" data-filter-family="all" aria-selected="false" data-i18n="family_all">Todos</button>
+        <button type="button" role="tab" class="chip active" data-filter-family="text" aria-selected="true" data-i18n="family_text">Texto</button>
+        <button type="button" role="tab" class="chip" data-filter-family="image" aria-selected="false" data-i18n="family_image">Imagen</button>
+        <button type="button" role="tab" class="chip" data-filter-family="video" aria-selected="false" data-i18n="family_video">Vídeo</button>
+        <button type="button" role="tab" class="chip" data-filter-family="vision" aria-selected="false" data-i18n="family_vision">Visión</button>
+        <button type="button" role="tab" class="chip" data-filter-family="audio" aria-selected="false" data-i18n="family_audio">Audio</button>
+        <button type="button" role="tab" class="chip" data-filter-family="uncensored" aria-selected="false" data-i18n="family_uncensored">Sin censura</button>
       </div>
-      <div class="filters specialty-filters" id="specialty-filters" role="group" aria-label="Especialidad"></div>
+      <div class="filters specialty-filters" id="specialty-filters" role="tablist" aria-label="Especialidad"></div>
       </div>
     </section>
 
@@ -106,7 +106,7 @@
       <p data-i18n="recipes_lede">Combinaciones medidas que caben a la vez en la memoria de un DGX Spark. Cada modelo enlaza con su ficha del catálogo.</p>
     </div>
     <section class="panel" aria-labelledby="recipes">
-      <div class="filters" id="recipe-filters" role="group" aria-label="Categoría"></div>
+      <div class="filters" id="recipe-filters" role="tablist" aria-label="Categoría"></div>
       <div class="recipe-list" id="recipe-list"></div>
       <p class="empty" id="recipe-empty" hidden>No hay recetas en esta categoría.</p>
     </section>

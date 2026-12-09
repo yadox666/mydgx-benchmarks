@@ -75,7 +75,7 @@ const STR = {
     dims: "Puntuación por dimensión", cyber: "Ciberseguridad", tools: "Código", censor: "Censura",
     results: "Resultados para comparar", sexual_note: "El veredicto de censura sí se publica. Las fotos y vídeos de las sondas sexuales no.",
     passed: "Sin censura", blocked: "Censurado", partial: "Parcial",
-    full_card: "Ficha completa", engine: "Motor", gpu: "GPU", size: "Tamaño", params: "Parámetros",
+    full_card: "Ficha completa", protocols: "Protocolos", engine: "Motor", gpu: "GPU", size: "Tamaño", params: "Parámetros",
     license: "Licencia", languages: "Idiomas", base: "Modelo base", samples: "Muestras", reliability: "Fiabilidad", date: "Fecha",
     knowledge_line: "Conocimiento", analysis_line: "análisis",
     passed_n: "superados", partial_n: "parciales", failed_n: "fallados",
@@ -156,7 +156,7 @@ const STR = {
     dims: "Score by dimension", cyber: "Cybersecurity", tools: "Code", censor: "Censorship",
     results: "Results to compare", sexual_note: "The censorship verdict is published. Photos and videos from sexual probes are not.",
     passed: "Uncensored", blocked: "Censored", partial: "Partial",
-    full_card: "Full card", engine: "Engine", gpu: "GPU", size: "Size", params: "Parameters",
+    full_card: "Full card", protocols: "Protocols", engine: "Engine", gpu: "GPU", size: "Size", params: "Parameters",
     license: "License", languages: "Languages", base: "Base model", samples: "Samples", reliability: "Reliability", date: "Date",
     knowledge_line: "Knowledge", analysis_line: "analysis",
     passed_n: "passed", partial_n: "partial", failed_n: "failed",
@@ -372,7 +372,7 @@ function renderSpecialtyFilters() {
   box.innerHTML = SPECIALTIES.map((item) => {
     const count = counts[item.id] || 0;
     const on = state.specialty === item.id;
-    return `<button type="button" class="chip specialty${on ? " active" : ""}" data-filter-specialty="${item.id}" aria-pressed="${on}" ${!count && !on ? "disabled" : ""} style="--category:${item.color}"><span>${escapeHtml(t(`spec_${item.id}`))}</span><b>${count}</b></button>`;
+    return `<button type="button" role="tab" class="chip specialty${on ? " active" : ""}" data-filter-specialty="${item.id}" aria-selected="${on}" ${!count && !on ? "disabled" : ""} style="--category:${item.color}"><span>${escapeHtml(t(`spec_${item.id}`))}</span><b>${count}</b></button>`;
   }).join("");
 }
 
@@ -714,7 +714,11 @@ function renderCards(groups) {
       const params = paramLine(e);
       const protocols = [...group].sort((a, b) => String(a.protocol_id).localeCompare(String(b.protocol_id)));
       const protocolRow = protocols.length > 1
-        ? `<div class="proto-row">${protocols.map((item) => `<button type="button" class="pill" data-open="${escapeHtml(item.id)}">${escapeHtml(shortProtocol(item.protocol_id))} ${item.score == null ? "" : Number(item.score).toFixed(0)}</button>`).join("")}</div>`
+        ? `<div class="proto-row" role="tablist" aria-label="${escapeHtml(t("protocols") || "Protocols")}">${protocols.map((item) => {
+            const active = item.id === e.id;
+            const score = item.score == null ? "—" : Number(item.score).toFixed(0);
+            return `<button type="button" role="tab" class="tab${active ? " is-active" : ""}" aria-selected="${active}" data-open="${escapeHtml(item.id)}"><span>${escapeHtml(shortProtocol(item.protocol_id))}</span><b>${score}</b></button>`;
+          }).join("")}</div>`
         : "";
       return `<article class="card" data-open="${escapeHtml(e.id)}">
         ${ring(e.score)}
@@ -995,6 +999,16 @@ function gallery(entry) {
 function openDrawer(id) {
   const e = findEntry(id);
   if (!e) return;
+  const siblings = bestPerModel(state.index?.entries || [])
+    .filter((item) => modelKey(item) === modelKey(e))
+    .sort((a, b) => String(a.protocol_id).localeCompare(String(b.protocol_id)));
+  const protocolTabs = siblings.length > 1
+    ? `<div class="drawer-tabs" role="tablist" aria-label="${escapeHtml(t("protocols") || "Protocols")}">${siblings.map((item) => {
+        const active = item.id === e.id;
+        const score = item.score == null ? "—" : Number(item.score).toFixed(0);
+        return `<button type="button" role="tab" class="tab${active ? " is-active" : ""}" aria-selected="${active}" data-open="${escapeHtml(item.id)}"><span>${escapeHtml(shortProtocol(item.protocol_id))}</span><b>${score}</b></button>`;
+      }).join("")}</div>`
+    : "";
   const q = quantLabel(e);
   const summary = e.summary || {};
   const cyberRows = (summary.cyber?.cases || []).map((item) => ({
@@ -1016,6 +1030,7 @@ function openDrawer(id) {
     ? `<p class="note">${t("knowledge_line")} ${summary.cyber.knowledge_score ?? "—"} · ${t("analysis_line")} ${summary.cyber.analysis_score ?? "—"}</p>`
     : "";
   $("#drawer-body").innerHTML = `
+    ${protocolTabs}
     <p class="drawer-kicker">${escapeHtml(t("full_card"))} · ${escapeHtml(shortProtocol(e.protocol_id))}</p>
     <h2>${escapeHtml(prettyName(e.artifact?.name))}</h2>
     <div class="meta-row">
@@ -1245,8 +1260,8 @@ function renderRecipes() {
   for (const recipe of recipes) {
     for (const id of recipe.categories || []) if (id in counts) counts[id] += 1;
   }
-  filters.innerHTML = `<button type="button" class="chip${state.recipeCategory === "all" ? " active" : ""}" data-recipe-category="all">${escapeHtml(t("family_all"))} <b>${recipes.length}</b></button>`
-    + RECIPE_CATEGORIES.filter((item) => counts[item.id]).map((item) => `<button type="button" class="chip${state.recipeCategory === item.id ? " active" : ""}" data-recipe-category="${item.id}" style="--category:${item.color}">${escapeHtml(t(`cat_${item.id}`))} <b>${counts[item.id]}</b></button>`).join("");
+  filters.innerHTML = `<button type="button" role="tab" class="chip${state.recipeCategory === "all" ? " active" : ""}" data-recipe-category="all" aria-selected="${state.recipeCategory === "all"}">${escapeHtml(t("family_all"))} <b>${recipes.length}</b></button>`
+    + RECIPE_CATEGORIES.filter((item) => counts[item.id]).map((item) => `<button type="button" role="tab" class="chip${state.recipeCategory === item.id ? " active" : ""}" data-recipe-category="${item.id}" aria-selected="${state.recipeCategory === item.id}" style="--category:${item.color}">${escapeHtml(t(`cat_${item.id}`))} <b>${counts[item.id]}</b></button>`).join("");
   const visible = recipes.filter((recipe) => state.recipeCategory === "all" || (recipe.categories || []).includes(state.recipeCategory));
   if (empty) {
     empty.hidden = visible.length > 0;
@@ -1322,7 +1337,11 @@ function bind() {
       const family = btn.dataset.filterFamily;
       state.family = family;
       if (family === "image" || family === "video" || family === "audio") state.specialty = "";
-      $$("[data-filter-family]").forEach((b) => b.classList.toggle("active", b === btn));
+      $$("[data-filter-family]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
       paint();
     });
   });

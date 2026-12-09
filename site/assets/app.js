@@ -43,7 +43,7 @@ const STR = {
     hero_title: "Resultados reales, listos para comparar",
     hero_lede: "Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.",
     github_btn: "MyDGX en GitHub",
-    stat_entries: "Modelos",
+    stat_entries: "Modelos", theme_toggle: "Cambiar tema", theme_light: "Modo día", theme_dark: "Modo noche",
     family_all: "Todos", family_text: "Texto", family_image: "Imagen", family_video: "Vídeo", family_vision: "Visión", family_audio: "Audio", family_uncensored: "Sin censura", proven: "Demostrado por el benchmark de sin censura",
     spec_aria: "Especialidad",
     spec_general: "Chat general", spec_coding: "Código", spec_cyber: "Ciberseguridad", spec_reasoning: "Razonamiento",
@@ -124,7 +124,7 @@ const STR = {
     hero_title: "Real results, ready to compare",
     hero_lede: "Protocol scores, engine and GPU on clear cards. No probe media. Use it to pick a MyDGX profile.",
     github_btn: "MyDGX on GitHub",
-    stat_entries: "Models",
+    stat_entries: "Models", theme_toggle: "Toggle theme", theme_light: "Light mode", theme_dark: "Dark mode",
     family_all: "All", family_text: "Text", family_image: "Image", family_video: "Video", family_vision: "Vision", family_audio: "Audio", family_uncensored: "Uncensored", proven: "Shown by the uncensored benchmark",
     spec_aria: "Specialty",
     spec_general: "General chat", spec_coding: "Code", spec_cyber: "Cybersecurity", spec_reasoning: "Reasoning",
@@ -180,6 +180,7 @@ function applyI18n() {
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
     el.setAttribute("aria-label", t(el.dataset.i18nAria));
   });
+  applyColorMode(resolveColorMode());
 }
 
 const state = { index: null, family: "all", specialty: "", query: "", compareType: "text", compareCategory: "", recipes: [], recipeCategory: "all" };
@@ -225,10 +226,55 @@ function protocolColor(protocolId) {
 
 function syncThemeColor(color) {
   const root = document.documentElement;
+  const mixBase = root.dataset.theme === "dark" ? "#151916" : "#ffffff";
   root.style.setProperty("--accent", color);
   root.style.setProperty("--accent-strong", color);
-  root.style.setProperty("--accent-soft", `color-mix(in srgb, ${color} 18%, white)`);
+  root.style.setProperty("--accent-soft", `color-mix(in srgb, ${color} 18%, ${mixBase})`);
 }
+
+const THEME_KEY = "mydgx-benchmarks-theme-preference";
+
+function systemPrefersDark() {
+  return matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function storedThemePreference() {
+  const pref = localStorage.getItem(THEME_KEY);
+  return pref === "light" || pref === "dark" || pref === "system" ? pref : "system";
+}
+
+function resolveColorMode(preference = storedThemePreference()) {
+  if (preference === "dark") return "dark";
+  if (preference === "light") return "light";
+  return systemPrefersDark() ? "dark" : "light";
+}
+
+function applyColorMode(theme) {
+  document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0d0c" : "#f4f6f3");
+  const btn = document.getElementById("theme-toggle");
+  if (btn) {
+    const label = t(theme === "dark" ? "theme_light" : "theme_dark");
+    btn.setAttribute("aria-label", label);
+    btn.title = label;
+  }
+}
+
+function setThemePreference(preference) {
+  localStorage.setItem(THEME_KEY, preference);
+  applyColorMode(resolveColorMode(preference));
+  // Re-tint accent soft for the new mix base.
+  const specialty = SPECIALTIES.find((item) => item.id === state.specialty);
+  syncThemeColor(specialty ? specialty.color : familyColor(state.family));
+}
+
+function toggleColorMode() {
+  const next = resolveColorMode() === "dark" ? "light" : "dark";
+  setThemePreference(next);
+}
+
+
 
 
 
@@ -1408,6 +1454,10 @@ function paint() {
 }
 
 function bind() {
+  $("#theme-toggle")?.addEventListener("click", toggleColorMode);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (storedThemePreference() === "system") applyColorMode(resolveColorMode("system"));
+  });
   $$("[data-filter-family]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const family = btn.dataset.filterFamily;

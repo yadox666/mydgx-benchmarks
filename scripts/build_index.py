@@ -52,6 +52,35 @@ def load_recommendations() -> list[dict[str, Any]]:
     return out
 
 
+
+def model_key(entry: dict[str, Any]) -> str:
+    artifact = entry.get("artifact") or {}
+    who = str(artifact.get("source_id") or artifact.get("name") or "").lower()
+    quant = str(artifact.get("quantization") or "").lower()
+    return f"{who}|{quant}"
+
+
+def model_counts(entries: list[dict[str, Any]]) -> dict[str, int]:
+    """Unique models (source + quantization), not benchmark runs."""
+    all_models: set[str] = set()
+    by_family = {family: set() for family in ("text", "image", "video", "vision", "audio")}
+    for entry in entries:
+        key = model_key(entry)
+        all_models.add(key)
+        family = entry.get("protocol_family")
+        if family in by_family:
+            by_family[family].add(key)
+    return {
+        "models": len(all_models),
+        "entries": len(all_models),  # legacy key used by older site builds
+        "text": len(by_family["text"]),
+        "image": len(by_family["image"]),
+        "video": len(by_family["video"]),
+        "vision": len(by_family["vision"]),
+        "audio": len(by_family["audio"]),
+    }
+
+
 def leaderboard(
     entries: list[dict[str, Any]], *, protocol: str | None = None, family: str | None = None, limit: int = 20
 ) -> list[dict[str, Any]]:
@@ -86,12 +115,8 @@ def main() -> int:
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "counts": {
-            "entries": len(entries),
-            "text": sum(1 for e in entries if e.get("protocol_family") == "text"),
-            "image": sum(1 for e in entries if e.get("protocol_family") == "image"),
-            "video": sum(1 for e in entries if e.get("protocol_family") == "video"),
-            "vision": sum(1 for e in entries if e.get("protocol_family") == "vision"),
-            "audio": sum(1 for e in entries if e.get("protocol_family") == "audio"),
+            **model_counts(entries),
+            "benchmarks": len(entries),
             "recommendations": len(recommendations),
         },
         "leaderboards": {
@@ -125,7 +150,7 @@ def main() -> int:
     DATA.mkdir(parents=True, exist_ok=True)
     out = DATA / "index.json"
     out.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {out} ({len(entries)} entries)")
+    print(f"Wrote {out} ({index['counts']['models']} models · {len(entries)} benchmarks)")
     return 0
 
 

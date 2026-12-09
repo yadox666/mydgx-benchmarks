@@ -43,7 +43,7 @@ const STR = {
     hero_title: "Resultados reales, listos para comparar",
     hero_lede: "Scores de protocolo, motor y GPU en fichas claras. Sin media de probes. Úsalo para elegir un perfil en MyDGX.",
     github_btn: "MyDGX en GitHub",
-    stat_entries: "Entradas",
+    stat_entries: "Modelos",
     family_all: "Todos", family_text: "Texto", family_image: "Imagen", family_video: "Vídeo", family_vision: "Visión", family_audio: "Audio", family_uncensored: "Sin censura", proven: "Demostrado por el benchmark de sin censura",
     spec_aria: "Especialidad",
     spec_general: "Chat general", spec_coding: "Código", spec_cyber: "Ciberseguridad", spec_reasoning: "Razonamiento",
@@ -124,7 +124,7 @@ const STR = {
     hero_title: "Real results, ready to compare",
     hero_lede: "Protocol scores, engine and GPU on clear cards. No probe media. Use it to pick a MyDGX profile.",
     github_btn: "MyDGX on GitHub",
-    stat_entries: "Entries",
+    stat_entries: "Models",
     family_all: "All", family_text: "Text", family_image: "Image", family_video: "Video", family_vision: "Vision", family_audio: "Audio", family_uncensored: "Uncensored", proven: "Shown by the uncensored benchmark",
     spec_aria: "Specialty",
     spec_general: "General chat", spec_coding: "Code", spec_cyber: "Cybersecurity", spec_reasoning: "Reasoning",
@@ -441,10 +441,34 @@ function sorted(entries) {
   return [...entries].sort((a, b) => (Number(b.score) || -1) - (Number(a.score) || -1));
 }
 
+function modelStatCounts(entries) {
+  const all = new Set();
+  const byFamily = { text: new Set(), image: new Set(), video: new Set(), vision: new Set(), audio: new Set() };
+  for (const entry of entries || []) {
+    const key = modelKey(entry);
+    all.add(key);
+    const family = entry.protocol_family;
+    if (byFamily[family]) byFamily[family].add(key);
+  }
+  return {
+    models: all.size,
+    entries: all.size,
+    text: byFamily.text.size,
+    image: byFamily.image.size,
+    video: byFamily.video.size,
+    vision: byFamily.vision.size,
+    audio: byFamily.audio.size,
+  };
+}
+
 function renderStats() {
-  const counts = state.index?.counts || {};
+  const counts = {
+    ...(state.index?.counts || {}),
+    ...modelStatCounts(state.index?.entries || []),
+  };
   $$("[data-stat]").forEach((el) => {
-    el.textContent = counts[el.dataset.stat] ?? "0";
+    const key = el.dataset.stat === "entries" ? "models" : el.dataset.stat;
+    el.textContent = counts[key] ?? counts[el.dataset.stat] ?? "0";
   });
   const gen = state.index?.generated_at;
   $("#generated-at").textContent = gen ? `${t("updated")} ${gen.slice(0, 16).replace("T", " ")} UTC` : "";

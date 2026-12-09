@@ -48,7 +48,6 @@ const STR = {
     spec_aria: "Especialidad",
     spec_general: "Chat general", spec_coding: "Código", spec_cyber: "Ciberseguridad", spec_reasoning: "Razonamiento",
     spec_math: "Matemáticas", spec_medical: "Medicina", spec_legal: "Derecho", spec_translation: "Traducción", spec_writing: "Escritura creativa",
-    version: "Versión", version_aria: "Versión del benchmark", version_latest: "Última de cada modelo", version_older: "anterior",
     search: "Buscar modelo, cuantización o GPU",
     search_label: "Buscar",
     search_clear: "Limpiar búsqueda",
@@ -130,7 +129,6 @@ const STR = {
     spec_aria: "Specialty",
     spec_general: "General chat", spec_coding: "Code", spec_cyber: "Cybersecurity", spec_reasoning: "Reasoning",
     spec_math: "Math", spec_medical: "Medicine", spec_legal: "Law", spec_translation: "Translation", spec_writing: "Creative writing",
-    version: "Version", version_aria: "Benchmark version", version_latest: "Latest of each model", version_older: "older",
     search: "Search model, quantization or GPU",
     search_label: "Search",
     search_clear: "Clear search",
@@ -184,7 +182,7 @@ function applyI18n() {
   });
 }
 
-const state = { index: null, family: "text", specialty: "", query: "", version: "latest", compareType: "text", compareCategory: "", recipes: [], recipeCategory: "all" };
+const state = { index: null, family: "text", specialty: "", query: "", compareType: "text", compareCategory: "", recipes: [], recipeCategory: "all" };
 
 const RECIPE_CATEGORIES = [
   { id: "text", color: "#68b929" },
@@ -431,12 +429,7 @@ function bestPerModel(rows) {
   const picked = [];
   for (const list of groups.values()) {
     const ordered = [...list].sort((a, b) => String(b.completed_at || "").localeCompare(String(a.completed_at || "")));
-    if (state.version === "latest") {
-      picked.push(ordered[0]);
-      continue;
-    }
-    const match = ordered.find((entry) => (entry.completed_at || "").slice(0, 10) === state.version);
-    if (match) picked.push(match);
+    picked.push(ordered[0]);
   }
   return picked;
 }
@@ -459,17 +452,6 @@ function primaryEntry(group) {
     return 5;
   };
   return [...group].sort((a, b) => weight(a) - weight(b) || (Number(b.score) || 0) - (Number(a.score) || 0))[0];
-}
-
-function fillVersions() {
-  const select = $("#version");
-  if (!select) return;
-  const dates = [...new Set((state.index?.entries || []).map((entry) => (entry.completed_at || "").slice(0, 10)).filter(Boolean))];
-  dates.sort().reverse();
-  select.innerHTML =
-    `<option value="latest">${escapeHtml(t("version_latest"))}</option>` +
-    dates.map((date) => `<option value="${date}">${date} · ${escapeHtml(t("version_older"))}</option>`).join("");
-  select.value = state.version;
 }
 
 function chartPoint(entry) {
@@ -1369,12 +1351,6 @@ function bind() {
     input.focus();
     paint();
   });
-  $("#version").addEventListener("change", (ev) => {
-    state.version = ev.target.value;
-    paint();
-    renderCompareSelects();
-    renderCompare();
-  });
   document.body.addEventListener("click", (ev) => {
     if (ev.target.closest("a")) return;
     const btn = ev.target.closest("[data-open]");
@@ -1443,7 +1419,6 @@ async function boot() {
     const catalog = await recipesRes.json();
     state.recipes = Array.isArray(catalog.recipes) ? catalog.recipes : [];
   }
-  fillVersions();
   renderStats();
   paint();
   renderRecipes();

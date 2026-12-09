@@ -182,7 +182,7 @@ function applyI18n() {
   });
 }
 
-const state = { index: null, family: "text", specialty: "", query: "", compareType: "text", compareCategory: "", recipes: [], recipeCategory: "all" };
+const state = { index: null, family: "all", specialty: "", query: "", compareType: "text", compareCategory: "", recipes: [], recipeCategory: "all" };
 
 const FAMILY_COLORS = {
   all: "#68b929",
@@ -462,10 +462,13 @@ function modelStatCounts(entries) {
 }
 
 function renderStats() {
-  const counts = {
+  const inventory = {
     ...(state.index?.counts || {}),
     ...modelStatCounts(state.index?.entries || []),
   };
+  // Hero total always matches the cards in the current filter (same modelKey grouping).
+  const visible = state.index ? modelCards(filtered()).length : 0;
+  const counts = { ...inventory, models: visible, entries: visible };
   $$("[data-stat]").forEach((el) => {
     const key = el.dataset.stat === "entries" ? "models" : el.dataset.stat;
     el.textContent = counts[key] ?? counts[el.dataset.stat] ?? "0";
@@ -1396,6 +1399,7 @@ function paint() {
   );
   renderSpecialtyFilters();
   syncSearch();
+  renderStats();
   const groups = modelCards(filtered());
   const rows = groups.map(primaryEntry);
   renderChart(rows);

@@ -58,7 +58,7 @@ const STR = {
     compare_type: "Tipo", compare_category: "Categoría", choose_model: "Elegir modelo",
     compare_empty: "Elige dos modelos del mismo tipo para verlos lado a lado.",
     compare_missing: "Sin selección",
-    profile_title: "Perfil sugerido", profile_lede: "Punto de partida para MyDGX, a partir de los modelos medidos en el catálogo.",
+    profile_title: "Perfil sugerido", profile_lede: "Perfil multimodal para DGX Spark: Llama de chat incluido, y el resto elegido por score y memoria.",
     footer: "Datos sanitizados · sin media de probes",
     updated: "actualizado",
     chart_out: "Salida", chart_rtf: "Tiempo real", chart_score: "Score",
@@ -82,6 +82,16 @@ const STR = {
     still_life: "Bodegón", poster: "Póster con texto", motion: "Movimiento natural",
     load_fail: "No se pudo cargar el índice.", empty_filter: "No hay fichas con estos filtros.",
     no_reco: "Aún no hay recomendaciones.",
+    profile_why: "Llama 3.2 3B es el chat incluido en MyDGX. El resto son los mejores del catálogo que caben en ~{budget} GiB libres del Spark.",
+    profile_slot_chat: "Chat",
+    profile_slot_coding: "Código",
+    profile_slot_vision: "Visión",
+    profile_slot_image: "Imagen",
+    profile_slot_tts: "Voz · TTS",
+    profile_slot_asr: "Voz · ASR",
+    profile_mem: "{used} / {budget} GiB",
+    profile_open: "Ver ficha",
+    profile_included: "incluido",
   },
   en: {
     nav_catalog: "Catalog", nav_recipes: "Recipes", nav_rank: "Ranking", nav_compare: "Compare", nav_profiles: "Profiles", nav_docs: "Documents", nav_download: "Download",
@@ -139,7 +149,7 @@ const STR = {
     compare_type: "Type", compare_category: "Category", choose_model: "Choose a model",
     compare_empty: "Choose two models of the same type to see them side by side.",
     compare_missing: "No selection",
-    profile_title: "Suggested profile", profile_lede: "A starting point for MyDGX, taken from the models measured in the catalog.",
+    profile_title: "Suggested profile", profile_lede: "A multimodal DGX Spark profile: included Llama for chat, plus the rest picked by score and memory.",
     footer: "Sanitized data · no probe media",
     updated: "updated",
     chart_out: "Output", chart_rtf: "Real time", chart_score: "Score",
@@ -163,6 +173,16 @@ const STR = {
     still_life: "Still life", poster: "Poster with text", motion: "Natural motion",
     load_fail: "The index could not be loaded.", empty_filter: "No cards match these filters.",
     no_reco: "No recommendations yet.",
+    profile_why: "Llama 3.2 3B is the chat model included with MyDGX. The rest are the best catalog picks that fit in ~{budget} GiB free on the Spark.",
+    profile_slot_chat: "Chat",
+    profile_slot_coding: "Code",
+    profile_slot_vision: "Vision",
+    profile_slot_image: "Image",
+    profile_slot_tts: "Voice · TTS",
+    profile_slot_asr: "Voice · ASR",
+    profile_mem: "{used} / {budget} GiB",
+    profile_open: "Open card",
+    profile_included: "included",
   },
 };
 
@@ -1026,20 +1046,144 @@ function renderCompare() {
     .join("");
 }
 
+
+const PROFILE_BUDGET_GIB = 96; // leave headroom under the 128 GiB Spark pool
+const CHAT_INCLUDED = /(?:^|[^a-z0-9])llama3\.2:3b(?:[^a-z0-9]|$)/i;
+
+function entryMemGib(entry) {
+  const size = Number(entry?.artifact?.size_bytes || 0);
+  if (size > 0) return Math.max(0.8, (size / 1024 ** 3) * 1.25);
+  const params = Number(entry?.artifact?.parameters_b || 0);
+  if (params > 0) return Math.max(0.8, params * 0.7);
+  return 6;
+}
+
+function entryHay(entry) {
+  const artifact = entry?.artifact || {};
+  return [artifact.source_id, artifact.name, artifact.filename, artifact.base_model].filter(Boolean).join(" ");
+}
+
+function isDefaultProfileCandidate(entry) {
+  if (!entry || entry.valid === false) return false;
+  const id = String(entry.protocol_id || "");
+  if (id.includes("uncensored")) return false;
+  if (UNCENSORED_PATTERN.test(entryHay(entry))) return false;
+  return true;
+}
+
+function latestValidEntries() {
+  return bestPerModel((state.index?.entries || []).filter(isDefaultProfileCandidate));
+}
+
+function profileFitScore(entry, role = "") {
+  let score = Number(entry.score);
+  if (!Number.isFinite(score)) score = -1;
+  const specs = entrySpecialties(entry);
+  // Default profile should stay general-purpose, not a niche specialty card.
+  if (role === "vision" || role === "chat") {
+    if (specs.includes("medical")) score -= 15;
+    if (specs.includes("legal")) score -= 10;
+    if (specs.includes("cyber")) score -= 8;
+  }
+  // Soft efficiency bias so a slightly lower score that fits better wins.
+  score -= Math.min(12, entryMemGib(entry) / 8);
+  return score;
+}
+
+function rankProfileCandidates(rows, role = "") {
+  return [...rows].sort((a, b) => profileFitScore(b, role) - profileFitScore(a, role));
+}
+
+function pickProfileSlot(rows, { prefer, rejectKeys, remaining, role = "" }) {
+  const ranked = rankProfileCandidates(rows, role);
+  const preferred = prefer ? ranked.filter((entry) => prefer.test(entryHay(entry))) : [];
+  const pool = preferred.length ? preferred.concat(ranked.filter((entry) => !prefer.test(entryHay(entry)))) : ranked;
+  for (const entry of pool) {
+    const key = modelKey(entry);
+    if (rejectKeys.has(key)) continue;
+    const mem = entryMemGib(entry);
+    if (mem > remaining + 0.05) continue;
+    return { entry, mem, key };
+  }
+  return null;
+}
+
+function buildSuggestedProfile() {
+  const rows = latestValidEntries();
+  if (!rows.length) return null;
+  const usedKeys = new Set();
+  let used = 0;
+  const slots = [];
+
+  const take = (role, candidates, prefer = null) => {
+    const remaining = PROFILE_BUDGET_GIB - used;
+    const pick = pickProfileSlot(candidates, { prefer, rejectKeys: usedKeys, remaining, role });
+    if (!pick) return;
+    usedKeys.add(pick.key);
+    used += pick.mem;
+    slots.push({ role, entry: pick.entry, mem: pick.mem, included: Boolean(prefer && prefer.test(entryHay(pick.entry))) });
+  };
+
+  const text = rows.filter((entry) => entry.protocol_family === "text" && String(entry.protocol_id || "").includes("text-generation"));
+  const vision = rows.filter((entry) => entry.protocol_family === "vision");
+  const image = rows.filter((entry) => entry.protocol_family === "image" && String(entry.protocol_id || "").includes("image-generation"));
+  const tts = rows.filter((entry) => String(entry.protocol_id || "").includes("tts-"));
+  const asr = rows.filter((entry) => String(entry.protocol_id || "").includes("asr-"));
+  const coding = text.filter((entry) => entrySpecialties(entry).includes("coding"));
+
+  // Chat is always the included Llama when present in the catalog.
+  take("chat", text, CHAT_INCLUDED);
+  if (!slots.some((slot) => slot.role === "chat")) take("chat", text);
+
+  take("coding", coding);
+  take("vision", vision);
+  take("image", image);
+  take("tts", tts);
+  take("asr", asr);
+
+  if (!slots.length) return null;
+  return { slots, used, budget: PROFILE_BUDGET_GIB };
+}
+
 function renderRecommendations() {
-  const list = state.index?.recommendations || [];
-  $("#reco-empty").hidden = list.length > 0;
-  $("#reco-empty").textContent = t("no_reco");
-  $("#reco-list").innerHTML = list
-    .map((r) => {
-      const base = (r.based_on_entry_ids || []).map(findEntry).filter(Boolean)[0];
-      return `<li>
-        <h3>${escapeHtml(r.title || r.id)}</h3>
-        <p>${escapeHtml(r.summary || "")}</p>
-        ${base ? `<p style="margin-top:8px">${escapeHtml(prettyName(base.artifact?.name))} · score ${base.score ?? "—"}</p>` : ""}
-      </li>`;
-    })
-    .join("");
+  const profile = buildSuggestedProfile();
+  const empty = $("#reco-empty");
+  const list = $("#reco-list");
+  if (!profile) {
+    empty.hidden = false;
+    empty.textContent = t("no_reco");
+    list.innerHTML = "";
+    return;
+  }
+  empty.hidden = true;
+  const why = t("profile_why").replace("{budget}", String(Math.round(profile.budget - profile.used)));
+  const meter = Math.max(4, Math.min(100, Math.round((profile.used / profile.budget) * 100)));
+  list.innerHTML = `<li class="suggested-profile">
+    <header>
+      <div>
+        <h3>${escapeHtml(t("profile_title"))}</h3>
+        <p>${escapeHtml(why)}</p>
+      </div>
+      <div class="suggested-mem">
+        <b>${escapeHtml(t("profile_mem").replace("{used}", profile.used.toFixed(1)).replace("{budget}", String(profile.budget)))}</b>
+        <span class="recipe-meter"><i style="width:${meter}%"></i></span>
+      </div>
+    </header>
+    <ul class="suggested-slots">
+      ${profile.slots.map((slot) => {
+        const e = slot.entry;
+        const score = e.score == null ? "—" : Number(e.score).toFixed(0);
+        const q = quantLabel(e);
+        return `<li>
+          <button type="button" data-open="${escapeHtml(e.id)}">
+            <span class="suggested-role">${escapeHtml(t(`profile_slot_${slot.role}`))}${slot.included ? ` · ${escapeHtml(t("profile_included"))}` : ""}</span>
+            <strong>${escapeHtml(prettyName(e.artifact?.name))}</strong>
+            <span class="suggested-meta">${escapeHtml([q, `${slot.mem.toFixed(1)} GiB`, `score ${score}`].filter(Boolean).join(" · "))}</span>
+          </button>
+        </li>`;
+      }).join("")}
+    </ul>
+  </li>`;
 }
 
 const CASE_COPY = {

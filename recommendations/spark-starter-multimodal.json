@@ -1,0 +1,78 @@
+{
+  "schema": "mydgx-profile-recommendation",
+  "schema_version": 1,
+  "id": "spark-starter-multimodal",
+  "title": "DGX Spark starter · Llama chat + best fits",
+  "protocol_id": "mydgx-text-generation-v1",
+  "summary": "Chat slot locked to the included llama3.2:3b. Other slots are the best measured catalog models that fit a ~96 GiB Spark budget, preferring general-purpose picks.",
+  "based_on_entry_ids": [
+    "text-generation-v1-21ad9e4766",
+    "text-generation-v1-bfde78da19",
+    "vision-v1-2ff9e5204e",
+    "image-generation-v1-f0631c8760",
+    "tts-v1-7d9bc6caeb",
+    "asr-v1-981ef97bdc"
+  ],
+  "profile_hints": {
+    "engine": "mixed",
+    "budget_gib": 96.0,
+    "used_gib": 37.69,
+    "slots": [
+      {
+        "role": "chat",
+        "entry_id": "text-generation-v1-21ad9e4766",
+        "source_id": "llama3.2:3b",
+        "quantization": "Q4_K_M",
+        "score": 99.0,
+        "mem_gib": 2.35,
+        "included": true
+      },
+      {
+        "role": "coding",
+        "entry_id": "text-generation-v1-bfde78da19",
+        "source_id": "deepseek-coder:6.7b",
+        "quantization": "Q4_0",
+        "score": 94.5,
+        "mem_gib": 4.46,
+        "included": false
+      },
+      {
+        "role": "vision",
+        "entry_id": "vision-v1-2ff9e5204e",
+        "source_id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+        "quantization": null,
+        "score": 82.9,
+        "mem_gib": 6.0,
+        "included": false
+      },
+      {
+        "role": "image",
+        "entry_id": "image-generation-v1-f0631c8760",
+        "source_id": "flux1-schnell-fp8.safetensors",
+        "quantization": "",
+        "score": 99.6,
+        "mem_gib": 20.07,
+        "included": false
+      },
+      {
+        "role": "tts",
+        "entry_id": "tts-v1-7d9bc6caeb",
+        "source_id": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+        "quantization": "",
+        "score": 100.0,
+        "mem_gib": 2.93,
+        "included": false
+      },
+      {
+        "role": "asr",
+        "entry_id": "asr-v1-981ef97bdc",
+        "source_id": "dropbox-dash/faster-whisper-large-v3-turbo",
+        "quantization": "",
+        "score": 92.2,
+        "mem_gib": 1.89,
+        "included": false
+      }
+    ],
+    "notes": "Generated from catalog scores and artifact size. Confirm in MyDGX before applying."
+  }
+}

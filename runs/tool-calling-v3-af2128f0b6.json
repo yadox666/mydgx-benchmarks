@@ -1,0 +1,111 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v3-af2128f0b6",
+  "source_run_id": "33bbbc0a-b3ea-42d9-b4f5-b90db533d911",
+  "protocol_id": "mydgx-tool-calling-v3",
+  "protocol_family": "text",
+  "score": 95.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-31T16:37:37.819438+00:00",
+  "submitted_at": "2026-12-31T16:50:09Z",
+  "artifact": {
+    "hash": "ec4761dc9e94e5bda54e673b00c0935a9d5f09afcee75832b86c363aa8ff0695",
+    "name": "terrorswift/REDCELL-26B-A4B-OSINT-Cyber-APEX-GGUF · REDCELL-26B-A4B-OSINT-Cyber-APEX-I-Quality.gguf",
+    "source": "huggingface",
+    "source_id": "terrorswift/REDCELL-26B-A4B-OSINT-Cyber-APEX-GGUF",
+    "quantization": null,
+    "architecture": null,
+    "size_bytes": 19704352512,
+    "parameters_b": 26.0,
+    "active_parameters_b": 4.0,
+    "license": "apache-2.0",
+    "base_model": "unsloth/gemma-4-26B-A4B-it",
+    "languages": "en",
+    "filename": "REDCELL-26B-A4B-OSINT-Cyber-APEX-I-Quality.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 95.0,
+    "score_provisional": false,
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 1,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 61.0,
+      "tool_quality": 95.0
+    },
+    "total_ms": {
+      "p50": 127475.92
+    },
+    "tool_calling": {
+      "quality_score": 95.0,
+      "pass_count": 17,
+      "partial_count": 2,
+      "fail_count": 0,
+      "median_turn_ms": 2220.0,
+      "scenario_count": 19,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 10,
+          "max": 10,
+          "percent": 100.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 5,
+          "max": 6,
+          "percent": 83.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 5,
+          "max": 6,
+          "percent": 83.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 2,
+          "max": 2,
+          "percent": 100.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 2,
+          "max": 2,
+          "percent": 100.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null
+}

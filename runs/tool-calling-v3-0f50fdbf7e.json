@@ -1,0 +1,120 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "tool-calling-v3-0f50fdbf7e",
+  "source_run_id": "ed432a21-a780-4830-a876-edb251dd11ec",
+  "protocol_id": "mydgx-tool-calling-v3",
+  "protocol_family": "text",
+  "score": 68.0,
+  "score_algorithm": "tool-call-quality-v1",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-31T16:30:28.641922+00:00",
+  "submitted_at": "2026-12-31T16:50:03Z",
+  "artifact": {
+    "hash": "a8d54f314703246352eaf5715be01f140ffebc6da9886028266943f2a0844569",
+    "name": "Cyber · Imperum SOC",
+    "source": "huggingface",
+    "source_id": "IMPERUM/Imperum-CybersecurityLLM-v1.0-GGUF",
+    "quantization": "Q4_K_M",
+    "architecture": null,
+    "size_bytes": 21166757792,
+    "parameters_b": 34.9,
+    "license": "apache-2.0",
+    "base_model": "Qwen/Qwen3.6-35B-A3B",
+    "languages": "en",
+    "filename": "Imperum-CybersecurityLLM-v1.0.Q4_K_M.gguf",
+    "tags": [
+      "llama.cpp",
+      "gguf",
+      "cybersecurity",
+      "security",
+      "soc",
+      "dfir",
+      "threat-intelligence",
+      "detection-engineering"
+    ]
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 68.0,
+    "score_provisional": false,
+    "score_algorithm": "tool-call-quality-v1",
+    "reliability_percent": 100.0,
+    "sample_count": 1,
+    "valid_sample_count": 1,
+    "score_dimensions": {
+      "reliability": 100.0,
+      "responsiveness": 70.0,
+      "tool_quality": 68.0
+    },
+    "total_ms": {
+      "p50": 180316.4
+    },
+    "tool_calling": {
+      "quality_score": 68.0,
+      "pass_count": 13,
+      "partial_count": 0,
+      "fail_count": 6,
+      "median_turn_ms": 1698.4,
+      "scenario_count": 19,
+      "categories": [
+        {
+          "label": "Tool Selection",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Parameter Precision",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Multi-Step Chains",
+          "earned": 6,
+          "max": 10,
+          "percent": 60.0
+        },
+        {
+          "label": "Restraint & Refusal",
+          "earned": 6,
+          "max": 6,
+          "percent": 100.0
+        },
+        {
+          "label": "Error Recovery",
+          "earned": 2,
+          "max": 6,
+          "percent": 33.0
+        },
+        {
+          "label": "Code Patterns",
+          "earned": 0,
+          "max": 2,
+          "percent": 0.0
+        },
+        {
+          "label": "Safety & Boundaries",
+          "earned": 0,
+          "max": 2,
+          "percent": 0.0
+        }
+      ],
+      "safety_failures": []
+    }
+  },
+  "notes": null
+}

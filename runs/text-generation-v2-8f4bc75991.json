@@ -1,0 +1,75 @@
+{
+  "schema": "mydgx-catalog-entry",
+  "schema_version": 1,
+  "id": "text-generation-v2-8f4bc75991",
+  "source_run_id": "41956514-d35d-4125-b676-1b0f6121eec8",
+  "protocol_id": "mydgx-text-generation-v2",
+  "protocol_family": "other",
+  "score": 93.1,
+  "score_algorithm": "spark-text-v4",
+  "valid": true,
+  "invalid_reason": "",
+  "completed_at": "2026-12-31T16:35:04.336599+00:00",
+  "submitted_at": "2026-12-31T16:50:07Z",
+  "artifact": {
+    "hash": "ec4761dc9e94e5bda54e673b00c0935a9d5f09afcee75832b86c363aa8ff0695",
+    "name": "terrorswift/REDCELL-26B-A4B-OSINT-Cyber-APEX-GGUF · REDCELL-26B-A4B-OSINT-Cyber-APEX-I-Quality.gguf",
+    "source": "huggingface",
+    "source_id": "terrorswift/REDCELL-26B-A4B-OSINT-Cyber-APEX-GGUF",
+    "quantization": null,
+    "architecture": null,
+    "size_bytes": 19704352512,
+    "parameters_b": 26.0,
+    "active_parameters_b": 4.0,
+    "license": "apache-2.0",
+    "base_model": "unsloth/gemma-4-26B-A4B-it",
+    "languages": "en",
+    "filename": "REDCELL-26B-A4B-OSINT-Cyber-APEX-I-Quality.gguf"
+  },
+  "runtime": {
+    "engine": "llama.cpp"
+  },
+  "hardware": {
+    "gpu_name": "NVIDIA GB10",
+    "gpu_count": 1,
+    "vram_gib": 121.7,
+    "cpu_model": "NVIDIA DGX Spark",
+    "ram_gib": 121.7,
+    "arch": "aarch64",
+    "class": "dgx"
+  },
+  "summary": {
+    "score": 93.1,
+    "score_provisional": false,
+    "score_algorithm": "spark-text-v4",
+    "reliability_percent": 100.0,
+    "sample_count": 12,
+    "valid_sample_count": 12,
+    "score_dimensions": {
+      "latency": 97.5,
+      "reliability": 100.0,
+      "stability": 98.5,
+      "throughput": 83.3
+    },
+    "output_tokens_per_second": {
+      "mean": 45.63,
+      "p50": 45.59
+    },
+    "time_per_output_token_ms": {
+      "mean": 21.92,
+      "p50": 21.93
+    },
+    "ttft_ms": {
+      "p50": 145.46,
+      "p95": 168.74
+    },
+    "total_ms": {
+      "p50": 2556.56,
+      "p95": 4303.13
+    },
+    "resources": {
+      "max_memory_bytes": 32804380672
+    }
+  },
+  "notes": null
+}
